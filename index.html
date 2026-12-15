@@ -133,6 +133,68 @@
   .slot.empty .pos{color:rgba(255,255,255,.9)}
   .slot .nm{font-weight:700;font-size:14px;line-height:1.2}
   .slot .ov{font-size:13px;color:var(--blue);font-weight:800}
+
+  /* ===== Modelos visuais do time por categoria ===== */
+  .board{--accent:#0071e3}
+  .board .board-tag{text-align:center;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 2px;position:relative;z-index:1}
+  .board .slot{min-width:92px;position:relative}
+  .slot .mark{display:block;font-size:16px;line-height:1.1;margin-bottom:2px}
+  .slot.dead{opacity:.38}
+  .slot.dead .nm{text-decoration:line-through}
+  .board .squad-title{margin:12px 0 2px;font-size:15px;position:relative;z-index:1}
+  .guerra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:8px 0 6px;position:relative;z-index:1}
+  .guerra-grid .slot{max-width:none;min-width:0}
+  /* Pokémon: arena de batalha, slots como pokébolas */
+  .board-pokemon{background:radial-gradient(ellipse 78% 36% at 50% 64%,rgba(255,255,255,.30) 0 56%,transparent 58%),linear-gradient(180deg,#2f74b5,#1d4e79 58%,#173f63);color:#fff}
+  .board-pokemon::before{width:min(300px,80%);height:92px;border-radius:50%;border-color:rgba(255,255,255,.45)}
+  .board-pokemon::after{background:rgba(255,255,255,.18)}
+  .board-pokemon .slot{border-radius:34px 34px 26px 26px;padding-top:22px;background:linear-gradient(180deg,#e3350d 0 24%,#2b2b2e 25% 30%,rgba(255,255,255,.97) 31%)}
+  .board-pokemon .slot.empty{background:rgba(255,255,255,.16)}
+  /* Super-heróis: QG/cidade, slots como escudos */
+  .board-herois{background-image:repeating-linear-gradient(90deg,rgba(8,14,34,.60) 0 28px,transparent 28px 46px),linear-gradient(180deg,#274b8f,#16294f 70%,#101d38);background-size:100% 58px,100% 100%;background-position:0 100%,0 0;background-repeat:no-repeat;color:#fff}
+  .board-herois::before{left:auto;right:22px;top:20px;width:42px;height:42px;transform:none;background:rgba(255,246,200,.92);border:0;box-shadow:0 0 26px rgba(255,240,180,.75)}
+  .board-herois::after{display:none}
+  .board-herois .slot{clip-path:polygon(50% 0,100% 10%,100% 60%,50% 100%,0 60%,0 10%);border-radius:0;padding:16px 10px 24px;background:linear-gradient(180deg,#ffffff,#dbe7ff)}
+  .board-herois .slot.empty{background:rgba(255,255,255,.16)}
+  .board-herois .slot .ov{color:#b3122e}
+  /* Anime: dojo/torneio, slots como cartas de lutador */
+  .board-anime{background-color:#f4e3c8;background-image:repeating-linear-gradient(0deg,rgba(150,104,52,.20) 0 2px,transparent 2px 46px),repeating-linear-gradient(90deg,rgba(150,104,52,.20) 0 2px,transparent 2px 46px);color:#3d2716;box-shadow:inset 0 0 0 6px rgba(179,57,46,.85),var(--shadow)}
+  .board-anime::before{border-color:rgba(179,57,46,.40);border-width:5px}
+  .board-anime::after{display:none}
+  .board-anime .slot{background:#fff8ec;border:2px solid #b3392e;border-radius:10px;box-shadow:3px 3px 0 rgba(179,57,46,.45)}
+  .board-anime .slot.empty{background:rgba(255,248,236,.55);color:#7a5a38;border-color:rgba(179,57,46,.55)}
+  .board-anime .slot.empty .pos{color:#7a5a38}
+  .board-anime .slot .ov{color:#b3392e}
+  /* Filmes: cinema, slots como cartazes */
+  .board-filmes{background-image:radial-gradient(circle,#ffd60a 2.6px,transparent 3.4px),linear-gradient(180deg,#241a20,#120d12 72%);background-size:24px 16px,100% 100%;background-position:0 4px,0 0;background-repeat:repeat-x,no-repeat;color:#fff;padding-top:34px}
+  .board-filmes::before{left:12%;right:12%;top:30px;width:auto;height:52px;border-radius:8px;transform:none;border:0;background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.05))}
+  .board-filmes::after{display:none}
+  .board-filmes .slot{background:linear-gradient(180deg,#34313d,#1d1b24);color:#fff;border:1px solid rgba(255,214,10,.65);border-radius:8px;padding:14px 9px 12px;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+  .board-filmes .slot .pos{color:#ffd60a}
+  .board-filmes .slot .ov{color:#ffd60a}
+  .board-filmes .slot.empty{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);border-color:rgba(255,214,10,.4)}
+  /* Games: arcade, slots como cartuchos */
+  .board-games{background-color:#10142b;background-image:repeating-linear-gradient(0deg,rgba(55,224,255,.13) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(255,95,210,.11) 0 1px,transparent 1px 28px);color:#fff}
+  .board-games::before{display:none}
+  .board-games::after{display:none}
+  .board-games .slot{background:#1e2447;color:#fff;border:2px solid #37e0ff;border-radius:8px 8px 16px 16px;box-shadow:0 0 14px rgba(55,224,255,.35);padding-top:16px}
+  .board-games .slot .pos{color:#37e0ff}
+  .board-games .slot .ov{color:#ff8fe0}
+  .board-games .slot.empty{background:rgba(30,36,71,.55);color:rgba(255,255,255,.8);border-color:rgba(55,224,255,.45)}
+  /* Mitologia: templo, slots como altares */
+  .board-mitologia{background-color:#f6ecd9;background-image:repeating-linear-gradient(90deg,rgba(160,120,60,.20) 0 15px,transparent 15px 48px);color:#43331d}
+  .board-mitologia::before{left:16%;right:16%;top:12px;width:auto;height:40px;transform:none;border:0;border-radius:0;background:rgba(193,154,61,.34);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .board-mitologia::after{top:54px;height:5px;background:rgba(193,154,61,.55)}
+  .board-mitologia .slot{background:#fffaf0;border-top:7px solid #c19a3d;border-radius:6px 6px 14px 14px;box-shadow:0 4px 10px rgba(120,88,30,.18)}
+  .board-mitologia .slot.empty{background:rgba(255,250,240,.55);color:#8a6d3b;border:1.5px dashed rgba(160,120,60,.6);border-top:7px solid rgba(193,154,61,.6)}
+  .board-mitologia .slot.empty .pos{color:#8a6d3b}
+  .board-mitologia .slot .ov{color:#9a741f}
+  /* Categoria personalizada: grade de cartas neutra */
+  .board-neutro{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .board-neutro::before,.board-neutro::after{display:none}
+  .board-neutro .slot{background:var(--seg);box-shadow:none;border:1px solid var(--line);border-radius:16px}
+  .board-neutro .slot.empty{background:transparent;color:var(--muted);border:1.5px dashed var(--line)}
+  .board-neutro .slot.empty .pos{color:var(--muted)}
   .lot{text-align:center;padding:8px 0}
   .lot .name{font-size:clamp(34px,7vw,50px);font-weight:800;letter-spacing:-.02em;margin:4px 0}
   .bid{font-size:clamp(44px,10vw,64px);font-weight:800;letter-spacing:-.03em;text-align:center;margin:8px 0 0}
@@ -3713,6 +3775,41 @@ var THEME_LABEL = {lendas:"Lendas", atuais:"Craques atuais", brasileirao:"Brasil
 var WORD_THEME_LABEL = {jogadores:"Jogadores", times:"Times", termos:"Termos do futebol", anime:"Anime", pokemon:"Pokémon", filmes:"Filmes", games:"Games", herois:"Heróis", mitologia:"Mitologia", custom:"Minha categoria"};
 var GAME_LABEL = {maleta:"Jogo da Maleta", leilao:"Jogo do Leilão", impostor:"Jogo do Impostor", clube:"Acerte o Clube", quem:"Quem Sou Eu?", duelo:"Duelo de Overalls", verdade:"Verdade ou Mentira", guerra:"Guerra de Times", obras:"Guerra de Obras"};
 
+/* ===== Modelo visual do time por categoria =====
+   Futebol mantém o campinho; cada pacote tem arena e slot próprios;
+   categoria personalizada usa grade de cartas neutra. Só apresentação:
+   os slots continuam GOL/DEF/MEI/ATA por dentro. */
+var FOOTBALL_THEMES = {lendas:1, atuais:1, brasileirao:1, copa:1};
+var NEUTRAL_LABEL = {GOL:"Base", DEF:"Defesa", MEI:"Apoio", ATA:"Ataque"};
+var BOARD_TAG = {futebol:"", pokemon:"Arena Pokémon", herois:"QG dos heróis", anime:"Torneio",
+  filmes:"Cinema", games:"Arcade", mitologia:"Templo", neutro:"Sua categoria"};
+var BOARD_ICONS = {
+  futebol:{GOL:"🧤",DEF:"🛡️",MEI:"🎯",ATA:"⚽"},
+  pokemon:{GOL:"⛰️",DEF:"🧱",MEI:"✨",ATA:"⚡"},
+  herois:{GOL:"🦸",DEF:"🛡️",MEI:"🧠",ATA:"💥"},
+  anime:{GOL:"🥋",DEF:"🛡️",MEI:"🌀",ATA:"🔥"},
+  filmes:{GOL:"🎬",DEF:"🍿",MEI:"🎭",ATA:"⭐"},
+  games:{GOL:"🕹️",DEF:"👾",MEI:"🧩",ATA:"🚀"},
+  mitologia:{GOL:"🏛️",DEF:"⚔️",MEI:"🔮",ATA:"⚡"},
+  neutro:{GOL:"◆",DEF:"◆",MEI:"◆",ATA:"◆"}
+};
+function boardModel(theme, custom){
+  if(custom || theme==="custom") return "neutro";
+  if(FOOTBALL_THEMES[theme]) return "futebol";
+  return BOARD_TAG.hasOwnProperty(theme) ? theme : "neutro";
+}
+function classLabel(theme, pos, custom){
+  if(!custom && PACK_LABELS[theme] && PACK_LABELS[theme][pos]) return PACK_LABELS[theme][pos];
+  if(custom || theme==="custom") return NEUTRAL_LABEL[pos] || pos;
+  return POS_LABEL[pos] || pos;
+}
+function classLabelPlural(theme, pos, custom){
+  var label = classLabel(theme, pos, custom).toLowerCase();
+  if(/r$/.test(label)) return label + "es";      // defensor -> defensores
+  if(/s$/.test(label)) return label;
+  return label + "s";                            // tanque/suporte/atacante/tank/base...
+}
+
 /* ================= UTILIDADES ================= */
 function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
 function pickRandom(a){ return a[Math.floor(Math.random()*a.length)]; }
@@ -3902,7 +3999,7 @@ function leilaoNoBid(st){
   var pos = st.lot.pos;
   if(leilaoCanDiscard(st)){
     st.discarded.push(st.lot.name);
-    st.notice = "Ninguém deu lance: "+st.lot.name+" foi descartado e outro "+POS_LABEL[pos].toLowerCase()+" entrou no leilão.";
+    st.notice = "Ninguém deu lance: "+st.lot.name+" foi descartado e outro item de "+classLabel(st.theme,pos,!!st.custom).toLowerCase()+" entrou no leilão.";
     st.lotCount++;
     leilaoNextLot(st, pos);
     return;
@@ -3910,7 +4007,7 @@ function leilaoNoBid(st){
   var needy = [0,1].filter(function(i){ return leilaoNeeds(st,i,pos); });
   needy.sort(function(x,y){ return teamCount(st.teams[x])-teamCount(st.teams[y]); });
   leilaoAssign(st, needy[0], 0,
-    "Ninguém deu lance e não sobram "+POS_LABEL[pos].toLowerCase()+"s no baralho para descartar — "
+    "Ninguém deu lance e não sobram "+classLabelPlural(st.theme,pos,!!st.custom)+" no baralho para descartar — "
     +st.players[needy[0]].name+" fica com ele de graça para completar o time.");
 }
 function leilaoAssign(st, idx, price, note){
@@ -4068,7 +4165,7 @@ function dueloPool(){
   var all = [];
   ["lendas","atuais","anime","pokemon","filmes","games","herois","mitologia"].forEach(function(theme){
     ["GOL","DEF","MEI","ATA"].forEach(function(pos){
-      DB[theme][pos].forEach(function(p){ all.push({name:p.name, ovr:p.ovr, pos:pos}); });
+      DB[theme][pos].forEach(function(p){ all.push({name:p.name, ovr:p.ovr, pos:pos, theme:theme}); });
     });
   });
   // sem nomes repetidos entre temas
@@ -4410,7 +4507,7 @@ function validateCustom(game, entries){
   var need = {GOL:2,DEF:4,MEI:4,ATA:4};
   var missing = [];
   ["GOL","DEF","MEI","ATA"].forEach(function(pos){
-    if(pool[pos].length<need[pos]) missing.push(POS_LABEL[pos].toLowerCase()+"s: "+pool[pos].length+" de "+need[pos]);
+    if(pool[pos].length<need[pos]) missing.push(classLabelPlural("custom",pos,true)+": "+pool[pos].length+" de "+need[pos]);
   });
   if(missing.length){
     return "Faltam nomes em algumas posições ("+missing.join(" · ")+"). Adicione nomes sem posição que eu distribuo, ou marque a posição, ex.: \"Fulano GOL 88\".";
@@ -5116,7 +5213,7 @@ function summaryText(st){
       lines.push("");
       lines.push(st.players[i].name+" (média "+teamAvg(st.teams[i]).toFixed(1)+"):");
       st.teams[i].forEach(function(sl){
-        lines.push("• "+sl.pos+" "+(sl.name||"—")+(sl.ovr?" ("+sl.ovr+")":""));
+        lines.push("• "+classLabel(st.theme,sl.pos,!!st.custom)+" "+(sl.name||"—")+(sl.ovr?" ("+sl.ovr+")":""));
       });
       if(st.game==="leilao") lines.push("Sobrou: R$ "+st.budgets[i]);
     });
@@ -5172,7 +5269,9 @@ function segHTML(kind, options, current){
     return '<button data-act="seg" data-kind="'+kind+'" data-val="'+o[0]+'" class="'+(current===o[0]?"on":"")+'">'+o[1]+'</button>';
   }).join("") + '</div>';
 }
-function pitchHTML(team, title, idx){
+function pitchHTML(team, title, idx, theme, custom){
+  var model = boardModel(theme, custom);
+  var icons = BOARD_ICONS[model] || BOARD_ICONS.neutro;
   var rows = [["ATA","ATA"],["MEI","MEI"],["DEF","DEF"],["GOL"]];
   var usedIdx = {};
   function slotFor(pos){
@@ -5181,15 +5280,24 @@ function pitchHTML(team, title, idx){
     }
     return {pos:pos,name:null,ovr:null};
   }
-  var html = '<div class="pitch"><h4>'+avatarHTML(title,idx,true)+esc(title)+'</h4><div class="avg">Média '+(teamCount(team)?teamAvg(team).toFixed(1):"—")+'</div>';
+  var tag = BOARD_TAG[model];
+  var html = '<div class="pitch board board-'+model+'">'
+    + (tag ? '<div class="board-tag">'+esc(tag)+'</div>' : '')
+    + '<h4>'+avatarHTML(title,idx,true)+esc(title)+'</h4>'
+    + '<div class="avg">Média '+(teamCount(team)?teamAvg(team).toFixed(1):"—")+'</div>';
   rows.forEach(function(row){
     html += '<div class="prow">';
     row.forEach(function(pos){
-      var s = slotFor(pos);
-      if(s.name){
-        html += '<div class="slot"><div class="pos">'+pos+'</div><div class="nm">'+esc(s.name)+'</div><div class="ov">'+s.ovr+'</div></div>';
+      var sl = slotFor(pos);
+      var label = model==="futebol" ? pos : classLabel(theme, pos, custom);
+      if(sl.name){
+        html += '<div class="slot"><span class="mark" aria-hidden="true">'+icons[pos]+'</span>'
+          + '<div class="pos">'+esc(label)+'</div><div class="nm">'+esc(sl.name)+'</div>'
+          + '<div class="ov">'+sl.ovr+'</div></div>';
       } else {
-        html += '<div class="slot empty"><div class="pos">'+pos+'</div><div class="nm">'+POS_LABEL[pos]+'</div></div>';
+        html += '<div class="slot empty"><span class="mark" aria-hidden="true">'+icons[pos]+'</span>'
+          + '<div class="pos">'+esc(label)+'</div><div class="nm">'
+          + (model==="futebol" ? POS_LABEL[pos] : "Vazio") + '</div></div>';
       }
     });
     html += '</div>';
@@ -5198,8 +5306,8 @@ function pitchHTML(team, title, idx){
 }
 function pitchesHTML(st){
   return '<div class="pitches">'
-    + pitchHTML(st.teams[0], st.players[0].name, 0)
-    + pitchHTML(st.teams[1], st.players[1].name, 1)
+    + pitchHTML(st.teams[0], st.players[0].name, 0, st.theme, !!st.custom)
+    + pitchHTML(st.teams[1], st.players[1].name, 1, st.theme, !!st.custom)
     + '</div>';
 }
 function customHomeHint(){
@@ -5477,7 +5585,7 @@ function viewMaleta(st){
       if(sMine){
         html += '<div class="vote-grid">' + st.teams[sp].map(function(sl,i){
           return sl.name
-            ? '<button data-act="swapChoose" data-slot="'+i+'">'+sl.pos+' · '+esc(sl.name)+' ('+sl.ovr+')</button>'
+            ? '<button data-act="swapChoose" data-slot="'+i+'">'+esc(classLabel(st.theme,sl.pos,!!st.custom))+' · '+esc(sl.name)+' ('+sl.ovr+')</button>'
             : '';
         }).join("") + '</div>'
         + '<div class="row center"><button class="btn ghost small" data-act="swapCancel">Cancelar troca</button></div>';
@@ -5485,7 +5593,7 @@ function viewMaleta(st){
     } else {
       var swapPos = st.teams[sp][st.swapSlot].pos;
       html += '<p class="turn">Nova maleta de <span class="who">'+esc(st.players[sp].name)+'</span></p>'
-        + '<p class="hint">'+POS_LABEL[swapPos]+' — escolha uma maleta para a troca.</p>'
+        + '<p class="hint">'+esc(classLabel(st.theme,swapPos,!!st.custom))+' — escolha uma maleta para a troca.</p>'
         + '<div class="maletas">' + st.options.map(function(o,i){
             return '<button class="maleta" data-act="pick" data-opt="'+i+'" '+(sMine?"":"disabled")+' aria-label="Maleta '+(i+1)+'"><span class="num">'+(i+1)+'</span></button>';
           }).join("") + '</div>';
@@ -5498,7 +5606,7 @@ function viewMaleta(st){
   var mine = App.mode==="local" || myIndex()===picker || (App.mode==="host" && !isOnlineId(st.players[picker].id));
   if(st.phase==="pick"){
     html += '<p class="turn">Vez de <span class="who">'+esc(st.players[picker].name)+'</span></p>'
-      + '<p class="hint">'+POS_LABEL[pos]+' · rodada '+(st.posIndex+1)+' de 7'
+      + '<p class="hint">'+esc(classLabel(st.theme,pos,!!st.custom))+' · rodada '+(st.posIndex+1)+' de 7'
       + (App.mode!=="local" && !mine ? ' — esperando a escolha…' : ' — escolha uma maleta') + '</p>'
       + '<div class="maletas">' + st.options.map(function(o,i){
           return '<button class="maleta" data-act="pick" data-opt="'+i+'" '+(mine?"":"disabled")+' aria-label="Maleta '+(i+1)+'"><span class="num">'+(i+1)+'</span></button>';
@@ -5511,7 +5619,7 @@ function viewMaleta(st){
     var canContinue = App.mode==="local" || myIndex()===r.player;
     html += '<div class="reveal pop"><p class="muted" style="margin:0">'+esc(st.players[r.player].name)+' abriu a maleta '+(r.optIndex+1)+' e tirou</p>'
       + '<div class="name">'+esc(r.name)+'</div>'
-      + '<div class="ovr">'+POS_LABEL[r.pos]+' · Overall <b>'+r.ovr+'</b></div></div>'
+      + '<div class="ovr">'+esc(classLabel(st.theme,r.pos,!!st.custom))+' · Overall <b>'+r.ovr+'</b></div></div>'
       + '<div class="maletas">' + st.options.map(function(o,i){
           var opened = i===r.optIndex;
           return '<button class="maleta'+(opened?" opened":"")+'" disabled><span class="num" style="font-size:'+(opened?"15px":"")+'">'+(opened?esc(o.name.split(" ").slice(-1)[0])+" "+o.ovr:(i+1))+'</span></button>';
@@ -5554,7 +5662,7 @@ function viewLeilao(st){
   if(st.notice){
     html += '<div class="banner warn">'+esc(st.notice)+'</div>';
   }
-  html += '<div class="lot"><p class="muted" style="margin:0">No leilão agora · '+POS_LABEL[lot.pos]+'</p>'
+  html += '<div class="lot"><p class="muted" style="margin:0">No leilão agora · '+esc(classLabel(st.theme,lot.pos,!!st.custom))+'</p>'
     + '<div class="name">'+esc(lot.name)+'</div>'
     + '<div class="ovr muted">Overall <b style="color:var(--ink)">'+lot.ovr+'</b></div></div>'
     + (st.blind
@@ -5567,7 +5675,7 @@ function viewLeilao(st){
           var isTurn = !st.blind && st.turn===i;
           return '<div class="budget'+(isTurn?" active":(!st.blind?" dim":""))+'"><div class="who">'+avatarHTML(st.players[i].name,i,true)+esc(st.players[i].name)+'</div>'
             + '<div class="money">R$ '+st.budgets[i]+'</div>'
-            + '<div class="muted small">'+teamCount(st.teams[i])+' de 7 jogadores</div>'
+            + '<div class="muted small">'+teamCount(st.teams[i])+' de 7 no time</div>'
             + (isTurn ? '<span class="vez">SUA VEZ</span>' : '') + '</div>';
         }).join("")
     + '</div>';
@@ -5588,7 +5696,7 @@ function viewLeilao(st){
         + '<p class="hint" style="margin:0">De R$ 0 até R$ '+st.budgets[bidder]+' (seu saldo). 0 = passar.</p>'
         + (App.ui.bidError ? '<p class="bid-error">'+esc(App.ui.bidError)+'</p>' : '')
         + '<button class="btn big" data-act="blindBid" data-player="'+bidder+'">Enviar lance</button>'
-        + (!bNeeds ? '<p class="hint" style="margin:0">Posição fechada para você — envie 0.</p>' : '')
+        + (!bNeeds ? '<p class="hint" style="margin:0">Classe fechada para você — envie 0.</p>' : '')
         + '</div>';
     } else {
       html += '<p class="hint">Esperando os lances…</p>';
@@ -5603,7 +5711,7 @@ function viewLeilao(st){
     } else if(!leilaoNeeds(st,other,lot.pos) || st.passes>=1){
       passHint = leilaoCanDiscard(st)
         ? 'Se '+esc(turnPlayer.name)+' passar sem lance, '+esc(lot.name)+' é descartado e outro entra no leilão. Ninguém pega de graça.'
-        : 'Se '+esc(turnPlayer.name)+' passar sem lance, o lote vai de graça para quem precisa, porque não sobram jogadores dessa posição para descartar.';
+        : 'Se '+esc(turnPlayer.name)+' passar sem lance, o lote vai de graça para quem precisa, porque não sobram itens dessa classe para descartar.';
     } else {
       passHint = 'Se '+esc(turnPlayer.name)+' passar sem lance, a vez vai para '+esc(st.players[other].name)+'. Se os dois passarem, o lote é descartado.';
     }
@@ -5620,7 +5728,7 @@ function viewLeilao(st){
       + (App.ui.bidError ? '<p class="bid-error">'+esc(App.ui.bidError)+'</p>' : '')
       + '<div class="row center" style="margin-top:16px"><button class="btn ghost" data-act="pass">Passar — vez de '+esc(turnPlayer.name)+'</button></div>'
       + '<p class="hint">'+passHint+'</p>'
-      + (!needs ? '<p class="hint">'+esc(turnPlayer.name)+' já fechou essa posição — é só passar.</p>' : '');
+      + (!needs ? '<p class="hint">'+esc(turnPlayer.name)+' já fechou essa classe — é só passar.</p>' : '');
   } else {
     html += '<p class="hint">Esperando o lance de '+esc(turnPlayer.name)+'…</p>';
   }
@@ -5843,9 +5951,9 @@ function viewParty(st){
   else if(st.game==="duelo"){
     html += '<div class="budgets" style="max-width:560px;margin:18px auto">'
       + '<div class="budget"><div class="muted small">Referência</div><div class="who">'+esc(st.ref.name)+'</div>'
-      + '<div class="money">'+st.ref.ovr+'</div><div class="muted small">'+POS_LABEL[st.ref.pos]+'</div></div>'
+      + '<div class="money">'+st.ref.ovr+'</div><div class="muted small">'+esc((THEME_LABEL[st.ref.theme]?THEME_LABEL[st.ref.theme]+' · ':'')+classLabel(st.ref.theme,st.ref.pos))+'</div></div>'
       + '<div class="budget active"><div class="muted small">Desafiante</div><div class="who">'+esc(st.challenger.name)+'</div>'
-      + '<div class="money">'+(st.phase==="reveal" ? st.challenger.ovr : "?")+'</div><div class="muted small">'+POS_LABEL[st.challenger.pos]+'</div></div>'
+      + '<div class="money">'+(st.phase==="reveal" ? st.challenger.ovr : "?")+'</div><div class="muted small">'+esc((THEME_LABEL[st.challenger.theme]?THEME_LABEL[st.challenger.theme]+' · ':'')+classLabel(st.challenger.theme,st.challenger.pos))+'</div></div>'
       + '</div>';
     if(st.phase==="reveal"){
       var r = st.lastResult;
@@ -6535,18 +6643,28 @@ function guerraBattleStep(st){
   return true;
 }
 function guerraSquadHTML(st, i){
-  function list(title, arr, aliveNames){
-    return '<div class="qol-squad"><strong>'+title+'</strong>'
-      + arr.map(function(p){
-          var dead = aliveNames && aliveNames.indexOf(p.name)===-1;
-          return '<div class="qol-fighter'+(dead?" dead":"")+'"><span>'+esc(p.name)+'</span><strong>'+p.ovr+'</strong></div>';
-        }).join("") + '</div>';
+  var model = boardModel(st.theme, !!st.custom);
+  function section(title, icon, arr, aliveNames){
+    var cells = arr.map(function(p){
+      var dead = aliveNames && aliveNames.indexOf(p.name)===-1;
+      return '<div class="slot'+(dead?" dead":"")+'"><span class="mark" aria-hidden="true">'+icon+'</span>'
+        + '<div class="nm">'+esc(p.name)+'</div><div class="ov">'+p.ovr+'</div></div>';
+    });
+    while(cells.length<5){
+      cells.push('<div class="slot empty"><span class="mark" aria-hidden="true">'+icon+'</span>'
+        + '<div class="nm">Vazio</div></div>');
+    }
+    return '<h5 class="squad-title">'+icon+' '+title+' ('+arr.length+'/5)</h5>'
+      + '<div class="guerra-grid">' + cells.join("") + '</div>';
   }
   var aliveDef = st.battle ? st.battle.aliveDef[i].map(function(p){return p.name;}) : null;
   var aliveAtk = st.battle ? st.battle.aliveAtk[i].map(function(p){return p.name;}) : null;
-  return '<div class="card"><h4 style="margin:0 0 10px">'+avatarHTML(st.players[i].name,i,true)+esc(st.players[i].name)+'</h4>'
-    + list("🛡️ Defesa ("+st.squads[i].def.length+"/5)", st.squads[i].def, aliveDef)
-    + list("⚔️ Ataque ("+st.squads[i].atk.length+"/5)", st.squads[i].atk, aliveAtk)
+  var tag = BOARD_TAG[model];
+  return '<div class="pitch board board-'+model+'">'
+    + (tag ? '<div class="board-tag">'+esc(tag)+'</div>' : '')
+    + '<h4>'+avatarHTML(st.players[i].name,i,true)+esc(st.players[i].name)+'</h4>'
+    + section("Defesa", "🛡️", st.squads[i].def, aliveDef)
+    + section("Ataque", "⚔️", st.squads[i].atk, aliveAtk)
     + '</div>';
 }
 function viewGuerra(st){
@@ -7396,7 +7514,7 @@ render = function(){
       if(["leave","emote","copySummary"].indexOf(a)===-1) b.disabled = true;
     });
   }
-  /* destaque do maior overall no campinho */
+  /* destaque do maior overall no painel do time */
   app.querySelectorAll(".pitch").forEach(function(pitch){
     var best = null, bestOv = -1;
     pitch.querySelectorAll(".slot .ov").forEach(function(ov){
