@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Resenha — Maleta · Leilão · Impostor · Guerra</title>
-<meta name="description" content="Três jogos de resenha de futebol para jogar com amigos: Jogo da Maleta, Jogo do Leilão e Jogo do Impostor. Local ou online, sem conta.">
+<title>Resenha — plataforma de jogos para jogar com amigos</title>
+<meta name="description" content="Plataforma de entretenimento para jogar com amigos: maleta, leilão, impostor, quiz, desenho, termo, stop, adivinhe o filme e a música e muito mais. Local ou online, sem conta.">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
   :root{
@@ -299,6 +299,92 @@
   .qol-squad{margin-bottom:12px}
   .qol-fighter{display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid var(--line);font-size:15px}
   .qol-fighter.dead{opacity:.38;text-decoration:line-through}
+
+  /* ===== Plataforma: home agrupada + modos novos ===== */
+  .seg{flex-wrap:wrap}.seg button{flex:1 1 auto}
+  .home-search{margin:18px 0 6px}
+  .home-group{margin:22px 0 0}
+  .home-group>summary{font-size:20px;font-weight:700;letter-spacing:-.02em;cursor:pointer;list-style:none;padding:8px 2px;display:flex;justify-content:space-between;align-items:center}
+  .home-group>summary::-webkit-details-marker{display:none}
+  .home-group>summary::after{content:"›";color:var(--muted);font-size:24px;transition:transform .15s}
+  .home-group[open]>summary::after{transform:rotate(90deg)}
+  .grid.small{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:10px 0}
+  .grid.small .game{padding:18px}
+  .grid.small .game .emoji{font-size:30px;margin-bottom:8px}
+  .grid.small .game h3{font-size:18px}
+  .game-wrap{position:relative}
+  .fav-btn{position:absolute;top:10px;right:10px;border:0;background:transparent;font-size:20px;cursor:pointer;color:#c7c7cc;padding:6px;z-index:2}
+  .fav-btn.on{color:#f5a623}
+  .chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+  .emoji-scene{font-size:clamp(44px,11vw,72px);text-align:center;letter-spacing:.12em;padding:26px 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:18px auto;max-width:560px;box-shadow:var(--shadow)}
+  .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:18px auto}
+  @media(max-width:560px){.quiz-opts{grid-template-columns:1fr}}
+  .quiz-opt{font:inherit;font-size:17px;font-weight:700;padding:20px 14px;border-radius:18px;cursor:pointer;background:var(--card);border:2px solid var(--line);color:var(--ink);text-align:left}
+  .quiz-opt:disabled{cursor:default;opacity:.92}
+  .quiz-opt.right{border-color:var(--green);background:rgba(36,138,61,.14)}
+  .quiz-opt.wrong{border-color:var(--red);background:rgba(215,0,21,.10)}
+  .quiz-opt.mine{outline:3px solid rgba(0,113,227,.35)}
+  .arc-timer{font-size:30px;font-weight:800;text-align:center;margin:6px 0}
+  .arc-timer.urgent{color:var(--red)}
+  .draw-wrap{max-width:640px;margin:16px auto}
+  #drawCanvas{width:100%;aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:18px;touch-action:none;display:block;box-shadow:var(--shadow)}
+  .draw-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0;align-items:center}
+  .swatch{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+  .swatch.on{border-color:var(--blue);transform:scale(1.12)}
+  .guess-log{max-width:560px;margin:14px auto;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+  .guess-log div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:15px}
+  .guess-log .ok{border-color:var(--green);font-weight:700}
+  .termo-grid{display:flex;flex-direction:column;gap:6px;align-items:center;margin:18px 0}
+  .termo-row{display:flex;gap:6px}
+  .termo-cell{width:52px;height:52px;border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;text-transform:uppercase;background:var(--card)}
+  @media(max-width:420px){.termo-cell{width:46px;height:46px}}
+  .termo-cell.g{background:#248a3d;border-color:#248a3d;color:#fff}
+  .termo-cell.y{background:#e6a817;border-color:#e6a817;color:#fff}
+  .termo-cell.x{background:#8e8e93;border-color:#8e8e93;color:#fff}
+  .termo-keys{display:flex;flex-direction:column;gap:6px;align-items:center;margin:14px 0}
+  .termo-krow{display:flex;gap:5px}
+  .termo-key{min-width:34px;height:48px;padding:0 6px;border:0;border-radius:8px;background:var(--seg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-transform:uppercase}
+  @media(max-width:420px){.termo-key{min-width:29px}}
+  .termo-key.wide{min-width:56px;font-size:13px}
+  .termo-key.g{background:#248a3d;color:#fff}.termo-key.y{background:#e6a817;color:#fff}.termo-key.x{background:#8e8e93;color:#fff;opacity:.65}
+  .conn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:620px;margin:18px auto}
+  .conn-word{font:inherit;font-weight:800;font-size:clamp(12px,3.4vw,17px);padding:20px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-transform:uppercase;word-break:break-word}
+  .conn-word.sel{background:#3a3a3c;color:#fff;border-color:#3a3a3c}
+  .conn-group{max-width:620px;margin:10px auto;border-radius:14px;padding:14px;text-align:center;font-weight:700}
+  .conn-group .gname{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  .stop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:16px auto}
+  @media(max-width:560px){.stop-grid{grid-template-columns:1fr}}
+  .stop-letter{font-size:clamp(56px,14vw,84px);font-weight:800;text-align:center;line-height:1}
+  .review-table{width:100%;border-collapse:collapse;font-size:15px}
+  .review-table td,.review-table th{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}
+  .review-table .inv{opacity:.45;text-decoration:line-through}
+  .maior-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px;margin:18px auto}
+  @media(max-width:560px){.maior-cards{grid-template-columns:1fr}}
+
+
+/* polimento delicado estilo Apple */
+:root{--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--shadow:0 1px 2px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.35)}}
+html[data-theme="dark"]{--shadow:0 1px 2px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.35)}
+body{letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;padding:28px 20px 72px}
+h1{font-weight:800;letter-spacing:-.035em}
+.sub{font-weight:400}
+.card{border-radius:22px;box-shadow:var(--shadow);padding:22px}
+.game-card{border-radius:22px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.game-card:hover{transform:translateY(-2px)}
+.game-card:active{transform:scale(.985)}
+.btn{border-radius:999px;transition:transform .15s ease,opacity .15s ease,background .15s ease}
+.btn:active{transform:scale(.97)}
+.seg{border-radius:999px;padding:4px;gap:2px}
+.seg button{border-radius:999px;transition:background .15s ease,color .15s ease}
+input,textarea,select{border-radius:14px}
+.banner{border-radius:18px}
+.home-group{box-shadow:var(--shadow)}
+.chip{transition:transform .15s ease}.chip:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.game-card,.btn,.chip{transition:none}}
+
 </style>
 </head>
 <body>
@@ -3773,7 +3859,7 @@ var POS_SEQ = ["GOL","DEF","DEF","MEI","MEI","ATA","ATA"];
 var POS_LABEL = {GOL:"Goleiro", DEF:"Defensor", MEI:"Meia", ATA:"Atacante"};
 var THEME_LABEL = {lendas:"Lendas", atuais:"Craques atuais", brasileirao:"Brasileirão", copa:"Copa do Mundo", anime:"Anime", pokemon:"Pokémon", filmes:"Filmes famosos", games:"Games", herois:"Super-heróis", mitologia:"Mitologia", custom:"Minha categoria"};
 var WORD_THEME_LABEL = {jogadores:"Jogadores", times:"Times", termos:"Termos do futebol", anime:"Anime", pokemon:"Pokémon", filmes:"Filmes", games:"Games", herois:"Heróis", mitologia:"Mitologia", custom:"Minha categoria"};
-var GAME_LABEL = {maleta:"Jogo da Maleta", leilao:"Jogo do Leilão", impostor:"Jogo do Impostor", clube:"Acerte o Clube", quem:"Quem Sou Eu?", duelo:"Duelo de Overalls", verdade:"Verdade ou Mentira", guerra:"Guerra de Times", obras:"Guerra de Obras"};
+var GAME_LABEL = {maleta:"Jogo da Maleta", leilao:"Jogo do Leilão", impostor:"Jogo do Impostor", clube:"Acerte o Clube", quem:"Quem Sou Eu?", duelo:"Duelo de Overalls", verdade:"Verdade ou Mentira", guerra:"Guerra de Times", obras:"Guerra de Obras", filme:"Adivinhe o Filme", desenho:"Desenho & Chute", quiz:"Quiz Relâmpago", termo:"Termo da Resenha", conexoes:"Conexões", maior:"Maior ou Menor", stop:"Stop", musica:"Adivinhe a Música"};
 
 /* ===== Modelo visual do time por categoria =====
    Futebol mantém o campinho; cada pacote tem arena e slot próprios;
@@ -4631,6 +4717,32 @@ function applyAction(st, action){
     if(action.type==="partyNext"){ if(App.mode==="guest") return false; return partyContinue(st); }
     if(action.type==="skipPlayer"){ if(App.mode==="guest") return false; return partySkip(st, action.player); }
   }
+  if(isArcadeGame(st.game)){
+    var aIdx = App.mode==="local" ? action.player : idx;
+    if(action.type==="arcGuessFilme") return arcGuessFilme(st, aIdx, action.text);
+    if(action.type==="arcHint"){ if(App.mode==="guest") return false; return arcNextHint(st); }
+    if(action.type==="arcGuessMusica") return arcGuessMusica(st, aIdx, action.text);
+    if(action.type==="arcMusicaHint"){ if(App.mode==="guest") return false; return arcNextMusicaHint(st); }
+    if(action.type==="arcMusicaLoaded"){ if(App.mode==="guest") return false; return arcMusicaLoaded(st, action.data); }
+    if(action.type==="arcMusicaFailed"){ if(App.mode==="guest") return false; return arcMusicaFailed(st); }
+    if(action.type==="arcMusicaRetry"){ if(App.mode==="guest") return false; return arcMusicaRetry(st); }
+    if(action.type==="arcStroke") return arcStroke(st, aIdx, action.stroke);
+    if(action.type==="arcClearDraw") return arcClearDraw(st, aIdx);
+    if(action.type==="arcGuessDesenho") return arcGuessDesenho(st, aIdx, action.text);
+    if(action.type==="arcAnswerQuiz") return arcAnswerQuiz(st, aIdx, action.val);
+    if(action.type==="arcGuessTermo") return arcGuessTermo(st, aIdx, action.text);
+    if(action.type==="arcConnToggle") return arcConnToggle(st, aIdx, action.val);
+    if(action.type==="arcConnSubmit") return arcConnSubmit(st, aIdx);
+    if(action.type==="arcConnShuffle") return arcConnShuffle(st);
+    if(action.type==="arcBetMaior") return arcBetMaior(st, aIdx, action.val);
+    if(action.type==="arcStopSubmit") return arcStopSubmit(st, aIdx, action.answers);
+    if(action.type==="arcStopCall") return arcStopCall(st, aIdx);
+    if(action.type==="arcStopToggle"){ if(App.mode==="guest") return false; return arcStopToggleInvalid(st, action.player, action.val); }
+    if(action.type==="arcStopScore"){ if(App.mode==="guest") return false; return arcStopScore(st); }
+    if(action.type==="arcSkip"){ if(App.mode==="guest") return false; return arcSkip(st, action.player); }
+    if(action.type==="arcTimeout"){ if(App.mode==="guest") return false; return arcTimeout(st); }
+    if(action.type==="arcNext"){ if(App.mode==="guest") return false; return arcContinue(st); }
+  }
   if(st.game==="guerra"){
     if(action.type==="guerraPick") return guerraPick(st, App.mode==="local"?action.player:idx, action.opt);
     if(action.type==="guerraStep"){ if(App.mode==="guest") return false; return guerraBattleStep(st); }
@@ -4647,6 +4759,7 @@ function applyAction(st, action){
               : st.game==="leilao" ? newLeilao(st.theme,players,st.custom,st.blind)
               : st.game==="guerra" ? newGuerra(st.theme,players,st.custom)
               : st.game==="obras" ? newObras(players,st.size,st.filter,st.customWords)
+              : isArcadeGame(st.game) ? newArcade(st.game,players,st.rounds,{filmeFilter:st.filmeFilter,musicaFilter:st.musicaFilter,termoMode:st.termoMode})
               : isPartyGame(st.game) ? newParty(st.game,players,st.rounds)
               : newImpostor(st.theme,players,st.customWords,st.timerSec);
     Object.keys(st).forEach(function(k){ delete st[k]; });
@@ -4693,6 +4806,40 @@ function sanitizeFor(st, recipientId){
     copy.votes = {};
     Object.keys(st.votes||{}).forEach(function(k){ copy.votes[k] = "ok"; });
   }
+  if(isArcadeGame(copy.game)){
+    var rA = playerIndexById(copy, recipientId);
+    if(copy.game==="filme" && copy.phase!=="reveal" && copy.phase!=="done" && copy.secret){
+      copy.secret = {answer:null, aliases:[], emoji:copy.secret.emoji, hints:copy.secret.hints.slice(0,copy.hintsShown)};
+    }
+    if(copy.game==="musica" && copy.phase!=="reveal" && copy.phase!=="done" && copy.secret){
+      copy.secret = {title:null, artist:null, genre:copy.secret.genre,
+        previewUrl:copy.secret.previewUrl, artwork:"", trackUrl:""};
+    }
+    if(copy.game==="desenho" && copy.phase==="play" && rA!==copy.drawer) copy.word = null;
+    if(copy.game==="quiz" && copy.phase==="play" && copy.question){
+      copy.question = {q:copy.question.q, opts:copy.question.opts, correct:null, explain:null};
+      var ansCopy = {};
+      Object.keys(st.answers||{}).forEach(function(k){ ansCopy[k] = parseInt(k,10)===rA ? st.answers[k] : {opt:-2, at:0}; });
+      copy.answers = ansCopy;
+    }
+    if(copy.game==="termo" && copy.phase==="play") copy.termoWord = null;
+    if(copy.game==="conexoes" && copy.phase==="play"){
+      copy.connGroups = (copy.connGroups||[]).filter(function(g){ return copy.connFound.indexOf(g.g)!==-1; });
+    }
+    if(copy.game==="maior" && copy.phase==="play" && copy.maiorNext){
+      copy.maiorNext = {n:copy.maiorNext.n, v:null, u:copy.maiorNext.u, c:copy.maiorNext.c};
+      var betCopy = {};
+      Object.keys(st.bets||{}).forEach(function(k){ betCopy[k] = parseInt(k,10)===rA ? st.bets[k] : "ok"; });
+      copy.bets = betCopy;
+    }
+    if(copy.game==="stop" && copy.phase==="play"){
+      var stopCopy = {};
+      Object.keys(copy.stopAnswers||{}).forEach(function(k){
+        if(parseInt(k,10)===rA) stopCopy[k] = copy.stopAnswers[k];
+      });
+      copy.stopAnswers = stopCopy;
+    }
+  }
   if(copy.game==="impostor" && copy.phase!=="fim"){
     var rIdx = playerIndexById(copy, recipientId);
     if(rIdx===copy.impostorIdx || rIdx===-1) copy.word = null;
@@ -4724,6 +4871,7 @@ function dispatch(action){
   }
   action.by = App.myId;
   if(applyAction(App.G, action)){
+    if(action.type==="arcStroke"){ broadcast(); return; }
     sfxForAction(action);
     broadcast();
     render();
@@ -4814,7 +4962,7 @@ function hostOnData(conn, msg){
       return;
     }
     var spectator = !!msg.spectator;
-    var maxPlayers = (App.game==="impostor" || App.game==="obras" || isPartyGame(App.game)) ? 8 : 2;
+    var maxPlayers = (App.game==="impostor" || App.game==="obras" || isPartyGame(App.game) || isArcadeGame(App.game)) ? 8 : 2;
     var existing = App.lobby.some(function(p){ return p.id===pid; });
     if(App.G){
       // reconexão de quem já estava no jogo, ou espectador entrando para assistir
@@ -4963,8 +5111,8 @@ function joinRoom(name, code){
   });
 }
 function hostStart(){
-  var need = App.game==="impostor" ? 3 : 2;
-  var max = (App.game==="impostor" || App.game==="obras" || isPartyGame(App.game)) ? 8 : 2;
+  var need = App.game==="impostor" ? 3 : isArcadeGame(App.game) ? arcadeMinPlayers(App.game) : 2;
+  var max = (App.game==="impostor" || App.game==="obras" || isPartyGame(App.game) || isArcadeGame(App.game)) ? 8 : 2;
   var lobbyPlayers = App.lobby.filter(function(p){ return !p.spectator; });
   if(lobbyPlayers.length<need || lobbyPlayers.length>max) return;
   var players = lobbyPlayers.map(function(p){ return {id:p.id,name:p.name}; });
@@ -4972,6 +5120,8 @@ function hostStart(){
   else if(App.game==="leilao") App.G = newLeilao(App.theme, players, App.customPool, App.bidMode==="cego");
   else if(App.game==="guerra") App.G = newGuerra(App.theme, players, App.customPool);
   else if(App.game==="obras") App.G = newObras(players, parseInt(App.ui.segObrasSize,10)||16, App.ui.segObrasFilter||"todos", App.customWords);
+  else if(isArcadeGame(App.game)) App.G = newArcade(App.game, players, parseInt(App.ui.segRounds,10)||5,
+    {filmeFilter:App.ui.segFilmeFilter||"todos", musicaFilter:App.ui.segMusicaFilter||"todos", termoMode:App.ui.segTermoMode||"livre"});
   else if(isPartyGame(App.game)) App.G = newParty(App.game, players, parseInt(App.ui.segRounds,10)||5);
   else App.G = newImpostor(App.wordTheme, players, App.customWords, App.timerSec);
   App.screen="game";
@@ -5108,7 +5258,7 @@ function maybeAwardAndCelebrate(){
       App._awarded = sig;
       (st.backers||[]).forEach(function(n){ awardResenha(n,3); });
     }
-  } else if(isPartyGame(st.game) && st.phase==="done"){
+  } else if((isPartyGame(st.game) || isArcadeGame(st.game)) && st.phase==="done"){
     sig = st.game+"|"+st.players.map(function(p){return p.name+":"+p.score;}).join(",")+"|"+st.winner;
     if(App._awarded!==sig){
       App._awarded = sig;
@@ -5219,6 +5369,13 @@ function summaryText(st){
     });
     lines.push("");
     lines.push(st.winner===-1 ? "🤝 Empate!" : "🏆 "+st.players[st.winner].name+" venceu!");
+  } else if(isArcadeGame(st.game)){
+    lines.push("🎲 "+GAME_LABEL[st.game]+" — "+st.rounds+" rodadas");
+    st.players.slice().sort(function(a,b){return b.score-a.score;}).forEach(function(p){
+      lines.push("• "+p.name+": "+p.score+" pts");
+    });
+    lines.push("");
+    lines.push(st.winner===-1 ? "🤝 Empate!" : "🏆 "+st.players[st.winner].name+" venceu!");
   } else if(isPartyGame(st.game)){
     lines.push("🎲 "+GAME_LABEL[st.game]+" — "+st.rounds+" rodadas");
     st.players.slice().sort(function(a,b){return b.score-a.score;}).forEach(function(p){
@@ -5324,26 +5481,14 @@ function viewHome(){
       + '<button class="btn" data-act="'+(sess.mode==="host"?"resumeHost":"resumeGuest")+'">'+(sess.mode==="host"?"Recuperar sala":"Voltar para a sala")+'</button>'
       + '</div></div>'
     : "";
-  return '<h1>Resenha<br>de futebol.</h1>'
-    + '<p class="sub">Jogos de resenha para jogar com amigos, aqui ou online.</p>'
+  return '<h1>Resenha.</h1>'
+    + '<p class="sub">Jogos para jogar com amigos, aqui ou online.</p>'
     + resume
     + resenhaHTML()
     + (Object.keys(App.resenha||{}).length ? '<div class="row center" style="margin:4px 0 6px"><button class="btn ghost small" data-act="resetResenha">Zerar placar da resenha</button></div>' : '')
-    + '<div class="grid">'
-    +   '<button class="card game" data-act="choose" data-game="maleta"><span class="emoji">💼</span><h3>Jogo da Maleta</h3><p>Escolha a maleta, monte seu time.</p></button>'
-    +   '<button class="card game" data-act="choose" data-game="leilao"><span class="emoji">🔨</span><h3>Jogo do Leilão</h3><p>R$ 50 para montar o melhor time.</p></button>'
-    +   '<button class="card game" data-act="choose" data-game="impostor"><span class="emoji">🕵️</span><h3>Jogo do Impostor</h3><p>Quem não sabe a palavra?</p></button>'
-    + '</div>'
-    + '<h2 style="margin:26px 0 12px;font-size:22px">Mais modos</h2>'
-    + '<div class="grid">'
-    +   '<button class="card game" data-act="choose" data-game="clube"><span class="emoji">🛡️</span><h3>Acerte o Clube</h3><p>Dicas uma a uma. Menos dicas, mais pontos.</p></button>'
-    +   '<button class="card game" data-act="choose" data-game="quem"><span class="emoji">👤</span><h3>Quem Sou Eu?</h3><p>Descubra o craque pelas dicas.</p></button>'
-    +   '<button class="card game" data-act="choose" data-game="duelo"><span class="emoji">⚔️</span><h3>Duelo de Overalls</h3><p>Maior ou menor? Acerte a sequência.</p></button>'
-    +   '<button class="card game" data-act="choose" data-game="verdade"><span class="emoji">🤔</span><h3>Verdade ou Mentira</h3><p>Vote e descubra a explicação.</p></button>'
-    +   '<button class="card game" data-act="choose" data-game="guerra"><span class="emoji">⚔️</span><h3>Guerra de Times</h3><p>5 defendem, 5 atacam. Quem é mais forte?</p></button>'
-    +   '<button class="card game" data-act="choose" data-game="obras"><span class="emoji">🏆</span><h3>Guerra de Obras</h3><p>Qual anime/mangá é melhor? Mata-mata de votação.</p></button>'
-    + '</div>'
-    + '<div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between">'
+    + '<div class="home-search"><input type="text" id="homeSearch" autocomplete="off" placeholder="🔎 Buscar jogo…" value="'+esc(App.ui.homeSearch||"")+'"></div>'
+    + '<div id="homeGrid">' + homeGridHTML() + '</div>'
+    + '<div class="card" style="margin:22px 0 16px"><div class="row" style="justify-content:space-between">'
     +   '<div><strong style="font-size:18px">✏️ Minha categoria</strong><div class="muted small">'+customHomeHint()+'</div></div>'
     +   '<button class="btn ghost" data-act="customScreen">'+(loadCustom()?"Editar":"Criar")+'</button>'
     + '</div></div>'
@@ -5353,6 +5498,24 @@ function viewHome(){
     + '</div></div>';
 }
 function themeSegHTML(){
+  if(isArcadeGame(App.game)){
+    var arcExtra = "";
+    if(App.game==="filme") arcExtra = '<div><label>Tipo</label>'
+      + segHTML("filmeFilter",[["todos","Filmes + séries"],["filme","Só filmes"],["serie","Só séries"]],App.ui.segFilmeFilter||"todos") + '</div>';
+    if(App.game==="musica") arcExtra = '<div><label>Gênero</label>'
+      + segHTML("musicaFilter",[["todos","Misturado"],["sertanejo","Sertanejo"],["funk","Funk"],["mpb","MPB"],["rock","Rock"]],App.ui.segMusicaFilter||"todos")
+      + '<div style="height:8px"></div>'
+      + segHTML("musicaFilter",[["pagode","Pagode"],["eletrônica","Eletrônica"],["pop internacional","Pop internacional"]],App.ui.segMusicaFilter||"todos")
+      + '<p class="muted small" style="margin:8px 0 0">Prévias oficiais de 30s via iTunes. Precisa de internet.</p></div>';
+    if(App.game==="termo") arcExtra = '<div><label>Modo</label>'
+      + segHTML("termoMode",[["livre","Palavra livre"],["diario","Palavra do dia"]],App.ui.segTermoMode||"livre") + '</div>';
+    if(App.game==="conexoes") return '<div><label>Grades</label>'
+      + segHTML("rounds",[["1","1"],["3","3"],["5","5"]],App.ui.segRounds==="5"?"5":(App.ui.segRounds==="1"?"1":"3")) + '</div>';
+    if(App.game==="termo") return arcExtra;
+    return '<div><label>Rodadas</label>'
+      + segHTML("rounds",[["3","3"],["5","5"],["10","10"]],App.ui.segRounds)
+      + '</div>' + arcExtra;
+  }
   if(App.game==="obras"){
     var owarn = "";
     if(App.ui.segObrasFilter==="custom"){
@@ -5405,8 +5568,8 @@ function themeSegHTML(){
 }
 function viewSetup(){
   var localFields = "";
-  if(App.game==="impostor" || App.game==="obras" || isPartyGame(App.game)){
-    localFields = '<div><label>Jogadores (um nome por linha, '+(App.game==="impostor"?"3":"2")+' a 8)</label>'
+  if(App.game==="impostor" || App.game==="obras" || isPartyGame(App.game) || isArcadeGame(App.game)){
+    localFields = '<div><label>Jogadores (um nome por linha, '+(App.game==="impostor"?"3":isArcadeGame(App.game)?arcadeMinPlayers(App.game):"2")+' a 8)</label>'
       + '<textarea id="localNames" placeholder="Ana&#10;Beto&#10;Caio&#10;Duda">'+esc((App.ui.saved&&App.ui.saved.localNames)||"")+'</textarea></div>';
   } else {
     localFields = '<div class="grid" style="margin:0">'
@@ -5470,13 +5633,13 @@ function viewJoin(prefillCode){
 }
 function viewLobby(){
   var game = App.mode==="host" ? App.game : App.lobbyGame;
-  var need = game==="impostor" ? 3 : 2;
-  var max = (game==="impostor" || game==="obras" || isPartyGame(game)) ? 8 : 2;
+  var need = game==="impostor" ? 3 : isArcadeGame(game) ? arcadeMinPlayers(game) : 2;
+  var max = (game==="impostor" || game==="obras" || isPartyGame(game) || isArcadeGame(game)) ? 8 : 2;
   var count = App.lobby.filter(function(p){ return !p.spectator; }).length;
   var canStart = App.mode==="host" && !App.connecting && count>=need && count<=max;
   var themeLabel = "";
   var lt = App.mode==="host" ? (game==="impostor"?App.wordTheme:App.theme) : App.lobbyTheme;
-  if(game && lt && !isPartyGame(game)) themeLabel = game==="impostor" ? (WORD_THEME_LABEL[lt]||lt) : (THEME_LABEL[lt]||lt);
+  if(game && lt && !isPartyGame(game) && !isArcadeGame(game)) themeLabel = game==="impostor" ? (WORD_THEME_LABEL[lt]||lt) : (THEME_LABEL[lt]||lt);
   var html = '<h2>'+(game?GAME_LABEL[game]:"Sala")+'</h2>'
     + (themeLabel ? '<p class="muted" style="margin:-6px 0 14px">Tema: '+esc(themeLabel)+(lt==="custom"&&App.mode!=="host"?" (do host)":"")+'</p>' : '');
   if(App.connecting){
@@ -5500,8 +5663,8 @@ function viewLobby(){
   }).join("") + '</ul>';
   if(App.mode==="host" && !App.G){
     html += '<div class="card stack" style="margin-top:18px"><label>Trocar de jogo (sem recriar a sala)</label>'
-      + segHTML("lobbyGame",[["maleta","Maleta"],["leilao","Leilão"],["impostor","Impostor"],["clube","Clube"],["quem","Quem Sou Eu"],["duelo","Duelo"],["verdade","Verdade ou Mentira"],["guerra","Guerra de Times"],["obras","Guerra de Obras"]],App.game)
-      + (isPartyGame(App.game)
+      + segHTML("lobbyGame",[["maleta","Maleta"],["leilao","Leilão"],["impostor","Impostor"],["clube","Clube"],["quem","Quem Sou Eu"],["duelo","Duelo"],["verdade","Verdade ou Mentira"],["guerra","Guerra de Times"],["obras","Guerra de Obras"],["filme","Filme"],["desenho","Desenho"],["quiz","Quiz"],["termo","Termo"],["conexoes","Conexões"],["maior","Maior ou Menor"],["stop","Stop"],["musica","Música"]],App.game)
+      + (isPartyGame(App.game) || isArcadeGame(App.game)
           ? '<label>Rodadas</label>'+segHTML("rounds",[["3","3"],["5","5"],["10","10"]],App.ui.segRounds)
           : App.game==="impostor"
             ? '<label>Tema da palavra</label>'+segHTML("wordTheme",[["jogadores","Jogadores"],["times","Times"],["termos","Termos"]],App.ui.segWordTheme)
@@ -5899,7 +6062,7 @@ function skipBtnsHTML(st, doneMap){
   if(!pending.length) return "";
   return '<p class="hint" style="margin-top:22px">Alguém travou ou caiu? O host pode pular:</p>'
     + '<div class="row center">' + pending.map(function(x){
-        return '<button class="btn ghost small" data-act="skipPlayer" data-player="'+x.i+'">Pular '+esc(x.p.name)+'</button>';
+        return '<button class="btn ghost small" data-act="'+(isArcadeGame(App.G.game)?"arcSkip":"skipPlayer")+'" data-player="'+x.i+'">Pular '+esc(x.p.name)+'</button>';
       }).join("") + '</div>';
 }
 function viewParty(st){
@@ -6027,6 +6190,7 @@ function viewGame(){
   if(st.game==="leilao") return viewLeilao(st);
   if(st.game==="guerra") return viewGuerra(st);
   if(st.game==="obras") return viewObras(st);
+  if(isArcadeGame(st.game)) return viewArcade(st);
   if(isPartyGame(st.game)) return viewParty(st);
   return viewImpostor(st);
 }
@@ -6051,6 +6215,8 @@ function render(){
   }
   el.innerHTML = html;
   el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter");
+  arcInitCanvas();
+  arcMusicaLoad();
   maybeAwardAndCelebrate();
   applyTheme();
 }
@@ -6061,6 +6227,7 @@ function inputVal(id){
   return el ? el.value.trim() : "";
 }
 function resolveCustomOrAlert(game){
+  if(isArcadeGame(game)){ App.customPool=null; App.customWords=null; return true; }
   if(isPartyGame(game)){ App.customPool=null; App.customWords=null; return true; }
   if(game==="guerra" || game==="obras"){
     var wantCustom = game==="guerra" ? App.ui.segTheme==="custom" : App.ui.segObrasFilter==="custom";
@@ -6105,12 +6272,15 @@ function startLocal(){
   App.timerSec = parseInt(App.ui.segTimer,10)||0;
   if(!resolveCustomOrAlert(App.game)) return;
   App.ui.localViewer = 0; App.ui.localRevealed = false; App.ui.localVoter = 0;
-  if(App.game==="impostor" || App.game==="obras" || isPartyGame(App.game)){
-    var minNames = App.game==="impostor" ? 3 : 2;
+  if(App.game==="impostor" || App.game==="obras" || isPartyGame(App.game) || isArcadeGame(App.game)){
+    var minNames = App.game==="impostor" ? 3 : isArcadeGame(App.game) ? arcadeMinPlayers(App.game) : 2;
     var names = inputVal("localNames").split("\n").map(function(s){ return s.trim(); }).filter(Boolean).slice(0,8);
     if(names.length<minNames){ alert("Coloque pelo menos "+minNames+" jogadores, um nome por linha."); return; }
     var players = names.map(function(n,i){ return {id:"local"+i, name:n.slice(0,24)}; });
-    App.G = App.game==="obras"
+    App.G = isArcadeGame(App.game)
+      ? newArcade(App.game, players, parseInt(App.ui.segRounds,10)||5,
+          {filmeFilter:App.ui.segFilmeFilter||"todos", musicaFilter:App.ui.segMusicaFilter||"todos", termoMode:App.ui.segTermoMode||"livre"})
+      : App.game==="obras"
       ? newObras(players, parseInt(App.ui.segObrasSize,10)||16, App.ui.segObrasFilter||"todos", App.customWords)
       : isPartyGame(App.game)
       ? newParty(App.game, players, parseInt(App.ui.segRounds,10)||5)
@@ -6214,7 +6384,99 @@ function onClick(e){
   else if(act==="choose"){
     App.game = btn.getAttribute("data-game");
     lsSet("resenha-last-game", App.game);
+    touchRecentGame(App.game);
+    App.ui.guesser = 0; App.ui.arcGuessText = ""; App.ui.termoDraft = ""; App.ui.stopDraft = {};
     App.screen = "setup"; render();
+  }
+  else if(act==="favGame"){
+    var favId = btn.getAttribute("data-game");
+    var favs = loadFavGames();
+    if(favs.indexOf(favId)!==-1) favs = favs.filter(function(x){ return x!==favId; });
+    else favs.push(favId);
+    lsSet("resenha-fav-games", JSON.stringify(favs));
+    var gridBox = document.getElementById("homeGrid");
+    if(gridBox) gridBox.innerHTML = homeGridHTML(); else render();
+  }
+  else if(act==="arcGuessFilme" || act==="arcGuessMusica" || act==="arcGuessDesenho"){
+    var atext = inputVal("arcGuess");
+    if(!atext){ App.ui.guessError = "Digite um chute antes de enviar."; render(); return; }
+    App.ui.guessError = ""; App.ui.arcGuessText = "";
+    var atype = act==="arcGuessFilme" ? "arcGuessFilme" : act==="arcGuessMusica" ? "arcGuessMusica" : "arcGuessDesenho";
+    dispatch({type:atype, player:App.ui.guesser, text:atext});
+    if(App.mode==="local"){
+      if(st && st.phase==="play"){
+        for(var ai=1; ai<=st.players.length; ai++){
+          var candA = (App.ui.guesser+ai)%st.players.length;
+          var doneA = st.game==="desenho" ? !!st.guessed[candA] : st.guesses[candA]!==undefined;
+          if(!doneA && !(st.game==="desenho" && candA===st.drawer)){ App.ui.guesser = candA; break; }
+        }
+      }
+      render();
+    }
+  }
+  else if(act==="arcHint"){ dispatch({type:"arcHint"}); }
+  else if(act==="arcMusicaHint"){ dispatch({type:"arcMusicaHint"}); }
+  else if(act==="arcMusicaRetry"){ dispatch({type:"arcMusicaRetry"}); }
+  else if(act==="arcPlayMusica"){ arcPlayMusica(); }
+  else if(act==="arcColor"){ App.ui.drawColor = btn.getAttribute("data-val"); render(); }
+  else if(act==="arcClearDraw"){ dispatch({type:"arcClearDraw", player:st.drawer}); if(App.mode==="local") render(); }
+  else if(act==="arcAnswerQuiz"){
+    dispatch({type:"arcAnswerQuiz", player:App.ui.guesser, val:parseInt(btn.getAttribute("data-val"),10)});
+    if(App.mode==="local"){
+      if(st && st.phase==="play"){
+        for(var qi=1; qi<=st.players.length; qi++){
+          var candQ = (App.ui.guesser+qi)%st.players.length;
+          if(st.answers[candQ]===undefined){ App.ui.guesser = candQ; break; }
+        }
+      }
+      render();
+    }
+  }
+  else if(act==="arcTermoKey"){
+    var tkey = btn.getAttribute("data-val");
+    App.ui.guessError = "";
+    if(tkey==="DEL"){ App.ui.termoDraft = (App.ui.termoDraft||"").slice(0,-1); render(); }
+    else if(tkey==="ENTER"){
+      if((App.ui.termoDraft||"").length!==5){ App.ui.guessError = "Digite 5 letras."; render(); return; }
+      var tplayer = App.mode==="local" ? Math.min(App.ui.guesser||0, st.players.length-1) : myIndex();
+      dispatch({type:"arcGuessTermo", player:tplayer, text:App.ui.termoDraft});
+      App.ui.termoDraft = "";
+      if(App.mode==="local") render();
+    } else if((App.ui.termoDraft||"").length<5){
+      App.ui.termoDraft = (App.ui.termoDraft||"")+tkey;
+      render();
+    }
+  }
+  else if(act==="arcConnToggle"){ dispatch({type:"arcConnToggle", val:btn.getAttribute("data-val")}); if(App.mode==="local") render(); }
+  else if(act==="arcConnSubmit"){ dispatch({type:"arcConnSubmit", player:App.mode==="local"?0:myIndex()}); if(App.mode==="local") render(); }
+  else if(act==="arcConnShuffle"){ dispatch({type:"arcConnShuffle"}); if(App.mode==="local") render(); }
+  else if(act==="arcBetMaior"){
+    dispatch({type:"arcBetMaior", player:parseInt(btn.getAttribute("data-player")||myIndex(),10), val:btn.getAttribute("data-val")});
+    if(App.mode==="local") render();
+  }
+  else if(act==="arcStopSubmit"){
+    var sIdx = App.mode==="local" ? Math.min(App.ui.guesser||0, st.players.length-1) : myIndex();
+    var answers = {};
+    document.querySelectorAll(".stop-input").forEach(function(inp){
+      answers[inp.getAttribute("data-cat")] = inp.value;
+    });
+    if(App.ui.stopDraft) delete App.ui.stopDraft[sIdx];
+    dispatch({type:"arcStopSubmit", player:sIdx, answers:answers});
+    dispatch({type:"arcStopCall", player:sIdx});
+    if(App.mode==="local"){
+      // no local, STOP encerra para todos: quem não preencheu fica em branco
+      render();
+    }
+  }
+  else if(act==="arcStopToggle"){
+    dispatch({type:"arcStopToggle", player:parseInt(btn.getAttribute("data-player"),10), val:btn.getAttribute("data-val")});
+    if(App.mode==="local") render();
+  }
+  else if(act==="arcStopScore"){ dispatch({type:"arcStopScore"}); if(App.mode==="local") render(); }
+  else if(act==="arcNext"){ App.ui.guesser = 0; App.ui.arcGuessText = ""; App.ui.termoDraft = ""; App.ui.stopDraft = {}; dispatch({type:"arcNext"}); if(App.mode==="local") render(); }
+  else if(act==="arcSkip"){
+    dispatch({type:"arcSkip", player:parseInt(btn.getAttribute("data-player"),10)});
+    if(App.mode==="local") render();
   }
   else if(act==="seg"){
     var kind = btn.getAttribute("data-kind"), val = btn.getAttribute("data-val");
@@ -6224,6 +6486,9 @@ function onClick(e){
     if(kind==="bidMode") App.ui.segBidMode = val;
     if(kind==="timer") App.ui.segTimer = val;
     if(kind==="rounds") App.ui.segRounds = val;
+    if(kind==="filmeFilter") App.ui.segFilmeFilter = val;
+    if(kind==="musicaFilter") App.ui.segMusicaFilter = val;
+    if(kind==="termoMode") App.ui.segTermoMode = val;
     if(kind==="obrasSize") App.ui.segObrasSize = val;
     if(kind==="obrasFilter") App.ui.segObrasFilter = val;
     if(kind==="lobbyGame"){
@@ -6501,6 +6766,13 @@ function onClick(e){
 }
 function tickTimer(){
   var st = App.G;
+  if(st && isArcadeGame(st.game) && st.phase==="play" && st.deadline){
+    var aleft = Math.max(0, Math.ceil((st.deadline-Date.now())/1000));
+    var ael = document.getElementById("arcTimerEl");
+    if(ael){ ael.textContent = aleft; ael.classList.toggle("urgent", aleft<=5); }
+    if(aleft<=0 && App.mode!=="guest") dispatch({type:"arcTimeout"});
+    return;
+  }
   if(!st || st.game!=="impostor" || st.phase!=="dicas" || !st.dicasEndsAt) return;
   var left = Math.max(0, Math.ceil((st.dicasEndsAt-Date.now())/1000));
   var el = document.getElementById("timerEl");
@@ -6516,6 +6788,10 @@ function onKey(e){
   if(App.screen!=="game" || !App.G) return;
   var tag = (e.target && e.target.tagName) || "";
   if(tag==="INPUT" || tag==="TEXTAREA"){
+    if(e.key==="Enter" && e.target.id==="arcGuess"){
+      var ab = document.querySelector('[data-act="arcGuessFilme"],[data-act="arcGuessMusica"],[data-act="arcGuessDesenho"]');
+      if(ab) ab.click();
+    }
     if(e.key==="Enter" && e.target.id==="partyGuess"){
       var gb = document.querySelector('[data-act="partyGuess"]');
       if(gb) gb.click();
@@ -6525,6 +6801,23 @@ function onKey(e){
       if(cb) cb.click();
     }
     return;
+  }
+  if(App.G && App.G.game==="termo" && App.G.phase==="play"){
+    if(/^[a-zA-Z]$/.test(e.key)){
+      var kb = document.querySelector('[data-act="arcTermoKey"][data-val="'+e.key.toUpperCase()+'"]');
+      if(kb && !kb.disabled) kb.click();
+      return;
+    }
+    if(e.key==="Backspace"){
+      var db = document.querySelector('[data-act="arcTermoKey"][data-val="DEL"]');
+      if(db && !db.disabled) db.click();
+      return;
+    }
+    if(e.key==="Enter"){
+      var eb = document.querySelector('[data-act="arcTermoKey"][data-val="ENTER"]');
+      if(eb && !eb.disabled) eb.click();
+      return;
+    }
   }
   if(/^[1-5]$/.test(e.key)){
     var btns = document.querySelectorAll('.maleta[data-act="pick"]:not(:disabled)');
@@ -7020,10 +7313,10 @@ dispatch = function(action){
     render(); return;
   }
   if(App.spectator){ App.ui.qolToast = "👁 Você está só assistindo."; render(); return; }
-  var snapshot = (App.mode!=="guest" && App.G) ? clone(App.G) : null;
+  var snapshot = (App.mode!=="guest" && App.G && action.type!=="arcStroke") ? clone(App.G) : null;
   var beforeSig = App.G ? JSON.stringify(App.G) : "";
   _dispatchOrig(action);
-  if(App.mode!=="guest" && App.G && JSON.stringify(App.G)!==beforeSig){
+  if(App.mode!=="guest" && App.G && action.type!=="arcStroke" && JSON.stringify(App.G)!==beforeSig){
     if(snapshot){ App.undoStack.push(snapshot); if(App.undoStack.length>20) App.undoStack.shift(); }
     qolLog(qolActionLabel(action));
   }
@@ -7716,6 +8009,1835 @@ App.ui.segTimer = QOL.timerDefault || App.ui.segTimer;
 App.ui.segRounds = QOL.roundsDefault || App.ui.segRounds;
 qolApplyPrefs();
 
+
+
+/* ================= PLATAFORMA DE ENTRETENIMENTO =================
+   Modos novos originais inspirados em formatos famosos de festa/quiz:
+   filme por emojis, desenho & chute, quiz relâmpago, termo, conexões,
+   maior ou menor e stop. Local e online (host autoridade). */
+var ARCADE_GAMES = ["filme","desenho","quiz","termo","conexoes","maior","stop","musica"];
+function isArcadeGame(g){ return ARCADE_GAMES.indexOf(g)!==-1; }
+function arcadeMinPlayers(g){ return (g==="desenho"||g==="stop") ? 2 : 1; }
+var GAME_META = [
+  {id:"maleta", emoji:"💼", name:"Jogo da Maleta", desc:"Escolha a maleta, monte seu time.", group:"destaque"},
+  {id:"leilao", emoji:"🔨", name:"Jogo do Leilão", desc:"R$ 50 para montar o melhor time.", group:"destaque"},
+  {id:"impostor", emoji:"🕵️", name:"Jogo do Impostor", desc:"Quem não sabe a palavra?", group:"destaque"},
+  {id:"guerra", emoji:"⚔️", name:"Guerra de Times", desc:"5 defendem, 5 atacam.", group:"destaque"},
+  {id:"clube", emoji:"🛡️", name:"Acerte o Clube", desc:"Dicas uma a uma.", group:"futebol"},
+  {id:"quem", emoji:"👤", name:"Quem Sou Eu?", desc:"Descubra pelas dicas.", group:"futebol"},
+  {id:"duelo", emoji:"📊", name:"Duelo de Overalls", desc:"Maior ou menor?", group:"futebol"},
+  {id:"verdade", emoji:"🤔", name:"Verdade ou Mentira", desc:"Vote e veja a explicação.", group:"futebol"},
+  {id:"obras", emoji:"🏆", name:"Guerra de Obras", desc:"Qual anime/mangá é melhor?", group:"geek"},
+  {id:"filme", emoji:"🎬", name:"Adivinhe o Filme", desc:"Cena em emojis + dicas.", group:"geek"},
+  {id:"musica", emoji:"🎵", name:"Adivinhe a Música", desc:"Ouça o trecho, chute a música.", group:"quiz"},
+  {id:"quiz", emoji:"⚡", name:"Quiz Relâmpago", desc:"Responda rápido, pontue mais.", group:"quiz"},
+  {id:"desenho", emoji:"🎨", name:"Desenho & Chute", desc:"Um desenha, o resto chuta.", group:"quiz"},
+  {id:"maior", emoji:"🔢", name:"Maior ou Menor", desc:"Números famosos em sequência.", group:"quiz"},
+  {id:"termo", emoji:"🟩", name:"Termo da Resenha", desc:"Palavra de 5 letras, 6 tentativas.", group:"palavras"},
+  {id:"conexoes", emoji:"🧩", name:"Conexões", desc:"Agrupe 16 palavras em 4 temas.", group:"palavras"},
+  {id:"stop", emoji:"✋", name:"Stop", desc:"Letra, categorias, corre!", group:"palavras"}
+];
+var HOME_GROUPS = [
+  {id:"futebol", name:"⚽ Futebol"},
+  {id:"geek", name:"🍿 Anime & Geek"},
+  {id:"quiz", name:"🧠 Quiz & Dicas"},
+  {id:"palavras", name:"🔤 Palavras"}
+];
+function gameMeta(id){ for(var i=0;i<GAME_META.length;i++) if(GAME_META[i].id===id) return GAME_META[i]; return null; }
+function loadFavGames(){ try{ return JSON.parse(lsGet("resenha-fav-games")||"[]")||[]; }catch(e){ return []; } }
+function loadRecentGames(){ try{ return JSON.parse(lsGet("resenha-recent-games")||"[]")||[]; }catch(e){ return []; } }
+function touchRecentGame(id){
+  var r = loadRecentGames().filter(function(x){ return x!==id; });
+  r.unshift(id); lsSet("resenha-recent-games", JSON.stringify(r.slice(0,6)));
+}
+function gameCardHTML(m, small){
+  var fav = loadFavGames().indexOf(m.id)!==-1;
+  return '<div class="game-wrap">'
+    + '<button class="fav-btn'+(fav?" on":"")+'" data-act="favGame" data-game="'+m.id+'" aria-label="Favoritar '+esc(m.name)+'">'+(fav?"★":"☆")+'</button>'
+    + '<button class="card game" data-act="choose" data-game="'+m.id+'"><span class="emoji">'+m.emoji+'</span><h3>'+esc(m.name)+'</h3><p>'+esc(m.desc)+'</p></button>'
+    + '</div>';
+}
+function homeGridHTML(){
+  var q = normalizeWord(App.ui.homeSearch||"");
+  if(q){
+    var hits = GAME_META.filter(function(m){
+      return normalizeWord(m.name+" "+m.desc).indexOf(q)!==-1;
+    });
+    return hits.length
+      ? '<div class="grid small">'+hits.map(function(m){ return gameCardHTML(m,true); }).join("")+'</div>'
+      : '<p class="hint">Nenhum jogo com esse nome. Tenta “quiz”, “desenho”, “stop”…</p>';
+  }
+  var favs = loadFavGames().map(gameMeta).filter(Boolean);
+  var recents = loadRecentGames().map(gameMeta).filter(Boolean);
+  var html = '<div class="grid">'
+    + GAME_META.filter(function(m){ return m.group==="destaque"; }).map(function(m){ return gameCardHTML(m); }).join("")
+    + '</div>';
+  if(favs.length){
+    html += '<h2 style="margin:8px 0 4px;font-size:20px">★ Favoritos</h2>'
+      + '<div class="chip-row">'+favs.map(function(m){
+          return '<button class="chip" data-act="choose" data-game="'+m.id+'">'+m.emoji+' '+esc(m.name)+'</button>';
+        }).join("")+'</div>';
+  }
+  if(recents.length){
+    html += '<h2 style="margin:8px 0 4px;font-size:20px">Recentes</h2>'
+      + '<div class="chip-row">'+recents.map(function(m){
+          return '<button class="chip" data-act="choose" data-game="'+m.id+'">'+m.emoji+' '+esc(m.name)+'</button>';
+        }).join("")+'</div>';
+  }
+  HOME_GROUPS.forEach(function(g){
+    var items = GAME_META.filter(function(m){ return m.group===g.id; });
+    html += '<details class="home-group" '+(App.ui.openGroup===g.id?"open":"")+' data-group="'+g.id+'">'
+      + '<summary>'+g.name+'</summary>'
+      + '<div class="grid small">'+items.map(function(m){ return gameCardHTML(m,true); }).join("")+'</div>'
+      + '</details>';
+  });
+  return html;
+}
+
+// Dados originais para jogo de festa em pt-BR. Apenas dados, sem codigo de jogo.
+var FILME_DB = [
+{t:"Titanic",a:["titanic"],e:"🚢🧊💔🌊",y:1997,g:"Romance",d:"James Cameron",p:"EUA",s:0},
+{t:"Avatar",a:["avatar"],e:"🌳💙🏹🌌",y:2009,g:"Ficção científica",d:"James Cameron",p:"EUA",s:0},
+{t:"Vingadores: Ultimato",a:["vingadores ultimato","avengers endgame"],e:"🦸⏳💎👊",y:2019,g:"Ação",d:"Anthony e Joe Russo",p:"EUA",s:0},
+{t:"Homem-Aranha: Sem Volta para Casa",a:["homem aranha sem volta para casa","spider-man no way home"],e:"🕷️🌀🦹🏙️",y:2021,g:"Ação",d:"Jon Watts",p:"EUA",s:0},
+{t:"Coringa",a:["coringa","joker"],e:"🤡🃏🏙️🎭",y:2019,g:"Drama",d:"Todd Phillips",p:"EUA",s:0},
+{t:"Interestelar",a:["interestelar","interstellar"],e:"🚀🪐⏰🌽",y:2014,g:"Ficção científica",d:"Christopher Nolan",p:"EUA",s:0},
+{t:"A Origem",a:["a origem","inception"],e:"💤🌀🏙️🔄",y:2010,g:"Ficção científica",d:"Christopher Nolan",p:"EUA",s:0},
+{t:"Matrix",a:["matrix","the matrix"],e:"💊🕶️💻🐇",y:1999,g:"Ficção científica",d:"Lana e Lilly Wachowski",p:"EUA",s:0},
+{t:"O Senhor dos Anéis: A Sociedade do Anel",a:["o senhor dos aneis a sociedade do anel","the lord of the rings the fellowship of the ring"],e:"💍🧙🌋🧝",y:2001,g:"Fantasia",d:"Peter Jackson",p:"Nova Zelândia",s:0},
+{t:"Harry Potter e a Pedra Filosofal",a:["harry potter e a pedra filosofal","harry potter and the philosopher's stone"],e:"🧙⚡🦉🏰",y:2001,g:"Fantasia",d:"Chris Columbus",p:"Reino Unido",s:0},
+{t:"Star Wars: Uma Nova Esperança",a:["star wars uma nova esperanca","guerra nas estrelas","star wars a new hope"],e:"🚀⚔️🤖🌌",y:1977,g:"Ficção científica",d:"George Lucas",p:"EUA",s:0},
+{t:"Jurassic Park",a:["jurassic park","parque dos dinossauros"],e:"🦖🌴🚙⚡",y:1993,g:"Aventura",d:"Steven Spielberg",p:"EUA",s:0},
+{t:"E.T. o Extraterrestre",a:["et o extraterrestre","e.t. the extra-terrestrial"],e:"👽🚲🌕📞",y:1982,g:"Ficção científica",d:"Steven Spielberg",p:"EUA",s:0},
+{t:"Tubarão",a:["tubarao","jaws"],e:"🦈🏖️🚤🌊",y:1975,g:"Suspense",d:"Steven Spielberg",p:"EUA",s:0},
+{t:"O Poderoso Chefão",a:["o poderoso chefao","the godfather"],e:"🤵🌹🍊🔫",y:1972,g:"Drama",d:"Francis Ford Coppola",p:"EUA",s:0},
+{t:"Pulp Fiction: Tempo de Violência",a:["pulp fiction tempo de violencia","pulp fiction"],e:"🍔💼🔫🕺",y:1994,g:"Crime",d:"Quentin Tarantino",p:"EUA",s:0},
+{t:"Forrest Gump",a:["forrest gump"],e:"🏃🍫🪶🚌",y:1994,g:"Drama",d:"Robert Zemeckis",p:"EUA",s:0},
+{t:"Clube da Luta",a:["clube da luta","fight club"],e:"👊🧼🏢💥",y:1999,g:"Drama",d:"David Fincher",p:"EUA",s:0},
+{t:"O Rei Leão",a:["o rei leao","the lion king"],e:"🦁🌅🐗🦓",y:1994,g:"Animação",d:"Roger Allers e Rob Minkoff",p:"EUA",s:0},
+{t:"Toy Story",a:["toy story"],e:"🤠🚀🧸🏠",y:1995,g:"Animação",d:"John Lasseter",p:"EUA",s:0},
+{t:"Procurando Nemo",a:["procurando nemo","finding nemo"],e:"🐠🌊🦈🐢",y:2003,g:"Animação",d:"Andrew Stanton",p:"EUA",s:0},
+{t:"Shrek",a:["shrek"],e:"👹🫏🏰👸",y:2001,g:"Animação",d:"Andrew Adamson e Vicky Jenson",p:"EUA",s:0},
+{t:"Frozen: Uma Aventura Congelante",a:["frozen uma aventura congelante","frozen"],e:"❄️👸⛄🏔️",y:2013,g:"Animação",d:"Chris Buck e Jennifer Lee",p:"EUA",s:0},
+{t:"Divertida Mente",a:["divertida mente","inside out"],e:"😊😢😡🧠",y:2015,g:"Animação",d:"Pete Docter",p:"EUA",s:0},
+{t:"Homem-Aranha no Aranhaverso",a:["homem aranha no aranhaverso","spider-man into the spider-verse"],e:"🕷️🌀🎨🏙️",y:2018,g:"Animação",d:"Bob Persichetti",p:"EUA",s:0},
+{t:"A Viagem de Chihiro",a:["a viagem de chihiro","spirited away"],e:"🐉♨️👧🚂",y:2001,g:"Animação",d:"Hayao Miyazaki",p:"Japão",s:0},
+{t:"Meu Amigo Totoro",a:["meu amigo totoro","my neighbor totoro"],e:"🌳☂️👧🐱",y:1988,g:"Animação",d:"Hayao Miyazaki",p:"Japão",s:0},
+{t:"Cidade de Deus",a:["cidade de deus"],e:"📸🏘️🔫☀️",y:2002,g:"Crime",d:"Fernando Meirelles",p:"Brasil",s:0},
+{t:"Tropa de Elite",a:["tropa de elite"],e:"👮🚔🏘️💀",y:2007,g:"Ação",d:"José Padilha",p:"Brasil",s:0},
+{t:"Central do Brasil",a:["central do brasil"],e:"✉️🚉👵👦",y:1998,g:"Drama",d:"Walter Salles",p:"Brasil",s:0},
+{t:"Ainda Estou Aqui",a:["ainda estou aqui"],e:"🏠🌊📷💔",y:2024,g:"Drama",d:"Walter Salles",p:"Brasil",s:0},
+{t:"O Auto da Compadecida",a:["o auto da compadecida"],e:"🌵🎭⛪😇",y:2000,g:"Comédia",d:"Guel Arraes",p:"Brasil",s:0},
+{t:"Lisbela e o Prisioneiro",a:["lisbela e o prisioneiro"],e:"🎪💘🔒🌵",y:2003,g:"Comédia",d:"Guel Arraes",p:"Brasil",s:0},
+{t:"Minha Mãe é uma Peça",a:["minha mae e uma peca"],e:"👩🏠📞😂",y:2013,g:"Comédia",d:"André Pellenz",p:"Brasil",s:0},
+{t:"Bacurau",a:["bacurau"],e:"🌵🏘️🛸🔫",y:2019,g:"Drama",d:"Kleber Mendonça Filho e Juliano Dornelles",p:"Brasil",s:0},
+{t:"Que Horas Ela Volta?",a:["que horas ela volta"],e:"🏠🏊👩🎓",y:2015,g:"Drama",d:"Anna Muylaert",p:"Brasil",s:0},
+{t:"De Volta para o Futuro",a:["de volta para o futuro","back to the future"],e:"🚗⚡⏰🛹",y:1985,g:"Ficção científica",d:"Robert Zemeckis",p:"EUA",s:0},
+{t:"Os Caça-Fantasmas",a:["os caca fantasmas","ghostbusters"],e:"👻🚫🚗🔦",y:1984,g:"Comédia",d:"Ivan Reitman",p:"EUA",s:0},
+{t:"Indiana Jones e os Caçadores da Arca Perdida",a:["indiana jones e os cacadores da arca perdida","raiders of the lost ark"],e:"🤠🐍🪨🏺",y:1981,g:"Aventura",d:"Steven Spielberg",p:"EUA",s:0},
+{t:"Rocky: Um Lutador",a:["rocky um lutador","rocky"],e:"🥊🏃🪜🏆",y:1976,g:"Drama",d:"John G. Avildsen",p:"EUA",s:0},
+{t:"Karatê Kid: A Hora da Verdade",a:["karate kid a hora da verdade","the karate kid"],e:"🥋🚗🎨🏆",y:1984,g:"Drama",d:"John G. Avildsen",p:"EUA",s:0},
+{t:"Esqueceram de Mim",a:["esqueceram de mim","home alone"],e:"🏠👦🎄🪤",y:1990,g:"Comédia",d:"Chris Columbus",p:"EUA",s:0},
+{t:"Uma Linda Mulher",a:["uma linda mulher","pretty woman"],e:"👗🏨💎🚗",y:1990,g:"Romance",d:"Garry Marshall",p:"EUA",s:0},
+{t:"Dirty Dancing: Ritmo Quente",a:["dirty dancing ritmo quente","dirty dancing"],e:"💃🕺🏖️🎶",y:1987,g:"Romance",d:"Emile Ardolino",p:"EUA",s:0},
+{t:"Grease: Nos Tempos da Brilhantina",a:["grease nos tempos da brilhantina","grease"],e:"🚗💃🎤🏫",y:1978,g:"Musical",d:"Randal Kleiser",p:"EUA",s:0},
+{t:"Mamma Mia!",a:["mamma mia"],e:"🏝️👰🎤👨",y:2008,g:"Musical",d:"Phyllida Lloyd",p:"Reino Unido",s:0},
+{t:"La La Land: Cantando Estações",a:["la la land cantando estacoes","la la land"],e:"🎹💃🌃⭐",y:2016,g:"Musical",d:"Damien Chazelle",p:"EUA",s:0},
+{t:"Bohemian Rhapsody",a:["bohemian rhapsody"],e:"🎤👑🎸🏟️",y:2018,g:"Drama",d:"Bryan Singer",p:"Reino Unido",s:0},
+{t:"Viva: A Vida é uma Festa",a:["viva a vida e uma festa","coco"],e:"🎸💀🌼🎶",y:2017,g:"Animação",d:"Lee Unkrich",p:"EUA",s:0},
+{t:"Up: Altas Aventuras",a:["up altas aventuras","up"],e:"🏠🎈👴🐶",y:2009,g:"Animação",d:"Pete Docter",p:"EUA",s:0},
+{t:"Wall-E",a:["wall e","wall-e"],e:"🤖🌱🚀🗑️",y:2008,g:"Animação",d:"Andrew Stanton",p:"EUA",s:0},
+{t:"Monstros S.A.",a:["monstros sa","monsters inc"],e:"👹🚪👧😱",y:2001,g:"Animação",d:"Pete Docter",p:"EUA",s:0},
+{t:"Os Incríveis",a:["os incriveis","the incredibles"],e:"🦸👨‍👩‍👧‍👦🏝️🤖",y:2004,g:"Animação",d:"Brad Bird",p:"EUA",s:0},
+{t:"Ratatouille",a:["ratatouille"],e:"🐀👨‍🍳🍲🗼",y:2007,g:"Animação",d:"Brad Bird",p:"EUA",s:0},
+{t:"Kung Fu Panda",a:["kung fu panda"],e:"🐼🥋🍜🐯",y:2008,g:"Animação",d:"Mark Osborne e John Stevenson",p:"EUA",s:0},
+{t:"Madagascar",a:["madagascar"],e:"🦁🦓🦒🏝️",y:2005,g:"Animação",d:"Eric Darnell e Tom McGrath",p:"EUA",s:0},
+{t:"A Era do Gelo",a:["a era do gelo","ice age"],e:"🦣🦥❄️🌰",y:2002,g:"Animação",d:"Chris Wedge",p:"EUA",s:0},
+{t:"Minions",a:["minions"],e:"💛🍌👓🦹",y:2015,g:"Animação",d:"Kyle Balda e Pierre Coffin",p:"EUA",s:0},
+{t:"Meu Malvado Favorito",a:["meu malvado favorito","despicable me"],e:"🌕🚀👧💛",y:2010,g:"Animação",d:"Pierre Coffin e Chris Renaud",p:"EUA",s:0},
+{t:"Moana: Um Mar de Aventuras",a:["moana um mar de aventuras","moana"],e:"🌊⛵🐓🌺",y:2016,g:"Animação",d:"Ron Clements e John Musker",p:"EUA",s:0},
+{t:"Encanto",a:["encanto"],e:"🏠🦋🕯️👩",y:2021,g:"Animação",d:"Jared Bush e Byron Howard",p:"EUA",s:0},
+{t:"Soul",a:["soul"],e:"🎹👻🌌🎷",y:2020,g:"Animação",d:"Pete Docter",p:"EUA",s:0},
+{t:"Batman: O Cavaleiro das Trevas",a:["batman o cavaleiro das trevas","the dark knight"],e:"🦇🃏🏙️🏍️",y:2008,g:"Ação",d:"Christopher Nolan",p:"EUA",s:0},
+{t:"Homem de Ferro",a:["homem de ferro","iron man"],e:"🤖❤️🔧🚀",y:2008,g:"Ação",d:"Jon Favreau",p:"EUA",s:0},
+{t:"Pantera Negra",a:["pantera negra","black panther"],e:"🐆👑🌍💜",y:2018,g:"Ação",d:"Ryan Coogler",p:"EUA",s:0},
+{t:"Capitão América: Guerra Civil",a:["capitao america guerra civil","captain america civil war"],e:"🛡️🦸✈️👊",y:2016,g:"Ação",d:"Anthony e Joe Russo",p:"EUA",s:0},
+{t:"Mulher-Maravilha",a:["mulher maravilha","wonder woman"],e:"👸⚔️🛡️🏝️",y:2017,g:"Ação",d:"Patty Jenkins",p:"EUA",s:0},
+{t:"Aquaman",a:["aquaman"],e:"🔱🌊🐙👑",y:2018,g:"Ação",d:"James Wan",p:"EUA",s:0},
+{t:"Deadpool",a:["deadpool"],e:"⚔️🔴😂🏍️",y:2016,g:"Ação",d:"Tim Miller",p:"EUA",s:0},
+{t:"Logan",a:["logan"],e:"🐺⚔️🚗👧",y:2017,g:"Ação",d:"James Mangold",p:"EUA",s:0},
+{t:"Duna",a:["duna","dune"],e:"🏜️🪱🚀⚔️",y:2021,g:"Ficção científica",d:"Denis Villeneuve",p:"EUA",s:0},
+{t:"Oppenheimer",a:["oppenheimer"],e:"💥🔬🎩🏜️",y:2023,g:"Drama",d:"Christopher Nolan",p:"EUA",s:0},
+{t:"Barbie",a:["barbie"],e:"💗👱‍♀️🏠🚗",y:2023,g:"Comédia",d:"Greta Gerwig",p:"EUA",s:0},
+{t:"Top Gun: Maverick",a:["top gun maverick"],e:"✈️🕶️🏍️☀️",y:2022,g:"Ação",d:"Joseph Kosinski",p:"EUA",s:0},
+{t:"Velozes e Furiosos",a:["velozes e furiosos","the fast and the furious"],e:"🚗💨🏁🔧",y:2001,g:"Ação",d:"Rob Cohen",p:"EUA",s:0},
+{t:"John Wick: De Volta ao Jogo",a:["john wick de volta ao jogo","john wick"],e:"🐶🔫🤵🏨",y:2014,g:"Ação",d:"Chad Stahelski",p:"EUA",s:0},
+{t:"Missão: Impossível",a:["missao impossivel","mission impossible"],e:"🕵️💣🧗💻",y:1996,g:"Ação",d:"Brian De Palma",p:"EUA",s:0},
+{t:"007: Operação Skyfall",a:["007 operacao skyfall","skyfall"],e:"🕵️🍸🔫🏙️",y:2012,g:"Ação",d:"Sam Mendes",p:"Reino Unido",s:0},
+{t:"O Silêncio dos Inocentes",a:["o silencio dos inocentes","the silence of the lambs"],e:"🦋🕵️‍♀️🔒🐑",y:1991,g:"Suspense",d:"Jonathan Demme",p:"EUA",s:0},
+{t:"Seven: Os Sete Crimes Capitais",a:["seven os sete crimes capitais","se7en"],e:"📦🌧️🕵️7️⃣",y:1995,g:"Suspense",d:"David Fincher",p:"EUA",s:0},
+{t:"O Sexto Sentido",a:["o sexto sentido","the sixth sense"],e:"👦👻🏠🔦",y:1999,g:"Suspense",d:"M. Night Shyamalan",p:"EUA",s:0},
+{t:"It: A Coisa",a:["it a coisa","it"],e:"🤡🎈🌧️🚲",y:2017,g:"Terror",d:"Andy Muschietti",p:"EUA",s:0},
+{t:"Invocação do Mal",a:["invocacao do mal","the conjuring"],e:"🏠👻🕯️📿",y:2013,g:"Terror",d:"James Wan",p:"EUA",s:0},
+{t:"Corra!",a:["corra","get out"],e:"🏠🪑☕😱",y:2017,g:"Terror",d:"Jordan Peele",p:"EUA",s:0},
+{t:"O Iluminado",a:["o iluminado","the shining"],e:"🏨❄️🪓👦",y:1980,g:"Terror",d:"Stanley Kubrick",p:"EUA",s:0},
+{t:"Psicose",a:["psicose","psycho"],e:"🚿🔪🏨🌧️",y:1960,g:"Suspense",d:"Alfred Hitchcock",p:"EUA",s:0},
+{t:"Casablanca",a:["casablanca"],e:"✈️🎹💔🌴",y:1942,g:"Romance",d:"Michael Curtiz",p:"EUA",s:0},
+{t:"E o Vento Levou",a:["e o vento levou","gone with the wind"],e:"🌪️🏠👗🔥",y:1939,g:"Drama",d:"Victor Fleming",p:"EUA",s:0},
+{t:"O Mágico de Oz",a:["o magico de oz","the wizard of oz"],e:"🌪️👠🦁🌈",y:1939,g:"Fantasia",d:"Victor Fleming",p:"EUA",s:0},
+{t:"Cantando na Chuva",a:["cantando na chuva","singin in the rain"],e:"☔💃🎬🌧️",y:1952,g:"Musical",d:"Stanley Donen e Gene Kelly",p:"EUA",s:0},
+{t:"Parasita",a:["parasita","parasite","gisaengchung"],e:"🏠🪨🌧️👨‍👩‍👧‍👦",y:2019,g:"Suspense",d:"Bong Joon-ho",p:"Coreia do Sul",s:0},
+{t:"O Fabuloso Destino de Amélie Poulain",a:["o fabuloso destino de amelie poulain","amelie"],e:"🇫🇷☕📸💘",y:2001,g:"Comédia",d:"Jean-Pierre Jeunet",p:"França",s:0},
+{t:"A Vida é Bela",a:["a vida e bela","la vita e bella"],e:"🚂👨👦🎭",y:1997,g:"Drama",d:"Roberto Benigni",p:"Itália",s:0},
+{t:"O Labirinto do Fauno",a:["o labirinto do fauno","el laberinto del fauno"],e:"🌳🧚👧🌙",y:2006,g:"Fantasia",d:"Guillermo del Toro",p:"Espanha",s:0},
+{t:"Breaking Bad",a:["breaking bad"],e:"🧪🏜️👨‍🏫💵",y:2008,g:"Drama",d:"Vince Gilligan",p:"EUA",s:1},
+{t:"Game of Thrones",a:["game of thrones"],e:"🐉👑⚔️❄️",y:2011,g:"Fantasia",d:"David Benioff e D. B. Weiss",p:"EUA",s:1},
+{t:"Stranger Things",a:["stranger things"],e:"🚲🔦👾🧇",y:2016,g:"Ficção científica",d:"Matt e Ross Duffer",p:"EUA",s:1},
+{t:"La Casa de Papel",a:["la casa de papel"],e:"🎭💵🏦🔴",y:2017,g:"Crime",d:"Álex Pina",p:"Espanha",s:1},
+{t:"Round 6",a:["round 6","squid game"],e:"🦑🔺💵🎮",y:2021,g:"Drama",d:"Hwang Dong-hyuk",p:"Coreia do Sul",s:1},
+{t:"The Office",a:["the office"],e:"🏢📄☕😬",y:2005,g:"Comédia",d:"Greg Daniels",p:"EUA",s:1},
+{t:"Friends",a:["friends"],e:"☕🛋️🏙️👫",y:1994,g:"Comédia",d:"David Crane e Marta Kauffman",p:"EUA",s:1},
+{t:"Chaves",a:["chaves","el chavo del ocho"],e:"🏘️🛢️🥪😂",y:1971,g:"Comédia",d:"Roberto Gómez Bolaños",p:"México",s:1},
+{t:"Chapolin Colorado",a:["chapolin colorado","el chapulin colorado"],e:"❤️🐜🔨😂",y:1970,g:"Comédia",d:"Roberto Gómez Bolaños",p:"México",s:1},
+{t:"The Walking Dead",a:["the walking dead"],e:"🧟🏚️🔫🌲",y:2010,g:"Terror",d:"Frank Darabont",p:"EUA",s:1},
+{t:"Dark",a:["dark"],e:"⏰🕳️🌲🚲",y:2017,g:"Ficção científica",d:"Baran bo Odar e Jantje Friese",p:"Alemanha",s:1},
+{t:"Wandinha",a:["wandinha","wednesday"],e:"🖤🏫✋🎻",y:2022,g:"Comédia",d:"Tim Burton",p:"EUA",s:1},
+{t:"The Last of Us",a:["the last of us"],e:"🍄🧟🎒🏚️",y:2023,g:"Drama",d:"Craig Mazin e Neil Druckmann",p:"EUA",s:1},
+{t:"Lupin",a:["lupin"],e:"🎩💎🗼🕵️",y:2021,g:"Crime",d:"George Kay",p:"França",s:1},
+{t:"Os Simpsons",a:["os simpsons","the simpsons"],e:"💛🍩🏠📺",y:1989,g:"Animação",d:"Matt Groening",p:"EUA",s:1},
+{t:"Bob Esponja",a:["bob esponja","spongebob squarepants"],e:"🧽🍔🌊⭐",y:1999,g:"Animação",d:"Stephen Hillenburg",p:"EUA",s:1},
+{t:"Naruto",a:["naruto"],e:"🍥🦊🥷🍜",y:2002,g:"Animação",d:"Masashi Kishimoto",p:"Japão",s:1},
+{t:"Dragon Ball Z",a:["dragon ball z"],e:"🐉🔮💥🥋",y:1989,g:"Animação",d:"Akira Toriyama",p:"Japão",s:1},
+{t:"One Piece",a:["one piece"],e:"🏴‍☠️⛵🍖🗺️",y:1999,g:"Animação",d:"Eiichiro Oda",p:"Japão",s:1},
+{t:"Pokémon",a:["pokemon"],e:"⚡🐭🔴🌿",y:1997,g:"Animação",d:"Satoshi Tajiri",p:"Japão",s:1},
+{t:"Os Cavaleiros do Zodíaco",a:["os cavaleiros do zodiaco","saint seiya"],e:"♈🛡️⭐🥋",y:1986,g:"Animação",d:"Masami Kurumada",p:"Japão",s:1},
+{t:"A Grande Família",a:["a grande familia"],e:"🏠👨‍👩‍👧‍👦📺🍺",y:2001,g:"Comédia",d:"Oduvaldo Vianna Filho",p:"Brasil",s:1},
+{t:"Malhação",a:["malhacao"],e:"🏫❤️🎸👩‍🎓",y:1995,g:"Drama",d:"Andréa Maltarolli",p:"Brasil",s:1},
+{t:"Sítio do Picapau Amarelo",a:["sitio do picapau amarelo"],e:"🌳👧🎎🐷",y:2001,g:"Fantasia",d:"Monteiro Lobato",p:"Brasil",s:1}
+];
+var DESENHO_WORDS = [
+"cachorro","gato","elefante","girafa","leão","tigre","zebra","macaco","panda","coelho",
+"cavalo","vaca","porco","galinha","pato","peixe","tubarao","baleia","golfinho","tartaruga",
+"borboleta","abelha","aranha","cobra","sapo","coruja","pinguim","urso","lobo","raposa",
+"carro","ônibus","bicicleta","moto","avião","helicóptero","barco","trem","foguete","caminhao",
+"casa","castelo","escola","hospital","praia","montanha","floresta","deserto","ilha","ponte",
+"sol","lua","estrela","nuvem","chuva","arco-íris","neve","vulcão","rio","cachoeira",
+"pizza","hambúrguer","batata frita","sorvete","bolo","chocolate","banana","maçã","morango","melancia",
+"pipoca","sushi","taco","queijo","ovo frito","café","suco","refrigerante","brigadeiro","coxinha",
+"bola de futebol","gol","chuteira","troféu","medalha","apito","cartão vermelho","goleiro","estádio","torcida",
+"camisa de time","escanteio","pênalti","cabeceio","drible","juiz","trave","campo","chute","defesa",
+"médico","professor","bombeiro","policial","chef","astronauta","pirata","palhaco","mago","super-herói",
+"dentista","fazendeiro","pescador","carteiro","músico","pintor","cientista","detetive","princesa","rei",
+"celular","computador","televisão","câmera","violão","piano","tambor","microfone","livro","óculos",
+"guarda-chuva","mochila","relógio","chave","tesoura","martelo","escada","cadeira","mesa","cama",
+"dragão","unicórnio","robô","alienígena","fantasma","vampiro","zumbi","ninja","samurai","cavaleiro",
+"pokébola","espada","escudo","varinha mágica","poder","portal","nave espacial","controle de videogame","joystick","headset",
+"dançar","correr","nadar","dormir","comer","cantar","pescar","escalar","pular corda","andar de skate",
+"abraço","beijo","aniversário","casamento","festa junina","carnaval","natal","halloween","páscoa","formatura",
+"torre eiffel","cristo redentor","piramide","estátua da liberdade","muralha","farol","parque","cinema","circo","zoologico",
+"geladeira","fogao","sofá","banheira","espelho","janela","porta","telhado","jardim","piscina",
+"abelha rainha","formiga","caracol","polvo","caranguejo","canguru","hipopotamo","rinoceronte","camelo","preguiça",
+"skate","patins","surf","paraquedas","balão","barraca","fogueira","lanterna","mapa do tesouro","baú do tesouro"
+];
+
+// Dados originais para jogo de festa em pt-BR. A primeira opção de cada pergunta é a correta.
+var QUIZ_DB = [
+{q:"Qual é o maior planeta do Sistema Solar?",o:["Júpiter","Saturno","Netuno","Terra"],x:"Júpiter é o maior planeta do Sistema Solar."},
+{q:"Quantos lados tem um hexágono?",o:["Seis","Cinco","Sete","Oito"],x:"Um hexágono tem seis lados."},
+{q:"Qual é o símbolo químico da água?",o:["H2O","CO2","O2","NaCl"],x:"A água é formada por dois átomos de hidrogênio e um de oxigênio."},
+{q:"Quem pintou a Mona Lisa?",o:["Leonardo da Vinci","Michelangelo","Rafael","Rembrandt"],x:"A Mona Lisa foi pintada por Leonardo da Vinci."},
+{q:"Quantos minutos há em duas horas e meia?",o:["150","120","140","180"],x:"Duas horas e meia equivalem a 150 minutos."},
+{q:"Qual instrumento mede a temperatura?",o:["Termômetro","Barômetro","Altímetro","Velocímetro"],x:"O termômetro é usado para medir temperatura."},
+{q:"Qual é a língua mais falada no mundo como língua materna?",o:["Mandarim","Inglês","Hindi","Espanhol"],x:"O mandarim tem o maior número de falantes nativos."},
+{q:"Quantos continentes são reconhecidos no modelo mais comum de sete continentes?",o:["Sete","Cinco","Seis","Oito"],x:"O modelo mais comum divide o mundo em sete continentes."},
+{q:"Qual é o metal líquido à temperatura ambiente mais conhecido?",o:["Mercúrio","Chumbo","Estanho","Alumínio"],x:"O mercúrio é líquido à temperatura ambiente."},
+{q:"Em que ano o ser humano pisou na Lua pela primeira vez?",o:["1969","1959","1975","1981"],x:"A Apollo 11 pousou na Lua em 1969."},
+{q:"Qual é a capital da Austrália?",o:["Camberra","Sydney","Melbourne","Perth"],x:"Camberra é a capital da Austrália."},
+{q:"Qual animal é conhecido como o maior mamífero terrestre?",o:["Elefante-africano","Girafa","Hipopótamo","Rinoceronte-branco"],x:"O elefante-africano é o maior mamífero terrestre."},
+{q:"Quantos graus tem um ângulo reto?",o:["90 graus","45 graus","180 graus","60 graus"],x:"Um ângulo reto mede 90 graus."},
+{q:"Qual é a moeda oficial do Japão?",o:["Iene","Won","Yuan","Ringgit"],x:"A moeda oficial do Japão é o iene."},
+{q:"Quem escreveu Dom Quixote?",o:["Miguel de Cervantes","Lope de Vega","Jorge Luis Borges","Gabriel García Márquez"],x:"Dom Quixote foi escrito por Miguel de Cervantes."},
+{q:"Qual é o órgão que bombeia o sangue pelo corpo humano?",o:["Coração","Fígado","Pulmão","Rim"],x:"O coração bombeia o sangue pela circulação."},
+{q:"Qual gás as plantas absorvem da atmosfera para a fotossíntese?",o:["Dióxido de carbono","Oxigênio","Nitrogênio","Hélio"],x:"As plantas absorvem dióxido de carbono na fotossíntese."},
+{q:"Quantos jogadores de cada equipe entram em campo no futebol tradicional?",o:["11","10","9","12"],x:"Cada equipe de futebol tem 11 jogadores em campo."},
+{q:"De quantos em quantos anos acontece a Copa do Mundo masculina de futebol?",o:["4 anos","2 anos","3 anos","5 anos"],x:"A Copa do Mundo masculina ocorre a cada quatro anos."},
+{q:"Qual seleção venceu a primeira Copa do Mundo, em 1930?",o:["Uruguai","Brasil","Argentina","Itália"],x:"O Uruguai venceu a Copa de 1930, disputada em seu país."},
+{q:"Em qual país nasceu Pelé?",o:["Brasil","Argentina","Portugal","Uruguai"],x:"Pelé nasceu em Três Corações, no Brasil."},
+{q:"Quantos títulos mundiais de Copa do Mundo o Brasil masculino tem?",o:["Cinco","Quatro","Seis","Três"],x:"O Brasil venceu cinco Copas do Mundo masculinas."},
+{q:"Qual clube é conhecido pelo apelido de Galo?",o:["Atlético Mineiro","Botafogo","Corinthians","Grêmio"],x:"O Atlético Mineiro é conhecido como Galo."},
+{q:"Qual é a posição do jogador que fica principalmente na defesa central?",o:["Zagueiro","Centroavante","Ponta","Meia-armador"],x:"O zagueiro atua principalmente na defesa central."},
+{q:"Em que ano o Brasil venceu sua primeira Copa do Mundo?",o:["1958","1950","1962","1970"],x:"O Brasil conquistou sua primeira Copa em 1958."},
+{q:"Qual país sediou a Copa do Mundo de 2014?",o:["Brasil","Alemanha","África do Sul","Rússia"],x:"A Copa de 2014 foi realizada no Brasil."},
+{q:"Quem é conhecido como Fenômeno no futebol brasileiro?",o:["Ronaldo Nazário","Ronaldinho Gaúcho","Romário","Rivaldo"],x:"Ronaldo Nazário ficou conhecido como Fenômeno."},
+{q:"Qual competição europeia de clubes tem o troféu conhecido como Orelhuda?",o:["Liga dos Campeões da UEFA","Liga Europa","Copa da Inglaterra","Supercopa da UEFA"],x:"O troféu da Liga dos Campeões é apelidado de Orelhuda."},
+{q:"Quantos minutos dura o tempo regulamentar de uma partida de futebol, sem acréscimos?",o:["90 minutos","80 minutos","100 minutos","120 minutos"],x:"Uma partida tem dois tempos de 45 minutos."},
+{q:"Qual seleção é conhecida como Albiceleste?",o:["Argentina","Uruguai","Chile","Paraguai"],x:"A seleção argentina é chamada de Albiceleste."},
+{q:"Em qual cidade fica o estádio do Maracanã?",o:["Rio de Janeiro","São Paulo","Belo Horizonte","Salvador"],x:"O Maracanã fica no Rio de Janeiro."},
+{q:"Qual jogador brasileiro venceu a Bola de Ouro em 2007?",o:["Kaká","Ronaldinho Gaúcho","Neymar","Adriano"],x:"Kaká venceu a Bola de Ouro em 2007."},
+{q:"Qual é o nome do torneio brasileiro de pontos corridos da primeira divisão?",o:["Campeonato Brasileiro Série A","Copa do Brasil","Copa Libertadores","Campeonato Paulista"],x:"A Série A é a primeira divisão do Campeonato Brasileiro."},
+{q:"Qual país venceu a Copa do Mundo masculina de 2022?",o:["Argentina","França","Croácia","Marrocos"],x:"A Argentina venceu a Copa de 2022 no Catar."},
+{q:"Qual clube português é conhecido como Águias?",o:["Benfica","Porto","Sporting","Braga"],x:"O Benfica é conhecido pelo apelido de Águias."},
+{q:"No futebol, o que acontece quando um jogador recebe dois cartões amarelos na mesma partida?",o:["Ele é expulso","Ele sai por cinco minutos","O time perde um pênalti","Nada acontece"],x:"Dois cartões amarelos resultam em expulsão."},
+{q:"Quem é o protagonista da série de jogos The Legend of Zelda?",o:["Link","Zelda","Ganondorf","Mario"],x:"Link é o protagonista jogável da série Zelda."},
+{q:"Qual empresa criou o PlayStation?",o:["Sony","Nintendo","Microsoft","Sega"],x:"O PlayStation foi criado pela Sony."},
+{q:"Em Star Wars, quem é o pai de Luke Skywalker?",o:["Darth Vader","Obi-Wan Kenobi","Yoda","Han Solo"],x:"Darth Vader, Anakin Skywalker, é o pai de Luke."},
+{q:"Qual é o nome do encanador protagonista da Nintendo?",o:["Mario","Luigi","Wario","Toad"],x:"Mario é o encanador mais famoso da Nintendo."},
+{q:"Em qual filme um navio de luxo afunda após bater em um iceberg?",o:["Titanic","Avatar","Gladiador","Interestelar"],x:"Titanic conta a história do naufrágio do navio homônimo."},
+{q:"Qual super-herói é conhecido como Homem-Morcego?",o:["Batman","Homem-Aranha","Superman","Flash"],x:"Batman também é chamado de Homem-Morcego."},
+{q:"No jogo Minecraft, qual material é usado para fazer a mesa de encantamentos junto com obsidiana e livro?",o:["Diamante","Ferro","Ouro","Esmeralda"],x:"A mesa de encantamentos usa diamantes, obsidiana e um livro."},
+{q:"Qual é o nome do bruxo protagonista da série Harry Potter?",o:["Harry Potter","Ron Weasley","Draco Malfoy","Neville Longbottom"],x:"Harry Potter é o protagonista da série."},
+{q:"Qual console da Nintendo é conhecido por controles destacáveis e uso portátil e na TV?",o:["Nintendo Switch","Wii U","GameCube","Nintendo 64"],x:"O Nintendo Switch pode ser usado como portátil ou ligado à TV."},
+{q:"Em O Senhor dos Anéis, quem carrega o Um Anel até Mordor?",o:["Frodo Bolseiro","Samwise Gamgee","Gandalf","Aragorn"],x:"Frodo é o portador do Um Anel."},
+{q:"Qual personagem de videogame coleta anéis dourados?",o:["Sonic","Crash Bandicoot","Spyro","Rayman"],x:"Sonic coleta anéis dourados em seus jogos."},
+{q:"Qual filme da Pixar acompanha o peixe-palhaço Marlin em busca do filho?",o:["Procurando Nemo","Monstros S.A.","Toy Story","Up: Altas Aventuras"],x:"Procurando Nemo acompanha a busca de Marlin por Nemo."},
+{q:"Qual é a identidade secreta do Homem-Aranha mais conhecido?",o:["Peter Parker","Bruce Wayne","Clark Kent","Tony Stark"],x:"Peter Parker é o Homem-Aranha mais conhecido."},
+{q:"Em Pokémon, qual é a evolução do Pikachu?",o:["Raichu","Pichu","Jolteon","Eevee"],x:"Pikachu evolui para Raichu com uma Pedra do Trovão."},
+{q:"Qual diretor fez os filmes Jurassic Park e E.T.?",o:["Steven Spielberg","James Cameron","Ridley Scott","Christopher Nolan"],x:"Steven Spielberg dirigiu Jurassic Park e E.T."},
+{q:"No universo Marvel, qual metal fictício está ligado a Wakanda?",o:["Vibranium","Adamantium","Kryptonita","Mithril"],x:"Wakanda é conhecida pelo vibranium."},
+{q:"Qual jogo popularizou o gênero battle royale com construção de estruturas?",o:["Fortnite","Tetris","FIFA","The Sims"],x:"Fortnite ficou conhecido pelo battle royale com construções."},
+{q:"Quem interpreta o Coringa no filme Batman: O Cavaleiro das Trevas, de 2008?",o:["Heath Ledger","Joaquin Phoenix","Jack Nicholson","Jared Leto"],x:"Heath Ledger interpretou o Coringa nesse filme."},
+{q:"Qual é o nome da escola de magia de Harry Potter?",o:["Hogwarts","Nárnia","Terra-média","Valfenda"],x:"Hogwarts é a escola de magia da série."},
+{q:"Em qual jogo os jogadores capturam criaturas em Poké Bolas?",o:["Pokémon","Digimon World","Monster Hunter","Palworld"],x:"Em Pokémon, as criaturas são capturadas com Poké Bolas."},
+{q:"Qual é a capital do Brasil?",o:["Brasília","Rio de Janeiro","São Paulo","Salvador"],x:"Brasília é a capital federal do Brasil."},
+{q:"Qual é o maior estado brasileiro em área?",o:["Amazonas","Pará","Mato Grosso","Minas Gerais"],x:"O Amazonas é o maior estado brasileiro em área."},
+{q:"Em que ano foi proclamada a Independência do Brasil?",o:["1822","1889","1500","1930"],x:"A Independência do Brasil foi proclamada em 1822."},
+{q:"Qual grande rio se forma próximo a Manaus pelo encontro do Rio Negro com o Solimões?",o:["Rio Amazonas","Rio São Francisco","Rio Paraná","Rio Tocantins"],x:"O encontro do Rio Negro com o Solimões forma o Rio Amazonas."},
+{q:"Qual é a moeda oficial do Brasil?",o:["Real","Peso","Cruzeiro","Dólar"],x:"A moeda oficial do Brasil é o real."},
+{q:"Quem foi o primeiro presidente do Brasil?",o:["Deodoro da Fonseca","Getúlio Vargas","Floriano Peixoto","Prudente de Morais"],x:"Deodoro da Fonseca foi o primeiro presidente do Brasil."},
+{q:"Qual cidade brasileira é conhecida como Cidade Maravilhosa?",o:["Rio de Janeiro","Recife","Fortaleza","Curitiba"],x:"O Rio de Janeiro é chamado de Cidade Maravilhosa."},
+{q:"Qual é o bioma brasileiro conhecido pela vegetação seca e cactos no Nordeste?",o:["Caatinga","Cerrado","Pantanal","Pampa"],x:"A caatinga é típica do semiárido nordestino."},
+{q:"Quantos estados tem o Brasil, sem contar o Distrito Federal?",o:["26","27","25","24"],x:"O Brasil tem 26 estados e o Distrito Federal."},
+{q:"Qual festa popular brasileira é famosa pelos desfiles de escolas de samba no Rio?",o:["Carnaval","Festa Junina","Oktoberfest","Parintins"],x:"Os desfiles de escolas de samba acontecem no Carnaval."},
+{q:"Qual escritor brasileiro escreveu Dom Casmurro?",o:["Machado de Assis","José de Alencar","Jorge Amado","Clarice Lispector"],x:"Dom Casmurro é obra de Machado de Assis."},
+{q:"Qual é o ponto mais alto do Brasil?",o:["Pico da Neblina","Pico da Bandeira","Monte Roraima","Pico do Itacolomi"],x:"O Pico da Neblina é o ponto mais alto do Brasil."},
+{q:"Em qual região do Brasil fica o Pantanal, principalmente?",o:["Centro-Oeste","Nordeste","Sul","Sudeste"],x:"O Pantanal brasileiro fica principalmente no Centro-Oeste."},
+{q:"Qual cidade é a maior do Brasil em população?",o:["São Paulo","Rio de Janeiro","Brasília","Salvador"],x:"São Paulo é a cidade mais populosa do Brasil."},
+{q:"Quem proclamou a República no Brasil em 1889?",o:["Deodoro da Fonseca","Dom Pedro II","Getúlio Vargas","Juscelino Kubitschek"],x:"Deodoro da Fonseca proclamou a República em 1889."},
+{q:"Qual é a principal língua oficial do Brasil?",o:["Português","Espanhol","Inglês","Francês"],x:"O português é a língua oficial do Brasil."},
+{q:"Qual estado brasileiro tem Salvador como capital?",o:["Bahia","Pernambuco","Ceará","Maranhão"],x:"Salvador é a capital da Bahia."},
+{q:"Qual usina hidrelétrica fica na fronteira do Brasil com o Paraguai?",o:["Itaipu","Belo Monte","Tucuruí","Sobradinho"],x:"Itaipu fica na fronteira entre Brasil e Paraguai."},
+{q:"Qual é o nome da floresta tropical que ocupa grande parte do norte do Brasil?",o:["Amazônia","Mata Atlântica","Cerrado","Caatinga"],x:"A Amazônia ocupa grande parte do norte brasileiro."},
+{q:"Em que ano Brasília foi inaugurada como capital?",o:["1960","1950","1970","1945"],x:"Brasília foi inaugurada em 1960."},
+{q:"Qual é a fórmula química do sal de cozinha?",o:["NaCl","KCl","CaCO3","H2SO4"],x:"O sal de cozinha é cloreto de sódio, NaCl."},
+{q:"Qual planeta é conhecido como Planeta Vermelho?",o:["Marte","Vênus","Mercúrio","Júpiter"],x:"Marte é chamado de Planeta Vermelho."},
+{q:"Qual é a velocidade aproximada da luz no vácuo?",o:["300 mil km por segundo","150 mil km por segundo","30 mil km por segundo","1 milhão de km por segundo"],x:"A luz viaja a cerca de 300 mil quilômetros por segundo no vácuo."},
+{q:"Qual parte da célula contém a maior parte do DNA em células animais?",o:["Núcleo","Ribossomo","Mitocôndria","Membrana"],x:"O núcleo guarda a maior parte do DNA da célula."},
+{q:"Qual força mantém os planetas em órbita ao redor do Sol?",o:["Gravidade","Magnetismo","Atrito","Eletricidade"],x:"A gravidade mantém os planetas em órbita."},
+{q:"Quantos ossos tem um adulto humano, aproximadamente?",o:["206","186","226","256"],x:"Um adulto humano tem cerca de 206 ossos."},
+{q:"Qual é o principal gás da atmosfera da Terra?",o:["Nitrogênio","Oxigênio","Dióxido de carbono","Argônio"],x:"O nitrogênio compõe a maior parte da atmosfera."},
+{q:"Quem formulou a teoria da evolução por seleção natural?",o:["Charles Darwin","Isaac Newton","Albert Einstein","Gregor Mendel"],x:"Charles Darwin formulou a teoria da seleção natural."},
+{q:"Qual é a unidade de medida da força no Sistema Internacional?",o:["Newton","Joule","Watt","Pascal"],x:"A força é medida em newtons."},
+{q:"Qual animal passa por metamorfose de girino para adulto?",o:["Sapo","Cobra","Lagarto","Tartaruga"],x:"O sapo começa a vida como girino."},
+{q:"Qual é o maior órgão do corpo humano?",o:["Pele","Fígado","Coração","Pulmão"],x:"A pele é o maior órgão do corpo humano."},
+{q:"A que temperatura a água ferve ao nível do mar, em graus Celsius?",o:["100 graus","90 graus","80 graus","120 graus"],x:"Ao nível do mar, a água ferve a 100 graus Celsius."},
+{q:"Qual cientista é associado à equação E igual a mc ao quadrado?",o:["Albert Einstein","Niels Bohr","Galileu Galilei","Marie Curie"],x:"A equação é associada a Albert Einstein."},
+{q:"Qual é o nome do processo pelo qual as plantas produzem alimento usando luz?",o:["Fotossíntese","Respiração celular","Fermentação","Digestão"],x:"A fotossíntese usa luz para produzir alimento nas plantas."},
+{q:"Qual planeta tem os anéis mais visíveis e famosos?",o:["Saturno","Urano","Netuno","Marte"],x:"Saturno é famoso por seus anéis visíveis."},
+{q:"Qual é a capital da França?",o:["Paris","Londres","Roma","Madri"],x:"Paris é a capital da França."},
+{q:"Qual é o maior oceano da Terra?",o:["Oceano Pacífico","Oceano Atlântico","Oceano Índico","Oceano Ártico"],x:"O Pacífico é o maior oceano do planeta."},
+{q:"Em qual continente fica o Egito?",o:["África","Ásia","Europa","Oceania"],x:"O Egito fica no nordeste da África."},
+{q:"Qual é a montanha mais alta do mundo acima do nível do mar?",o:["Monte Everest","K2","Aconcágua","Kilimanjaro"],x:"O Everest é a montanha mais alta acima do nível do mar."},
+{q:"Qual país tem a maior área territorial do mundo?",o:["Rússia","Canadá","China","Estados Unidos"],x:"A Rússia é o maior país em área territorial."},
+{q:"Qual é a capital do Canadá?",o:["Ottawa","Toronto","Vancouver","Montreal"],x:"Ottawa é a capital do Canadá."},
+{q:"Qual deserto quente é o maior do mundo?",o:["Saara","Gobi","Atacama","Kalahari"],x:"O Saara é o maior deserto quente do mundo."},
+{q:"Qual rio atravessa o Egito e é vital para o país?",o:["Nilo","Eufrates","Jordão","Tigre"],x:"O Nilo atravessa o Egito de sul a norte."},
+{q:"Em qual país fica a Torre Eiffel?",o:["França","Itália","Bélgica","Espanha"],x:"A Torre Eiffel fica em Paris, na França."},
+{q:"Qual é a capital da Argentina?",o:["Buenos Aires","Córdoba","Rosário","Mendoza"],x:"Buenos Aires é a capital da Argentina."},
+{q:"Qual estreito separa a Europa da África entre Espanha e Marrocos?",o:["Estreito de Gibraltar","Estreito de Bering","Canal da Mancha","Estreito de Malaca"],x:"O Estreito de Gibraltar separa Espanha e Marrocos."},
+{q:"Qual é o menor país do mundo em área?",o:["Vaticano","Mônaco","Malta","Liechtenstein"],x:"O Vaticano é o menor país do mundo."},
+{q:"Em que ano terminou a Segunda Guerra Mundial?",o:["1945","1918","1939","1953"],x:"A Segunda Guerra Mundial terminou em 1945."},
+{q:"Qual civilização antiga construiu as pirâmides de Gizé?",o:["Egípcios","Romanos","Astecas","Gregos"],x:"Os antigos egípcios construíram as pirâmides de Gizé."},
+{q:"Quem foi o primeiro presidente dos Estados Unidos?",o:["George Washington","Abraham Lincoln","Thomas Jefferson","John Adams"],x:"George Washington foi o primeiro presidente dos Estados Unidos."},
+{q:"Qual muro caiu em 1989, simbolizando o fim da divisão de uma capital europeia?",o:["Muro de Berlim","Muralha da China","Muro de Adriano","Muro das Lamentações"],x:"O Muro de Berlim caiu em 1989."},
+{q:"Qual império antigo tinha Roma como capital?",o:["Império Romano","Império Otomano","Império Persa","Império Mongol"],x:"Roma foi a capital do Império Romano."},
+{q:"Em que século ocorreu a Revolução Francesa?",o:["Século XVIII","Século XVI","Século XIX","Século XX"],x:"A Revolução Francesa começou em 1789, no século XVIII."},
+{q:"Qual navegador português chegou à Índia por mar em 1498?",o:["Vasco da Gama","Pedro Álvares Cabral","Fernão de Magalhães","Cristóvão Colombo"],x:"Vasco da Gama chegou à Índia em 1498."},
+{q:"Qual guerra foi travada entre o Norte e o Sul dos Estados Unidos no século XIX?",o:["Guerra Civil Americana","Guerra de Independência","Guerra do Vietnã","Guerra da Coreia"],x:"A Guerra Civil Americana ocorreu entre 1861 e 1865."},
+{q:"Quem liderou a independência da Índia com resistência não violenta?",o:["Mahatma Gandhi","Jawaharlal Nehru","Indira Gandhi","Subhas Chandra Bose"],x:"Mahatma Gandhi liderou a resistência não violenta na Índia."},
+{q:"Qual civilização mesoamericana construiu Chichén Itzá?",o:["Maias","Incas","Astecas","Olmecas"],x:"Chichén Itzá foi uma cidade maia."},
+{q:"Em que ano o homem chegou à Lua com a Apollo 11 em relação à Guerra Fria?",o:["Durante a Guerra Fria","Antes da Primeira Guerra Mundial","Depois da queda da URSS","No século XIX"],x:"A Apollo 11 pousou na Lua em 1969, durante a Guerra Fria."},
+{q:"Qual é o nome da escrita antiga dos egípcios?",o:["Hieróglifos","Cuneiforme","Alfabeto grego","Runas"],x:"Os antigos egípcios usavam hieróglifos."},
+{q:"Qual país foi o primeiro a conceder voto às mulheres em nível nacional, em 1893?",o:["Nova Zelândia","Estados Unidos","Reino Unido","França"],x:"A Nova Zelândia concedeu voto às mulheres em 1893."},
+{q:"Quantos segundos há em um dia inteiro?",o:["86400","36000","72000","90000"],x:"Um dia tem 24 vezes 3600 segundos, totalizando 86400."},
+{q:"Qual é a cor obtida ao misturar azul e amarelo em tinta comum?",o:["Verde","Roxo","Laranja","Marrom"],x:"Azul e amarelo misturados formam verde."},
+{q:"Qual instrumento musical tem 88 teclas em seu modelo padrão?",o:["Piano","Violão","Flauta","Violino"],x:"O piano padrão tem 88 teclas."},
+{q:"Qual é o nome do triângulo com todos os lados iguais?",o:["Equilátero","Isósceles","Escaleno","Retângulo"],x:"Um triângulo equilátero tem os três lados iguais."},
+];
+
+var MAIOR_DB = [
+{n:"Índia",v:1451,u:"milhões de habitantes",c:"População de países"},
+{n:"China",v:1411,u:"milhões de habitantes",c:"População de países"},
+{n:"Estados Unidos",v:340,u:"milhões de habitantes",c:"População de países"},
+{n:"Indonésia",v:283,u:"milhões de habitantes",c:"População de países"},
+{n:"Paquistão",v:251,u:"milhões de habitantes",c:"População de países"},
+{n:"Nigéria",v:232,u:"milhões de habitantes",c:"População de países"},
+{n:"Brasil",v:216,u:"milhões de habitantes",c:"População de países"},
+{n:"Bangladesh",v:173,u:"milhões de habitantes",c:"População de países"},
+{n:"Rússia",v:144,u:"milhões de habitantes",c:"População de países"},
+{n:"México",v:130,u:"milhões de habitantes",c:"População de países"},
+{n:"Etiópia",v:129,u:"milhões de habitantes",c:"População de países"},
+{n:"Japão",v:124,u:"milhões de habitantes",c:"População de países"},
+{n:"Egito",v:116,u:"milhões de habitantes",c:"População de países"},
+{n:"Filipinas",v:115,u:"milhões de habitantes",c:"População de países"},
+{n:"Vietnã",v:101,u:"milhões de habitantes",c:"População de países"},
+{n:"Monte Everest",v:8849,u:"metros",c:"Altura de montanhas"},
+{n:"K2",v:8611,u:"metros",c:"Altura de montanhas"},
+{n:"Kangchenjunga",v:8586,u:"metros",c:"Altura de montanhas"},
+{n:"Lhotse",v:8516,u:"metros",c:"Altura de montanhas"},
+{n:"Makalu",v:8485,u:"metros",c:"Altura de montanhas"},
+{n:"Cho Oyu",v:8188,u:"metros",c:"Altura de montanhas"},
+{n:"Dhaulagiri",v:8167,u:"metros",c:"Altura de montanhas"},
+{n:"Manaslu",v:8163,u:"metros",c:"Altura de montanhas"},
+{n:"Nanga Parbat",v:8126,u:"metros",c:"Altura de montanhas"},
+{n:"Annapurna I",v:8091,u:"metros",c:"Altura de montanhas"},
+{n:"Aconcágua",v:6961,u:"metros",c:"Altura de montanhas"},
+{n:"Denali",v:6190,u:"metros",c:"Altura de montanhas"},
+{n:"Kilimanjaro",v:5895,u:"metros",c:"Altura de montanhas"},
+{n:"Mont Blanc",v:4808,u:"metros",c:"Altura de montanhas"},
+{n:"Pico da Neblina",v:2995,u:"metros",c:"Altura de montanhas"},
+{n:"Burj Khalifa",v:828,u:"metros",c:"Altura de prédios"},
+{n:"Merdeka 118",v:679,u:"metros",c:"Altura de prédios"},
+{n:"Shanghai Tower",v:632,u:"metros",c:"Altura de prédios"},
+{n:"Abraj Al Bait",v:601,u:"metros",c:"Altura de prédios"},
+{n:"Ping An Finance Centre",v:599,u:"metros",c:"Altura de prédios"},
+{n:"Lotte World Tower",v:555,u:"metros",c:"Altura de prédios"},
+{n:"One World Trade Center",v:541,u:"metros",c:"Altura de prédios"},
+{n:"Guangzhou CTF Finance Centre",v:530,u:"metros",c:"Altura de prédios"},
+{n:"CITIC Tower",v:528,u:"metros",c:"Altura de prédios"},
+{n:"Taipei 101",v:508,u:"metros",c:"Altura de prédios"},
+{n:"Shanghai World Financial Center",v:492,u:"metros",c:"Altura de prédios"},
+{n:"International Commerce Centre",v:484,u:"metros",c:"Altura de prédios"},
+{n:"Lakhta Center",v:462,u:"metros",c:"Altura de prédios"},
+{n:"Torres Petronas",v:452,u:"metros",c:"Altura de prédios"},
+{n:"Zifeng Tower",v:450,u:"metros",c:"Altura de prédios"},
+{n:"Avatar",v:2.92,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Vingadores: Ultimato",v:2.80,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Avatar: O Caminho da Água",v:2.32,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Titanic",v:2.26,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Star Wars: O Despertar da Força",v:2.07,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Vingadores: Guerra Infinita",v:2.05,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Homem-Aranha: Sem Volta para Casa",v:1.92,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Divertida Mente 2",v:1.70,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Jurassic World",v:1.67,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"O Rei Leão (2019)",v:1.66,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Os Vingadores",v:1.52,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Top Gun: Maverick",v:1.50,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Frozen 2",v:1.45,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Barbie",v:1.44,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Vingadores: Era de Ultron",v:1.40,u:"US$ bilhões",c:"Bilheteria de filmes"},
+{n:"Cristiano Ronaldo",v:920,u:"gols",c:"Gols na carreira"},
+{n:"Lionel Messi",v:850,u:"gols",c:"Gols na carreira"},
+{n:"Josef Bican",v:805,u:"gols",c:"Gols na carreira"},
+{n:"Romário",v:772,u:"gols",c:"Gols na carreira"},
+{n:"Pelé",v:767,u:"gols",c:"Gols na carreira"},
+{n:"Ferenc Puskás",v:746,u:"gols",c:"Gols na carreira"},
+{n:"Gerd Müller",v:735,u:"gols",c:"Gols na carreira"},
+{n:"Robert Lewandowski",v:680,u:"gols",c:"Gols na carreira"},
+{n:"Luis Suárez",v:580,u:"gols",c:"Gols na carreira"},
+{n:"Zlatan Ibrahimović",v:570,u:"gols",c:"Gols na carreira"},
+{n:"Karim Benzema",v:500,u:"gols",c:"Gols na carreira"},
+{n:"Neymar",v:450,u:"gols",c:"Gols na carreira"},
+{n:"Ronaldo Fenômeno",v:352,u:"gols",c:"Gols na carreira"},
+{n:"Kylian Mbappé",v:350,u:"gols",c:"Gols na carreira"},
+{n:"Erling Haaland",v:300,u:"gols",c:"Gols na carreira"},
+{n:"Bugatti Chiron Super Sport 300+",v:490,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"SSC Tuatara",v:455,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Koenigsegg Agera RS",v:447,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Hennessey Venom F5",v:437,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Bugatti Veyron Super Sport",v:431,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Bugatti Chiron",v:420,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Rimac Nevera",v:412,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"McLaren F1",v:386,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Aston Martin Valkyrie",v:355,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Mercedes-AMG One",v:352,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Lamborghini Aventador SVJ",v:350,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Porsche 918 Spyder",v:345,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Ferrari SF90 Stradale",v:340,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Porsche 911 Turbo S",v:330,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Lamborghini Huracán EVO",v:325,u:"km/h",c:"Velocidade máxima de carros"},
+{n:"Rio Nilo",v:6650,u:"km",c:"Comprimento de rios"},
+{n:"Rio Amazonas",v:6400,u:"km",c:"Comprimento de rios"},
+{n:"Rio Yangtzé",v:6300,u:"km",c:"Comprimento de rios"},
+{n:"Sistema Mississippi-Missouri",v:6275,u:"km",c:"Comprimento de rios"},
+{n:"Rio Ienissei",v:5539,u:"km",c:"Comprimento de rios"},
+{n:"Rio Amarelo",v:5464,u:"km",c:"Comprimento de rios"},
+{n:"Sistema Ob-Irtysh",v:5410,u:"km",c:"Comprimento de rios"},
+{n:"Rio Paraná",v:4880,u:"km",c:"Comprimento de rios"},
+{n:"Rio Congo",v:4700,u:"km",c:"Comprimento de rios"},
+{n:"Rio Amur",v:4444,u:"km",c:"Comprimento de rios"},
+{n:"Rio Lena",v:4400,u:"km",c:"Comprimento de rios"},
+{n:"Rio Mekong",v:4350,u:"km",c:"Comprimento de rios"},
+{n:"Rio Mackenzie",v:4241,u:"km",c:"Comprimento de rios"},
+{n:"Rio Níger",v:4180,u:"km",c:"Comprimento de rios"},
+{n:"Rio São Francisco",v:2830,u:"km",c:"Comprimento de rios"}
+];
+
+// Dados originais para jogo de festa (pt-BR): Termo, Conexões e Stop.
+
+var TERMO_WORDS = [
+  "FESTA","LIVRO","PRAIA","AMIGO","AMIGA","NOITE","TARDE","MANHA","TEMPO","MUNDO",
+  "TERRA","CHAMA","AREIA","VENTO","CHUVA","CALOR","CAMPO","CANTO","CARRO","CARTA",
+  "CASAL","CAUSA","CHAVE","CHEFE","CHORO","CIRCO","CLARO","CLIMA","CLUBE","COBRA",
+  "COISA","COLAR","CONTA","CONTO","CORAL","CORDA","CORPO","CORTE","CORVO","COSTA",
+  "COURO","COUVE","CREME","CRISE","CUICA","CULPA","CURVA","CURTO","CUSTO","DANCA",
+  "DENTE","DESDE","DIETA","DISCO","DIZER","DOIDO","DOLAR","DRAMA","DROGA","DUPLA",
+  "DUQUE","DURAR","AFETO","AGORA","AJUDA","ALBUM","ALUNO","ALUNA","AMORA","ANIMO",
+  "ANTES","APITO","APOIO","ARROZ","ASSIM","ASTRO","ATIVO","ATRIZ","AVISO","BAILE",
+  "BAIXO","BALAO","BALDE","BANCO","BANDA","BANHO","BARCO","BARRO","BEIJO","BEIRA",
+  "BESTA","BICHO","BINGO","BIRRA","BLUSA","BOLSO","BOMBA","BONDE","BORDA","BORRA",
+  "BRAVO","BREVE","BRIGA","BRISA","BROTO","BRUXA","BURRO","BUSCA","CABRA","CACAU",
+  "CAIXA","CALCA","CALDO","CALMA","CANAL","CANJA","CANOA","CAPIM","CAPUZ","CARGA",
+  "CARNE","CASCA","CASCO","CEDRO","CERCA","CERTO","CESTA","CHAPA","CHEIA","CHEIO",
+  "CICLO","CIDRA","CINCO","CINZA","CISNE","CIVIL","CLARA","COBRE","COFRE","COMER",
+  "COMUM","COVIL","CRAVO","CRIME","CRIAR","CRINA","CRUEL","CUECA","CULTO","CUNHA",
+  "CUPIM","CURAR","CURSO","CURTA","DARDO","DEBIL","DEDAL","DELTA","DENSO","DEVER",
+  "DIABO","DIGNO","DITAR","DOBRA","DOBRO","DOCAS","DOCIL","DORSO","DOTAR","DRAGA",
+  "DRENO","DUCHA","DUELO","DUETO","DUZIA","ECOAR","ELITE","EMAIL","ENFIM","ENJOO",
+  "ENTAO","ENTRE","ENVIO","EPOCA","EXAME","EXATO","EXITO","EXTRA","FACIL","FAIXA",
+  "FALAR","FALHA","FALSO","FALTA","FARDA","FAROL","FARPA","FARSA","FATAL","FATIA",
+  "FAUNA","FAVOR","FEBRE","FEIRA","FELIZ","FENDA","FERRO","FIBRA","FICAR","FICHA",
+  "FILHO","FILHA","FILME","FINAL","FIRMA","FIRME","FITAR","FIXAR","FLORA","FLUIR",
+  "FLUXO","FOCAL","FOCAR","FOGAO","FOICE","FOLGA","FOLHA","FOLIA","FOLIO","FONTE",
+  "FORCA","FORMA","FORNO","FORTE","FORUM","FOSCO","FOSSA","FRACO","FRASE","FREIO",
+  "FRITA","FRITO","FRUTA","FRUTO","FUGIR","FUMAR","FUNDO","FURIA","FURTO","GAITA",
+  "GALAO","GALHO","GANHO","GANSO","GARFO","GARRA","GASTO","GEADA","GEMER","GENIO",
+  "GENRO","GENTE","GERAL","GERAR","GESTO","GIRAR","GOLFE","GOLPE","GORDO","GORRO",
+  "GOSTO","GRADE","GRAMA","GRUDE","GRAVE","GREVE","GRILO","GRITO","GRUPO","HABIL",
+  "HASTE","HAVER","HEROI","HIDRA","HIPER","HONRA","HORTA","HOTEL","HUMOR","ICONE",
+  "IDADE","IDEAL","IDEIA","IDOLO","IGUAL","IMPAR","IMPOR","IMUNE","INATO","INDIO"
+];
+
+var CONEXOES_DB = [
+  [
+    {g:"Frutas", w:["MANGA","BANANA","LARANJA","MORANGO"]},
+    {g:"Animais grandes", w:["GIRAFA","ELEFANTE","CAVALO","MACACO"]},
+    {g:"Cores", w:["AZUL","VERDE","AMARELO","VERMELHO"]},
+    {g:"Instrumentos musicais", w:["VIOLAO","PIANO","FLAUTA","TAMBOR"]}
+  ],
+  [
+    {g:"Posições no futebol", w:["GOLEIRO","ZAGUEIRO","ATACANTE","LATERAL"]},
+    {g:"Equipamentos do jogador", w:["CHUTEIRA","CAMISA","MEIAO","APITO"]},
+    {g:"Lances do jogo", w:["GOL","PENALTI","ESCANTEIO","IMPEDIMENTO"]},
+    {g:"Partes do estádio", w:["GRAMADO","TRAVE","REDE","BANCO"]}
+  ],
+  [
+    {g:"Árvores", w:["PINHEIRO","IPE","CARVALHO","PALMEIRA"]},
+    {g:"Animais do mar", w:["TUBARAO","BALEIA","GOLFINHO","POLVO"]},
+    {g:"Fenômenos do clima", w:["CHUVA","VENTO","NEVE","TROVAO"]},
+    {g:"Paisagens naturais", w:["MONTANHA","VALE","DESERTO","FLORESTA"]}
+  ],
+  [
+    {g:"Material escolar", w:["LAPIS","CADERNO","BORRACHA","REGUA"]},
+    {g:"Matérias da escola", w:["HISTORIA","GEOGRAFIA","MATEMATICA","PORTUGUES"]},
+    {g:"Quem trabalha na escola", w:["PROFESSOR","DIRETOR","MERENDEIRA","ZELADOR"]},
+    {g:"Lugares da escola", w:["BIBLIOTECA","QUADRA","SALA","CANTINA"]}
+  ],
+  [
+    {g:"Utensílios de cozinha", w:["PANELA","FRIGIDEIRA","COLHER","GARFO"]},
+    {g:"Temperos", w:["SAL","PIMENTA","ALHO","CEBOLA"]},
+    {g:"Eletrodomésticos da cozinha", w:["GELADEIRA","FOGAO","MICROONDAS","LIQUIDIFICADOR"]},
+    {g:"Ações ao cozinhar", w:["CORTAR","MISTURAR","ASSAR","FRITAR"]}
+  ],
+  [
+    {g:"Profissões da saúde", w:["MEDICO","ENFERMEIRO","DENTISTA","FISIOTERAPEUTA"]},
+    {g:"Profissões da construção", w:["PEDREIRO","ELETRICISTA","ENCANADOR","PINTOR"]},
+    {g:"Profissões da arte", w:["ATOR","CANTOR","ESCULTOR","DANCARINO"]},
+    {g:"Profissões do transporte", w:["MOTORISTA","PILOTO","MAQUINISTA","MARINHEIRO"]}
+  ],
+  [
+    {g:"Animais da fazenda", w:["VACA","PORCO","GALINHA","CAVALO"]},
+    {g:"Animais da savana", w:["LEAO","TIGRE","ONCA","ZEBRA"]},
+    {g:"Animais do mar", w:["PEIXE","CARANGUEJO","ESTRELA-DO-MAR","AGUA-VIVA"]},
+    {g:"Animais de estimação", w:["CACHORRO","GATO","HAMSTER","PAPAGAIO"]}
+  ],
+  [
+    {g:"Cores quentes", w:["VERMELHO","LARANJA","AMARELO","ROSA"]},
+    {g:"Cores frias", w:["AZUL","VERDE","ROXO","TURQUESA"]},
+    {g:"Pedras preciosas", w:["RUBI","ESMERALDA","SAFIRA","DIAMANTE"]},
+    {g:"Metais", w:["OURO","PRATA","BRONZE","COBRE"]}
+  ],
+  [
+    {g:"Gêneros de filme", w:["COMEDIA","DRAMA","TERROR","ROMANCE"]},
+    {g:"Profissionais do cinema", w:["DIRETOR","ATOR","ROTEIRISTA","PRODUTOR"]},
+    {g:"Termos de um filme", w:["CENA","ROTEIRO","TRILHA","ESTREIA"]},
+    {g:"Lugares de espetáculo", w:["CINEMA","TEATRO","ARENA","PALCO"]}
+  ],
+  [
+    {g:"Gêneros musicais", w:["SAMBA","ROCK","JAZZ","FORRO"]},
+    {g:"Instrumentos de corda", w:["VIOLAO","GUITARRA","VIOLINO","BAIXO"]},
+    {g:"Instrumentos de percussão", w:["BATERIA","PANDEIRO","TAMBOR","TRIANGULO"]},
+    {g:"Tipos de voz no canto", w:["SOPRANO","TENOR","CONTRALTO","BARITONO"]}
+  ],
+  [
+    {g:"Partes da cabeça", w:["OLHO","NARIZ","BOCA","ORELHA"]},
+    {g:"Partes do tronco", w:["PEITO","COSTAS","BARRIGA","OMBRO"]},
+    {g:"Membros do corpo", w:["BRACO","PERNA","MAO","PE"]},
+    {g:"Órgãos internos", w:["CORACAO","PULMAO","FIGADO","RIM"]}
+  ],
+  [
+    {g:"Cômodos da casa", w:["QUARTO","COZINHA","BANHEIRO","SALA"]},
+    {g:"Móveis", w:["SOFA","MESA","CADEIRA","CAMA"]},
+    {g:"Aparelhos da casa", w:["TV","GELADEIRA","FOGAO","VENTILADOR"]},
+    {g:"Itens de limpeza", w:["VASSOURA","RODO","BALDE","PANO"]}
+  ],
+  [
+    {g:"Itens para levar à praia", w:["GUARDA-SOL","TOALHA","CADEIRA","PROTETOR"]},
+    {g:"Atividades na praia", w:["SURFE","MERGULHO","FUTEVOLEI","CAMINHADA"]},
+    {g:"Natureza da praia", w:["AREIA","ONDA","CONCHA","ALGA"]},
+    {g:"Comidas de praia", w:["MILHO","QUEIJO","COCO","ACAI"]}
+  ],
+  [
+    {g:"Transporte terrestre", w:["CARRO","ONIBUS","MOTO","BICICLETA"]},
+    {g:"Transporte aéreo", w:["AVIAO","HELICOPTERO","BALAO","JATO"]},
+    {g:"Transporte aquático", w:["BARCO","NAVIO","CANOA","SUBMARINO"]},
+    {g:"Transporte sobre trilhos", w:["TREM","METRO","BONDE","VLT"]}
+  ],
+  [
+    {g:"Roupas da parte de cima", w:["CAMISA","BLUSA","CASACO","MOLETOM"]},
+    {g:"Roupas da parte de baixo", w:["CALCA","SHORTS","SAIA","BERMUDA"]},
+    {g:"Calçados", w:["TENIS","SANDALIA","BOTA","CHINELO"]},
+    {g:"Acessórios de vestir", w:["BONE","CINTO","OCULOS","RELOGIO"]}
+  ],
+  [
+    {g:"Frutas tropicais", w:["ABACAXI","MANGA","MAMAO","MARACUJA"]},
+    {g:"Frutas vermelhas", w:["MORANGO","FRAMBOESA","AMORA","CEREJA"]},
+    {g:"Legumes", w:["CENOURA","BATATA","ABOBORA","BETERRABA"]},
+    {g:"Verduras de folha", w:["ALFACE","COUVE","ESPINAFRE","RUCULA"]}
+  ],
+  [
+    {g:"Mamíferos", w:["BALEIA","MORCEGO","CACHORRO","GATO"]},
+    {g:"Aves", w:["PATO","CORUJA","TUCANO","PINGUIM"]},
+    {g:"Répteis", w:["COBRA","LAGARTO","TARTARUGA","JACARE"]},
+    {g:"Insetos", w:["ABELHA","FORMIGA","BORBOLETA","MOSCA"]}
+  ],
+  [
+    {g:"Pontos cardeais", w:["NORTE","SUL","LESTE","OESTE"]},
+    {g:"Estados brasileiros", w:["CEARA","BAHIA","GOIAS","PARANA"]},
+    {g:"Capitais brasileiras", w:["FORTALEZA","SALVADOR","GOIANIA","CURITIBA"]},
+    {g:"Rios brasileiros", w:["AMAZONAS","TOCANTINS","XINGU","NEGRO"]}
+  ],
+  [
+    {g:"Aparelhos eletrônicos", w:["CELULAR","TABLET","NOTEBOOK","COMPUTADOR"]},
+    {g:"Coisas da internet", w:["EMAIL","SITE","BLOG","PODCAST"]},
+    {g:"Partes do computador", w:["TECLADO","MOUSE","MONITOR","BATERIA"]},
+    {g:"Ações nas redes sociais", w:["BAIXAR","POSTAR","CURTIR","COMPARTILHAR"]}
+  ],
+  [
+    {g:"Esportes com bola", w:["FUTEBOL","BASQUETE","VOLEI","TENIS"]},
+    {g:"Esportes na água", w:["NATACAO","SURFE","REMO","MERGULHO"]},
+    {g:"Artes marciais e lutas", w:["JUDO","BOXE","KARATE","ESGRIMA"]},
+    {g:"Esportes de resistência", w:["MARATONA","TRIATLO","CICLISMO","ATLETISMO"]}
+  ],
+  [
+    {g:"Doces de festa", w:["BRIGADEIRO","BEIJINHO","BOLO","PUDIM"]},
+    {g:"Comidas de festa junina", w:["CANJICA","PAMONHA","CURAU","PACOCA"]},
+    {g:"Sabores de sorvete", w:["CHOCOLATE","BAUNILHA","MORANGO","CREME"]},
+    {g:"Bebidas", w:["CAFE","SUCO","REFRIGERANTE","VITAMINA"]}
+  ],
+  [
+    {g:"Sentimentos bons", w:["ALEGRIA","AMOR","GRATIDAO","ORGULHO"]},
+    {g:"Sentimentos difíceis", w:["TRISTEZA","MEDO","RAIVA","VERGONHA"]},
+    {g:"Expressões do rosto", w:["SORRISO","CHORO","GARGALHADA","BOCEJO"]},
+    {g:"Demonstrações de afeto", w:["ABRACO","BEIJO","CARINHO","AFETO"]}
+  ],
+  [
+    {g:"Estações do ano", w:["VERAO","OUTONO","INVERNO","PRIMAVERA"]},
+    {g:"Meses do verão brasileiro", w:["DEZEMBRO","JANEIRO","FEVEREIRO","MARCO"]},
+    {g:"Dias da semana", w:["SEGUNDA","TERCA","QUARTA","QUINTA"]},
+    {g:"Partes do dia", w:["MANHA","TARDE","NOITE","MADRUGADA"]}
+  ],
+  [
+    {g:"Gêneros literários", w:["ROMANCE","CONTO","POEMA","CRONICA"]},
+    {g:"Elementos de uma história", w:["PERSONAGEM","NARRADOR","ENREDO","CENARIO"]},
+    {g:"Sinais de pontuação", w:["VIRGULA","PONTO","EXCLAMACAO","INTERROGACAO"]},
+    {g:"Classes de palavras", w:["SUBSTANTIVO","VERBO","ADJETIVO","ADVERBIO"]}
+  ],
+  [
+    {g:"Plantações", w:["MILHO","SOJA","CAFE","CANA"]},
+    {g:"Ferramentas do campo", w:["ENXADA","FOICE","MACHADO","ARADO"]},
+    {g:"Animais de criação", w:["VACA","GALINHA","PORCO","OVELHA"]},
+    {g:"Construções rurais", w:["CELEIRO","CURRAL","GALINHEIRO","POCILGA"]}
+  ],
+  [
+    {g:"Serviços públicos da cidade", w:["HOSPITAL","ESCOLA","DELEGACIA","BIBLIOTECA"]},
+    {g:"Comércios", w:["PADARIA","FARMACIA","MERCADO","LIVRARIA"]},
+    {g:"Vias da cidade", w:["AVENIDA","RUA","BECO","PONTE"]},
+    {g:"Transporte urbano", w:["ONIBUS","METRO","TAXI","BICICLETA"]}
+  ],
+  [
+    {g:"Animais do oceano", w:["TUBARAO","BALEIA","POLVO","LULA"]},
+    {g:"Embarcações", w:["NAVIO","VELEIRO","CANOA","LANCHA"]},
+    {g:"Termos de navegação", w:["ANCORA","VELA","LEME","PORTO"]},
+    {g:"Fenômenos do mar", w:["MARE","ONDA","CORRENTEZA","TEMPESTADE"]}
+  ],
+  [
+    {g:"Decoração de festa", w:["BALAO","CONFETE","SERPENTINA","FAIXA"]},
+    {g:"Comidas de festa", w:["BOLO","BRIGADEIRO","COXINHA","PIPOCA"]},
+    {g:"Música na festa", w:["DJ","BANDA","PLAYLIST","KARAOKE"]},
+    {g:"Ocasiões de festa", w:["ANIVERSARIO","CASAMENTO","FORMATURA","CARNAVAL"]}
+  ],
+  [
+    {g:"Jogos de tabuleiro", w:["XADREZ","DAMAS","DOMINO","LUDO"]},
+    {g:"Jogos de cartas", w:["TRUCO","POKER","BURACO","PACIENCIA"]},
+    {g:"Termos de videogame", w:["FASE","CHEFAO","CONTROLE","CONSOLE"]},
+    {g:"Brincadeiras de rua", w:["ESCONDE-ESCONDE","PEGA-PEGA","AMARELINHA","QUEIMADA"]}
+  ],
+  [
+    {g:"Profissionais da TV", w:["APRESENTADOR","REPORTER","CAMERAMAN","EDITOR"]},
+    {g:"Profissionais do áudio", w:["LOCUTOR","PRODUTOR","ROTEIRISTA","SONOPLASTA"]},
+    {g:"Profissionais do teatro", w:["ATOR","DIRETOR","FIGURINISTA","CENOGRAFO"]},
+    {g:"Profissionais da música", w:["CANTOR","COMPOSITOR","MAESTRO","BATERISTA"]}
+  ],
+  [
+    {g:"Flores", w:["ROSA","MARGARIDA","GIRASSOL","ORQUIDEA"]},
+    {g:"Árvores", w:["PINHEIRO","CARVALHO","PALMEIRA","IPE"]},
+    {g:"Ervas de tempero", w:["MANJERICAO","ALECRIM","HORTELA","SALSA"]},
+    {g:"Plantas de casa", w:["SAMAMBAIA","CACTO","SUCULENTA","JIBOIA"]}
+  ],
+  [
+    {g:"Palavras mágicas", w:["OBRIGADO","POR FAVOR","LICENCA","DESCULPA"]},
+    {g:"Interjeições de surpresa", w:["NOSSA","UAU","EITA","CARACA"]},
+    {g:"Risadas escritas", w:["KKKK","HAHA","RSRS","HEHE"]},
+    {g:"Despedidas", w:["TCHAU","ADEUS","ATE LOGO","FUI"]}
+  ],
+  [
+    {g:"Materiais", w:["MADEIRA","VIDRO","PLASTICO","METAL"]},
+    {g:"Formas geométricas", w:["CIRCULO","QUADRADO","TRIANGULO","RETANGULO"]},
+    {g:"Tamanhos", w:["PEQUENO","MEDIO","GRANDE","GIGANTE"]},
+    {g:"Texturas", w:["MACIO","ASPERO","LISO","RUGOSO"]}
+  ],
+  [
+    {g:"Café da manhã", w:["PAO","LEITE","CAFE","MANTEIGA"]},
+    {g:"Almoço brasileiro", w:["ARROZ","FEIJAO","FAROFA","VINAGRETE"]},
+    {g:"Churrasco", w:["PICANHA","LINGUICA","COSTELA","FRANGO"]},
+    {g:"Sobremesas", w:["PUDIM","MOUSSE","SORVETE","GELATINA"]}
+  ]
+];
+
+var STOP_CATS = [
+  "Nome",
+  "Cidade",
+  "Estado",
+  "País",
+  "Animal",
+  "Comida",
+  "Fruta",
+  "Filme",
+  "Série",
+  "Livro",
+  "Time de futebol",
+  "Profissão",
+  "Objeto",
+  "Cor",
+  "Marca",
+  "Cantor ou banda",
+  "Música",
+  "Esporte",
+  "Parte do corpo",
+  "Roupa",
+  "Bebida",
+  "Sobremesa",
+  "Personagem",
+  "Super-herói",
+  "Instrumento musical",
+  "Flor",
+  "Árvore",
+  "Meio de transporte",
+  "Jogo",
+  "Aplicativo",
+  "Celebridade",
+  "Animal marinho",
+  "Inseto",
+  "Eletrodoméstico",
+  "Lugar turístico"
+];
+
+
+function arcPlayers(players){
+  return players.map(function(p){ return {id:p.id, name:p.name, score:0}; });
+}
+function arcDraw(st, list, keyOf){
+  var avail = list.filter(function(item){ return st.used.indexOf(keyOf(item))===-1; });
+  if(!avail.length){ st.used = []; avail = list.slice(); }
+  var item = pickRandom(avail);
+  st.used.push(keyOf(item));
+  return item;
+}
+function newArcade(game, players, rounds, opts){
+  opts = opts||{};
+  var st = {
+    game:game, players:arcPlayers(players),
+    round:0, rounds:rounds||5, phase:"play", used:[],
+    winner:null, winners:[], lastResult:null,
+    secret:null, hintsShown:0, guesses:{}, scorer:null, points:0,
+    drawer:0, word:null, strokes:[], log:[], guessed:{}, deadline:null,
+    question:null, answers:{}, startedAt:null,
+    termoWord:null, termoBoards:{}, termoMode:opts.termoMode||"livre",
+    connWords:[], connGroups:null, connFound:[], connSelected:[], connMistakes:0, connTried:[],
+    maiorCat:null, maiorCur:null, maiorNext:null, bets:{}, streaks:players.map(function(){return 0;}),
+    stopLetter:null, stopCats:[], stopAnswers:{}, stopInvalid:{}, stopDone:{},
+    filmeFilter:opts.filmeFilter||"todos", musicaFilter:opts.musicaFilter||"todos", musicaTries:0
+  };
+  arcNextRound(st);
+  return st;
+}
+function arcFinish(st){
+  st.phase = "done"; st.deadline = null;
+  var best = Math.max.apply(null, st.players.map(function(p){ return p.score; }));
+  var winners = st.players.map(function(p,i){ return p.score===best?i:-1; }).filter(function(i){ return i>=0; });
+  st.winner = winners.length===1 ? winners[0] : -1;
+  st.winners = winners;
+}
+function arcNextRound(st){
+  if(st.round>=st.rounds){ arcFinish(st); return; }
+  st.round++;
+  st.phase = "play";
+  st.guesses = {}; st.answers = {}; st.bets = {}; st.scorer = null; st.points = 0;
+  st.hintsShown = 0; st.lastResult = null; st.deadline = null;
+  if(st.game==="filme"){
+    var pool = FILME_DB.filter(function(f){
+      return st.filmeFilter==="todos" || (st.filmeFilter==="serie" ? f.s===1 : f.s!==1);
+    });
+    var f = arcDraw(st, pool, function(x){ return x.t; });
+    st.secret = {answer:f.t, aliases:f.a||[], emoji:f.e, hints:[
+      (f.s?"Série":"Filme")+" de "+f.y,
+      "Gênero: "+f.g,
+      "Direção/criação: "+f.d,
+      "País: "+f.p,
+      "Começa com a letra "+f.t.replace(/^(O|A|Os|As|Um|Uma)\s+/i,"").charAt(0).toUpperCase()
+    ]};
+  } else if(st.game==="desenho"){
+    st.drawer = (st.round-1)%st.players.length;
+    st.word = arcDraw(st, DESENHO_WORDS, function(x){ return x; });
+    st.strokes = []; st.log = []; st.guessed = {};
+    st.deadline = Date.now()+90000;
+  } else if(st.game==="quiz"){
+    var q = arcDraw(st, QUIZ_DB, function(x){ return x.q; });
+    var opts = shuffle(q.o.map(function(t,i){ return {t:t, ok:i===0}; }));
+    st.question = {q:q.q, opts:opts.map(function(o){ return o.t; }),
+      correct:opts.map(function(o,i){ return o.ok?i:-1; }).filter(function(i){ return i>=0; })[0],
+      explain:q.x};
+    st.startedAt = Date.now();
+    st.deadline = Date.now()+20000;
+  } else if(st.game==="termo"){
+    if(st.termoMode==="diario"){
+      var d = new Date();
+      var seed = d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+      st.termoWord = TERMO_WORDS[seed%TERMO_WORDS.length];
+      st.rounds = 1;
+    } else {
+      st.termoWord = arcDraw(st, TERMO_WORDS, function(x){ return x; });
+    }
+    st.termoBoards = {};
+    st.players.forEach(function(p,i){ st.termoBoards[i] = {guesses:[], done:false, solved:false, at:null}; });
+    st.startedAt = Date.now();
+  } else if(st.game==="conexoes"){
+    var grid = arcDraw(st, CONEXOES_DB, function(x){ return x.map(function(g){ return g.g; }).join("|"); });
+    st.connGroups = grid;
+    st.connWords = shuffle(grid.reduce(function(a,g){ return a.concat(g.w); },[]));
+    st.connFound = []; st.connSelected = []; st.connMistakes = 0; st.connTried = [];
+  } else if(st.game==="maior"){
+    if(!st.maiorCur){
+      var cats = {};
+      MAIOR_DB.forEach(function(it){ (cats[it.c]=cats[it.c]||[]).push(it); });
+      var catNames = Object.keys(cats).filter(function(c){ return cats[c].length>=8; });
+      st.maiorCat = pickRandom(catNames);
+      st.maiorCur = arcDraw(st, cats[st.maiorCat], function(x){ return x.n; });
+    }
+    var poolM = MAIOR_DB.filter(function(it){ return it.c===st.maiorCat; });
+    st.maiorNext = arcDraw(st, poolM, function(x){ return x.n; });
+  } else if(st.game==="musica"){
+    st.musicaTries = 0;
+    arcMusicaPick(st);
+  } else if(st.game==="stop"){
+    var letters = "ABCDEFGHIJLMNOPQRSTUVZ".split("");
+    st.stopLetter = arcDraw(st, letters, function(x){ return x; });
+    st.stopCats = shuffle(STOP_CATS).slice(0,6);
+    st.stopAnswers = {}; st.stopInvalid = {}; st.stopDone = {};
+    st.deadline = Date.now()+90000;
+  }
+}
+function arcContinue(st){
+  if(st.phase!=="reveal") return false;
+  if(st.game==="maior" && st.maiorNext) st.maiorCur = st.maiorNext;
+  arcNextRound(st);
+  return true;
+}
+
+/* ---- ações dos modos novos ---- */
+function arcGuessFilme(st, playerIdx, text){
+  if(st.game!=="filme" || st.phase!=="play") return false;
+  if(playerIdx<0 || playerIdx>=st.players.length) return false;
+  if(st.guesses[playerIdx]!==undefined) return false;
+  if(guessMatches(text, st.secret)){
+    st.points = Math.max(1, 5-st.hintsShown);
+    st.players[playerIdx].score += st.points;
+    st.scorer = playerIdx; st.phase = "reveal";
+    return true;
+  }
+  st.guesses[playerIdx] = String(text||"").slice(0,60);
+  if(Object.keys(st.guesses).length>=st.players.length) arcAdvanceHint(st);
+  return true;
+}
+function arcAdvanceHint(st){
+  if(st.hintsShown < st.secret.hints.length){ st.hintsShown++; st.guesses = {}; }
+  else { st.scorer = null; st.points = 0; st.phase = "reveal"; }
+}
+function arcNextHint(st){
+  if(st.game!=="filme" || st.phase!=="play") return false;
+  arcAdvanceHint(st);
+  return true;
+}
+/* desenho */
+function arcStroke(st, playerIdx, stroke){
+  if(st.game!=="desenho" || st.phase!=="play") return false;
+  if(playerIdx!==st.drawer) return false;
+  if(!stroke || !Array.isArray(stroke.pts) || !stroke.pts.length) return false;
+  var pts = stroke.pts.slice(0,400).map(function(p){
+    return [Math.max(0,Math.min(1,+p[0]||0)), Math.max(0,Math.min(1,+p[1]||0))];
+  });
+  st.strokes.push({c:String(stroke.c||"#1d1d1f").slice(0,16),
+    w:Math.max(2,Math.min(24,+stroke.w||5)), pts:pts});
+  if(st.strokes.length>600) st.strokes.splice(0, st.strokes.length-600);
+  return true;
+}
+function arcClearDraw(st, playerIdx){
+  if(st.game!=="desenho" || st.phase!=="play" || playerIdx!==st.drawer) return false;
+  st.strokes = [];
+  return true;
+}
+function arcGuessDesenho(st, playerIdx, text){
+  if(st.game!=="desenho" || st.phase!=="play") return false;
+  if(playerIdx<0 || playerIdx>=st.players.length || playerIdx===st.drawer) return false;
+  if(st.guessed[playerIdx]) return false;
+  var clean = String(text||"").slice(0,60);
+  if(!clean.trim()) return false;
+  var ok = normalizeWord(clean)===normalizeWord(st.word);
+  st.log.push({name:st.players[playerIdx].name, text:clean, ok:ok});
+  if(st.log.length>80) st.log.shift();
+  if(ok){
+    var order = Object.keys(st.guessed).length;
+    var pts = Math.max(1, 3-order);
+    st.players[playerIdx].score += pts;
+    st.players[st.drawer].score += 1;
+    st.guessed[playerIdx] = pts;
+    if(Object.keys(st.guessed).length>=st.players.length-1) arcRevealDesenho(st);
+  }
+  return true;
+}
+function arcRevealDesenho(st){
+  st.phase = "reveal"; st.deadline = null;
+  st.lastResult = {word:st.word};
+}
+/* quiz */
+function arcAnswerQuiz(st, playerIdx, opt){
+  if(st.game!=="quiz" || st.phase!=="play") return false;
+  if(playerIdx<0 || playerIdx>=st.players.length) return false;
+  if(st.answers[playerIdx]!==undefined) return false;
+  opt = parseInt(opt,10);
+  if(!(opt>=0 && opt<st.question.opts.length)) return false;
+  st.answers[playerIdx] = {opt:opt, at:Date.now()};
+  if(Object.keys(st.answers).length>=st.players.length) arcResolveQuiz(st);
+  return true;
+}
+function arcResolveQuiz(st){
+  if(st.phase!=="play") return;
+  var gains = {};
+  st.players.forEach(function(p,i){
+    var a = st.answers[i];
+    var gain = 0;
+    if(a && a.opt===st.question.correct){
+      var remain = Math.max(0, (st.deadline-a.at)/1000);
+      gain = 100 + Math.round(50*Math.min(1, remain/20));
+    }
+    p.score += gain; gains[i] = gain;
+  });
+  st.lastResult = {correct:st.question.correct, gains:gains};
+  st.phase = "reveal"; st.deadline = null;
+}
+/* termo */
+function termoColors(guess, secret){
+  var res = ["x","x","x","x","x"], rest = {};
+  for(var i=0;i<5;i++){
+    if(guess[i]===secret[i]) res[i] = "g";
+    else rest[secret[i]] = (rest[secret[i]]||0)+1;
+  }
+  for(var j=0;j<5;j++){
+    if(res[j]==="g") continue;
+    if(rest[guess[j]]>0){ res[j] = "y"; rest[guess[j]]--; }
+  }
+  return res;
+}
+function arcGuessTermo(st, playerIdx, text){
+  if(st.game!=="termo" || st.phase!=="play") return false;
+  var board = st.termoBoards[playerIdx];
+  if(!board || board.done) return false;
+  var g = String(text||"").toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z]/g,"");
+  if(g.length!==5) return false;
+  board.guesses.push(g);
+  if(g===st.termoWord){ board.done = true; board.solved = true; board.at = Date.now(); }
+  else if(board.guesses.length>=6){ board.done = true; board.at = Date.now(); }
+  if(st.players.every(function(p,i){ return st.termoBoards[i].done; })) arcResolveTermo(st);
+  return true;
+}
+function arcResolveTermo(st){
+  st.phase = "reveal";
+  var gains = {};
+  st.players.forEach(function(p,i){
+    var b = st.termoBoards[i];
+    var gain = b.solved ? Math.max(1, 7-b.guesses.length) : 0;
+    p.score += gain; gains[i] = gain;
+  });
+  st.lastResult = {word:st.termoWord, gains:gains};
+}
+/* conexões */
+function arcConnToggle(st, playerIdx, word){
+  if(st.game!=="conexoes" || st.phase!=="play") return false;
+  if(st.connWords.indexOf(word)===-1) return false;
+  var i = st.connSelected.indexOf(word);
+  if(i>=0) st.connSelected.splice(i,1);
+  else {
+    if(st.connSelected.length>=4) return false;
+    st.connSelected.push(word);
+  }
+  return true;
+}
+function arcConnSubmit(st, playerIdx){
+  if(st.game!=="conexoes" || st.phase!=="play") return false;
+  if(st.connSelected.length!==4) return false;
+  var sel = st.connSelected.slice().sort().join("|");
+  if(st.connTried.indexOf(sel)!==-1){ st.lastResult = {msg:"Você já tentou esse grupo."}; return true; }
+  st.connTried.push(sel);
+  var found = null, oneAway = false;
+  st.connGroups.forEach(function(g){
+    var inter = g.w.filter(function(w){ return st.connSelected.indexOf(w)!==-1; }).length;
+    if(inter===4) found = g;
+    if(inter===3) oneAway = true;
+  });
+  st.connSelected = [];
+  if(found){
+    st.connFound.push(found.g);
+    st.connWords = st.connWords.filter(function(w){ return found.w.indexOf(w)===-1; });
+    if(st.players[playerIdx]) st.players[playerIdx].score += 1;
+    st.lastResult = {msg:"Grupo encontrado: "+found.g};
+    if(st.connFound.length>=4){ st.phase = "reveal"; st.lastResult = {msg:"Todas as conexões encontradas!"}; }
+  } else {
+    st.connMistakes++;
+    st.lastResult = {msg: oneAway ? "Quase! Três estão no mesmo grupo…" : "Não é um grupo."};
+    if(st.connMistakes>=4){ st.phase = "reveal"; st.lastResult = {msg:"Acabaram os erros. Olha os grupos que faltavam:"}; }
+  }
+  return true;
+}
+function arcConnShuffle(st){
+  if(st.game!=="conexoes" || st.phase!=="play") return false;
+  st.connWords = shuffle(st.connWords);
+  return true;
+}
+/* maior ou menor */
+function arcBetMaior(st, playerIdx, val){
+  if(st.game!=="maior" || st.phase!=="play") return false;
+  if(val!=="maior" && val!=="menor") return false;
+  if(playerIdx<0 || playerIdx>=st.players.length) return false;
+  if(st.bets[playerIdx]!==undefined) return false;
+  st.bets[playerIdx] = val;
+  if(Object.keys(st.bets).length>=st.players.length) arcResolveMaior(st);
+  return true;
+}
+function arcResolveMaior(st){
+  var correct = st.maiorNext.v>st.maiorCur.v ? "maior" : (st.maiorNext.v<st.maiorCur.v ? "menor" : "igual");
+  var gains = {};
+  st.players.forEach(function(p,i){
+    var gain = 0;
+    if(correct!=="igual" && st.bets[i]===correct){
+      st.streaks[i]++;
+      gain = 1 + (st.streaks[i]>=3 ? 1 : 0);
+    } else if(correct!=="igual") st.streaks[i] = 0;
+    p.score += gain; gains[i] = gain;
+  });
+  st.lastResult = {correct:correct, gains:gains};
+  st.phase = "reveal";
+}
+/* stop */
+function arcStopSubmit(st, playerIdx, answers){
+  if(st.game!=="stop" || st.phase!=="play") return false;
+  if(playerIdx<0 || playerIdx>=st.players.length) return false;
+  if(st.stopDone[playerIdx]) return false;
+  var clean = {};
+  st.stopCats.forEach(function(c){
+    clean[c] = String((answers||{})[c]||"").slice(0,40).trim();
+  });
+  st.stopAnswers[playerIdx] = clean;
+  st.stopDone[playerIdx] = true;
+  if(Object.keys(st.stopDone).length>=st.players.length) arcStopReview(st);
+  return true;
+}
+function arcStopCall(st, playerIdx){
+  if(st.game!=="stop" || st.phase!=="play") return false;
+  if(playerIdx<0 || playerIdx>=st.players.length) return false;
+  st.lastResult = {stoppedBy:st.players[playerIdx].name};
+  arcStopReview(st);
+  return true;
+}
+function arcStopReview(st){
+  st.phase = "review"; st.deadline = null;
+  st.players.forEach(function(p,i){
+    if(!st.stopAnswers[i]){
+      var empty = {};
+      st.stopCats.forEach(function(c){ empty[c] = ""; });
+      st.stopAnswers[i] = empty;
+    }
+  });
+}
+function arcStopToggleInvalid(st, playerIdx, cat){
+  if(st.game!=="stop" || st.phase!=="review") return false;
+  var key = playerIdx+"|"+cat;
+  if(st.stopInvalid[key]) delete st.stopInvalid[key];
+  else st.stopInvalid[key] = true;
+  return true;
+}
+function stopAnswerValid(st, playerIdx, cat){
+  var a = (st.stopAnswers[playerIdx]||{})[cat]||"";
+  if(!a.trim()) return false;
+  if(st.stopInvalid[playerIdx+"|"+cat]) return false;
+  return normalizeWord(a).charAt(0)===normalizeWord(st.stopLetter).charAt(0);
+}
+function arcStopScore(st){
+  if(st.game!=="stop" || st.phase!=="review") return false;
+  var gains = {};
+  st.players.forEach(function(p,i){ gains[i] = 0; });
+  st.stopCats.forEach(function(cat){
+    var counts = {};
+    st.players.forEach(function(p,i){
+      if(stopAnswerValid(st,i,cat)){
+        var k = normalizeWord(st.stopAnswers[i][cat]);
+        counts[k] = (counts[k]||0)+1;
+      }
+    });
+    st.players.forEach(function(p,i){
+      if(stopAnswerValid(st,i,cat)){
+        gains[i] += counts[normalizeWord(st.stopAnswers[i][cat])]>1 ? 5 : 10;
+      }
+    });
+  });
+  st.players.forEach(function(p,i){ p.score += gains[i]; });
+  st.lastResult = {gains:gains, stoppedBy:(st.lastResult||{}).stoppedBy||null};
+  st.phase = "reveal";
+  return true;
+}
+/* música: iTunes Search API (prévia oficial de 30s) */
+var MUSICA_DB = [
+["Evidências","Chitãozinho & Xororó","sertanejo"],["Fio de Cabelo","Chitãozinho & Xororó","sertanejo"],
+["Amo Noite e Dia","Jorge & Mateus","sertanejo"],["Sosseguei","Jorge & Mateus","sertanejo"],
+["Camaro Amarelo","Munhoz & Mariano","sertanejo"],["Balada","Gusttavo Lima","sertanejo"],
+["Que Sorte a Nossa","Matheus & Kauan","sertanejo"],["Liberdade Provisória","Henrique & Juliano","sertanejo"],
+["Bloqueado","Gusttavo Lima","sertanejo"],["Erro Planejado","Luan Santana","sertanejo"],
+["Meteoro","Luan Santana","sertanejo"],["Te Esperando","Luan Santana","sertanejo"],
+["Atrasadinha","Felipe Araújo","sertanejo"],["Bar das Coleguinhas","Simone & Simaria","sertanejo"],
+["Loka","Simone & Simaria","sertanejo"],["Vidinha de Balada","Henrique & Juliano","sertanejo"],
+["Propaganda","Jorge & Mateus","sertanejo"],["Camarote","Wesley Safadão","sertanejo"],
+["Ar Condicionado no 15","Wesley Safadão","sertanejo"],["Tijolão","Jorge & Mateus","sertanejo"],
+["Batom de Cereja","Israel & Rodolffo","sertanejo"],["Meu Pedaço de Pecado","João Gomes","sertanejo"],
+["Dengo","João Gomes","sertanejo"],["Esqueça-me Se For Capaz","Marília Mendonça","sertanejo"],
+["Infiel","Marília Mendonça","sertanejo"],["Eu Sei de Cor","Marília Mendonça","sertanejo"],
+["Leão","Marília Mendonça","sertanejo"],["Troca de Calçada","Marília Mendonça","sertanejo"],
+["Malvada","Zé Felipe","funk"],["Revoada no Colchão","Zé Felipe","funk"],
+["Toma Toma Vapo Vapo","Zé Felipe","funk"],["Vai Malandra","Anitta","funk"],
+["Envolver","Anitta","funk"],["Show das Poderosas","Anitta","funk"],
+["Bang","Anitta","funk"],["Downtown","Anitta","funk"],
+["Bumbum Granada","MC Zaac","funk"],["Descer pra BC","Breno & Matheus","funk"],
+["Lovezinho","Treyce","funk"],["SentaDona","Luísa Sonza","funk"],
+["Coração Cachorro","Ávine Vinny","funk"],["Baianá","Bakermat","eletrônica"],
+["Hear Me Now","Alok","eletrônica"],["Ocean","Alok","eletrônica"],
+["Fuego","Alok","eletrônica"],["Piece of Your Heart","Meduza","eletrônica"],
+["Titanium","David Guetta","eletrônica"],["Wake Me Up","Avicii","eletrônica"],
+["Levels","Avicii","eletrônica"],["Animals","Martin Garrix","eletrônica"],
+["Lean On","Major Lazer","eletrônica"],["Shape of You","Ed Sheeran","pop internacional"],
+["Perfect","Ed Sheeran","pop internacional"],["Blinding Lights","The Weeknd","pop internacional"],
+["Starboy","The Weeknd","pop internacional"],["Levitating","Dua Lipa","pop internacional"],
+["Don't Start Now","Dua Lipa","pop internacional"],["As It Was","Harry Styles","pop internacional"],
+["Watermelon Sugar","Harry Styles","pop internacional"],["Bad Guy","Billie Eilish","pop internacional"],
+["Happier Than Ever","Billie Eilish","pop internacional"],["Flowers","Miley Cyrus","pop internacional"],
+["Anti-Hero","Taylor Swift","pop internacional"],["Shake It Off","Taylor Swift","pop internacional"],
+["Uptown Funk","Mark Ronson","pop internacional"],["Happy","Pharrell Williams","pop internacional"],
+["Despacito","Luis Fonsi","pop internacional"],["Viva la Vida","Coldplay","rock"],
+["Yellow","Coldplay","rock"],["A Sky Full of Stars","Coldplay","rock"],
+["Bohemian Rhapsody","Queen","rock"],["We Will Rock You","Queen","rock"],
+["Sweet Child O' Mine","Guns N' Roses","rock"],["November Rain","Guns N' Roses","rock"],
+["Hotel California","Eagles","rock"],["Imagine","John Lennon","rock"],
+["Hey Jude","The Beatles","rock"],["Let It Be","The Beatles","rock"],
+["Smells Like Teen Spirit","Nirvana","rock"],["Creep","Radiohead","rock"],
+["Wonderwall","Oasis","rock"],["Californication","Red Hot Chili Peppers","rock"],
+["Tempo Perdido","Legião Urbana","rock"],["Faroeste Caboclo","Legião Urbana","rock"],
+["Anna Júlia","Los Hermanos","rock"],["Velha Infância","Tribalistas","mpb"],
+["Já Sei Namorar","Tribalistas","mpb"],["Garota de Ipanema","Tom Jobim","mpb"],
+["Chega de Saudade","João Gilberto","mpb"],["Águas de Março","Elis Regina","mpb"],
+["Como Nossos Pais","Elis Regina","mpb"],["O Que É o Que É","Gonzaguinha","mpb"],
+["Sozinho","Caetano Veloso","mpb"],["Leãozinho","Caetano Veloso","mpb"],
+["Aquarela","Toquinho","mpb"],["Trem das Onze","Adoniran Barbosa","mpb"],
+["Mas Que Nada","Jorge Ben Jor","mpb"],["País Tropical","Jorge Ben Jor","mpb"],
+["Chuva de Prata","Gal Costa","mpb"],["Azul da Cor do Mar","Tim Maia","mpb"],
+["Não Quero Dinheiro","Tim Maia","mpb"],["Evidências","José Augusto","mpb"],
+["Deixa Acontecer","Grupo Revelação","pagode"],["Coração Radiante","Grupo Revelação","pagode"],
+["Tá Escrito","Grupo Revelação","pagode"],["Recado a Minha Amada","Katinguelê","pagode"],
+["Inaraí","Katinguelê","pagode"],["Telegrama","Zeca Pagodinho","pagode"],
+["Deixa a Vida Me Levar","Zeca Pagodinho","pagode"],["Camarão Que Dorme a Onda Leva","Zeca Pagodinho","pagode"],
+["Cheia de Manias","Raça Negra","pagode"],["É Tarde Demais","Raça Negra","pagode"],
+["Do Jeito Que Eu Gosto","Raça Negra","pagode"],["Malandragem","Cássia Eller","rock"],
+["All Star","Nando Reis","mpb"],["Relicário","Nando Reis","mpb"],
+["Equalize","Pitty","rock"],["Máscara","Pitty","rock"],
+["Chop Suey!","System Of A Down","rock"],["Toxicity","System Of A Down","rock"],
+["In the End","Linkin Park","rock"],["Numb","Linkin Park","rock"],
+["Evidências","Chitãozinho & Xororó","sertanejo"],["Garçom","Reginaldo Rossi","brega"],
+["A Raposa e as Uvas","Reginaldo Rossi","brega"],["Fuscão Preto","Almir Rogério","sertanejo"],
+["Pense em Mim","Leandro & Leonardo","sertanejo"],["Entre Tapas e Beijos","Leandro & Leonardo","sertanejo"],
+["É o Amor","Zezé Di Camargo & Luciano","sertanejo"],["No Dia Em Que Eu Saí de Casa","Zezé Di Camargo & Luciano","sertanejo"],
+["Majestade o Sabiá","Roberta Miranda","sertanejo"],["Vá Pro Inferno Com Seu Amor","Roberta Miranda","sertanejo"],
+["Dancing Queen","ABBA","pop internacional"],["Mamma Mia","ABBA","pop internacional"],
+["Billie Jean","Michael Jackson","pop internacional"],["Thriller","Michael Jackson","pop internacional"],
+["Like a Prayer","Madonna","pop internacional"],["Material Girl","Madonna","pop internacional"],
+["I Will Always Love You","Whitney Houston","pop internacional"],["My Heart Will Go On","Céline Dion","pop internacional"],
+["Someone Like You","Adele","pop internacional"],["Rolling in the Deep","Adele","pop internacional"],
+["Hello","Adele","pop internacional"],["Counting Stars","OneRepublic","pop internacional"],
+["Demons","Imagine Dragons","rock"],["Radioactive","Imagine Dragons","rock"],
+["Believer","Imagine Dragons","rock"],["Perfect","Ed Sheeran","pop internacional"]
+];
+/* remove duplicados mantendo a primeira ocorrência */
+(function(){
+  var seen = {}, out = [];
+  MUSICA_DB.forEach(function(m){
+    var k = normalizeWord(m[0])+"|"+normalizeWord(m[1]);
+    if(!seen[k]){ seen[k]=1; out.push(m); }
+  });
+  MUSICA_DB = out;
+})();
+var MUSICA_SEGUNDOS = [1,2,4,7,15];
+function musicaPontos(nivel){ return Math.max(1, 5-nivel); }
+function musicaMatch(text, secret){
+  var g = normalizeWord(text);
+  if(!g) return false;
+  var alvos = [secret.title, secret.title+" "+secret.artist, secret.artist+" "+secret.title];
+  return alvos.some(function(a){ return normalizeWord(a)===g; });
+}
+var _musicaCache = {};
+function musicaCacheGet(key){
+  if(_musicaCache[key]) return _musicaCache[key];
+  try{
+    var raw = lsGet("resenha-musica-cache");
+    var obj = raw ? JSON.parse(raw) : {};
+    if(obj[key]){ _musicaCache[key] = obj[key]; return obj[key]; }
+  }catch(e){}
+  return null;
+}
+function musicaCacheSet(key, val){
+  _musicaCache[key] = val;
+  try{
+    var raw = lsGet("resenha-musica-cache");
+    var obj = raw ? JSON.parse(raw) : {};
+    obj[key] = val;
+    var keys = Object.keys(obj);
+    if(keys.length>120) delete obj[keys[0]];
+    lsSet("resenha-musica-cache", JSON.stringify(obj));
+  }catch(e){}
+}
+function musicaParseResults(json, want){
+  var results = (json && json.results) || [];
+  var best = null;
+  for(var i=0;i<results.length;i++){
+    var r = results[i];
+    if(!r.previewUrl) continue;
+    var score = 0;
+    if(normalizeWord(r.trackName||"")===normalizeWord(want[0])) score += 2;
+    if(normalizeWord(r.artistName||"").indexOf(normalizeWord(want[1]).split(" ")[0])!==-1) score += 1;
+    if(!best || score>best.score) best = {score:score, r:r};
+  }
+  if(!best) return null;
+  return {previewUrl:best.r.previewUrl, artwork:best.r.artworkUrl100||"",
+    trackUrl:best.r.trackViewUrl||"", trackName:best.r.trackName||want[0],
+    artistName:best.r.artistName||want[1]};
+}
+function musicaFetchJSONP(url){
+  return new Promise(function(resolve, reject){
+    var cb = "musicaCb"+Math.random().toString(36).slice(2,10);
+    var script = document.createElement("script");
+    var done = false;
+    var timer = setTimeout(function(){ finish(new Error("timeout")); }, 12000);
+    function finish(err, data){
+      if(done) return; done = true;
+      clearTimeout(timer);
+      try{ delete window[cb]; }catch(e){ window[cb] = undefined; }
+      if(script.parentNode) script.parentNode.removeChild(script);
+      if(err) reject(err); else resolve(data);
+    }
+    window[cb] = function(data){ finish(null, data); };
+    script.onerror = function(){ finish(new Error("jsonp")); };
+    script.src = url + "&callback=" + cb;
+    document.head.appendChild(script);
+  });
+}
+function musicaBuscar(want){
+  var key = normalizeWord(want[0])+"|"+normalizeWord(want[1]);
+  var cached = musicaCacheGet(key);
+  if(cached) return Promise.resolve(cached);
+  var term = encodeURIComponent(want[0]+" "+want[1]);
+  var url = "https://itunes.apple.com/search?term="+term+"&media=music&entity=song&country=BR&limit=8";
+  function handle(json){
+    var found = musicaParseResults(json, want);
+    if(found) musicaCacheSet(key, found);
+    return found;
+  }
+  if(typeof fetch==="function"){
+    return fetch(url).then(function(r){
+      if(!r.ok) throw new Error("http "+r.status);
+      return r.json();
+    }).then(handle).catch(function(){
+      return musicaFetchJSONP(url).then(handle);
+    });
+  }
+  return musicaFetchJSONP(url).then(handle);
+}
+/* estado da música vive no estado arcade (game "musica") */
+function arcGuessMusica(st, playerIdx, text){
+  if(st.game!=="musica" || st.phase!=="play" || !st.secret) return false;
+  if(playerIdx<0 || playerIdx>=st.players.length) return false;
+  if(st.guesses[playerIdx]!==undefined) return false;
+  if(musicaMatch(text, st.secret)){
+    st.points = musicaPontos(st.hintsShown);
+    st.players[playerIdx].score += st.points;
+    st.scorer = playerIdx; st.phase = "reveal";
+    return true;
+  }
+  st.guesses[playerIdx] = String(text||"").slice(0,80);
+  if(Object.keys(st.guesses).length>=st.players.length) arcAdvanceMusica(st);
+  return true;
+}
+function arcAdvanceMusica(st){
+  if(st.hintsShown < MUSICA_SEGUNDOS.length-1){ st.hintsShown++; st.guesses = {}; }
+  else { st.scorer = null; st.points = 0; st.phase = "reveal"; }
+}
+function arcNextMusicaHint(st){
+  if(st.game!=="musica" || st.phase!=="play") return false;
+  arcAdvanceMusica(st);
+  return true;
+}
+function arcSkip(st, playerIdx){
+  if(st.phase!=="play" || !isArcadeGame(st.game)) return false;
+  if(playerIdx<0 || playerIdx>=st.players.length) return false;
+  if(st.game==="filme" || st.game==="musica"){
+    if(st.guesses[playerIdx]!==undefined) return false;
+    st.guesses[playerIdx] = "—";
+    if(Object.keys(st.guesses).length>=st.players.length){
+      if(st.game==="filme") arcAdvanceHint(st); else arcAdvanceMusica(st);
+    }
+    return true;
+  }
+  if(st.game==="quiz"){
+    if(st.answers[playerIdx]!==undefined) return false;
+    st.answers[playerIdx] = {opt:-1, at:Date.now()};
+    if(Object.keys(st.answers).length>=st.players.length) arcResolveQuiz(st);
+    return true;
+  }
+  if(st.game==="maior"){
+    if(st.bets[playerIdx]!==undefined) return false;
+    st.bets[playerIdx] = "passou"; st.streaks[playerIdx] = 0;
+    if(Object.keys(st.bets).length>=st.players.length) arcResolveMaior(st);
+    return true;
+  }
+  if(st.game==="desenho"){
+    if(playerIdx===st.drawer){ arcRevealDesenho(st); return true; }
+    if(st.guessed[playerIdx]) return false;
+    st.guessed[playerIdx] = 0;
+    if(Object.keys(st.guessed).length>=st.players.length-1) arcRevealDesenho(st);
+    return true;
+  }
+  if(st.game==="termo"){
+    var b = st.termoBoards[playerIdx];
+    if(!b || b.done) return false;
+    b.done = true; b.at = Date.now();
+    if(st.players.every(function(p,i){ return st.termoBoards[i].done; })) arcResolveTermo(st);
+    return true;
+  }
+  if(st.game==="stop"){
+    if(st.stopDone[playerIdx]) return false;
+    st.stopDone[playerIdx] = true;
+    if(Object.keys(st.stopDone).length>=st.players.length) arcStopReview(st);
+    return true;
+  }
+  return false;
+}
+function arcTimeout(st){
+  if(!isArcadeGame(st.game) || st.phase!=="play") return false;
+  if(st.game==="quiz"){ arcResolveQuiz(st); return true; }
+  if(st.game==="desenho"){ arcRevealDesenho(st); return true; }
+  if(st.game==="stop"){ arcStopReview(st); return true; }
+  return false;
+}
+
+/* ---- telas dos modos novos ---- */
+function arcScoreHTML(st){ return partyScoreHTML(st); }
+function arcDoneHTML(st){
+  var html = st.winner===-1
+    ? '<div class="winner"><div class="trophy">🤝</div><h2>Empate!</h2></div>'
+    : '<div class="winner"><div class="trophy">🏆</div><h2>'+esc(st.players[st.winner].name)+' venceu!</h2></div>';
+  return html + arcScoreHTML(st) + endButtons();
+}
+function arcNextBtn(st){
+  if(App.mode==="guest") return '<p class="hint">Esperando o host continuar…</p>';
+  return '<div class="row center" style="margin-top:20px"><button class="btn big" style="max-width:340px" data-act="arcNext">'
+    + (st.round>=st.rounds ? 'Ver resultado' : 'Próxima rodada') + '</button></div>';
+}
+function arcTimerHTML(st){
+  if(!st.deadline || st.phase!=="play") return "";
+  var left = Math.max(0, Math.ceil((st.deadline-Date.now())/1000));
+  return '<div class="arc-timer'+(left<=5?" urgent":"")+'" id="arcTimerEl">'+left+'</div>';
+}
+function arcGuesserPickerHTML(st, doneMap){
+  if(App.mode!=="local") return "";
+  if(App.ui.guesser>=st.players.length) App.ui.guesser = 0;
+  return '<p class="hint">Quem está chutando?</p><div class="row center">'
+    + st.players.map(function(p,i){
+        var done = doneMap[i]!==undefined;
+        return '<button class="btn '+(App.ui.guesser===i?"":"ghost")+' small" data-act="setGuesser" data-player="'+i+'" '+(done?"disabled":"")+'>'
+          + avatarHTML(p.name,i,true)+esc(p.name)+(done?" ✓":"")+'</button>';
+      }).join("") + '</div>';
+}
+function arcGuessFormHTML(st, act, placeholder, listId){
+  var me = myIndex();
+  var can = App.mode==="local" ? st.guesses[App.ui.guesser]===undefined
+                               : (me>=0 && st.guesses[me]===undefined);
+  if(!can) return '<p class="hint">Chute registrado. Esperando os outros…</p>';
+  return '<div class="custom-bid"><input type="text" id="arcGuess" maxlength="80" autocomplete="off" autocapitalize="off" placeholder="'+esc(placeholder)+'"'
+    + (listId ? ' list="'+listId+'"' : '') + ' value="'+esc(App.ui.arcGuessText||"")+'">'
+    + '<button class="btn" data-act="'+act+'">Chutar</button></div>'
+    + (App.ui.guessError ? '<p class="bid-error">'+esc(App.ui.guessError)+'</p>' : '');
+}
+function viewArcade(st){
+  var html = '<p class="hint" style="margin-top:18px">'+GAME_LABEL[st.game]
+    + (st.game==="termo" && st.termoMode==="diario" ? ' · palavra do dia' : ' · rodada '+Math.min(st.round,st.rounds)+' de '+st.rounds)
+    + '</p>' + arcScoreHTML(st);
+  if(st.phase==="done") return html + arcDoneHTML(st) + presenceHTML(st.players) + emoteBarHTML();
+  var me = myIndex();
+  if(st.game==="filme"){
+    html += '<div class="emoji-scene" aria-label="Cena em emojis">'+esc(st.secret.emoji)+'</div>';
+    if(st.phase==="reveal"){
+      html += '<div class="banner">'+(st.scorer!==null
+        ? esc(st.players[st.scorer].name)+' acertou e levou +'+st.points+' pts!'
+        : 'Ninguém acertou.')+' Era <strong>'+esc(st.secret.answer)+'</strong>.</div>' + arcNextBtn(st);
+    } else {
+      var hints = st.secret.hints.slice(0, st.hintsShown);
+      if(hints.length) html += '<div class="card stack" style="max-width:560px;margin:0 auto">'
+        + hints.map(function(h,i){ return '<p style="margin:0;font-size:17px"><strong>Dica '+(i+1)+':</strong> '+esc(h)+'</p>'; }).join("") + '</div>';
+      html += '<p class="hint">Valendo '+Math.max(1,5-st.hintsShown)+' pts</p>';
+      var wrongF = Object.keys(st.guesses).map(function(k){ return esc(st.players[k].name)+': “'+esc(st.guesses[k])+'”'; });
+      if(wrongF.length) html += '<p class="hint">Chutes errados: '+wrongF.join(" · ")+'</p>';
+      html += arcGuesserPickerHTML(st, st.guesses) + arcGuessFormHTML(st, "arcGuessFilme", "Nome do filme ou série…");
+      if(App.mode!=="guest") html += '<div class="row center" style="margin-top:14px"><button class="btn ghost" data-act="arcHint">Mais uma dica (vale menos)</button></div>';
+      html += skipBtnsHTML(st, st.guesses);
+    }
+  }
+  else if(st.game==="musica"){
+    if(st.phase==="loading"){
+      html += '<p class="sub center"><span class="spin"></span> Buscando a prévia da música…</p>';
+    } else if(st.phase==="error"){
+      html += '<div class="banner bad">Não consegui carregar prévias agora (API fora do ar ou limite de buscas). Tenta de novo em um minutinho ou troca de modo.</div>'
+        + (App.mode!=="guest" ? '<div class="row center"><button class="btn" data-act="arcMusicaRetry">Tentar de novo</button></div>' : '');
+    } else if(st.phase==="reveal"){
+      html += '<div class="card center" style="max-width:420px;margin:18px auto">'
+        + (st.secret.artwork ? '<img src="'+esc(st.secret.artwork)+'" alt="Capa" style="width:140px;height:140px;border-radius:16px">' : '<div style="font-size:56px">🎵</div>')
+        + '<h3 style="margin:12px 0 2px;font-size:24px">'+esc(st.secret.title)+'</h3>'
+        + '<p class="muted" style="margin:0">'+esc(st.secret.artist)+'</p>'
+        + (st.secret.trackUrl ? '<p style="margin:12px 0 0"><a href="'+esc(st.secret.trackUrl)+'" target="_blank" rel="noopener">Ouvir na Apple Music ↗</a></p>' : '')
+        + '</div>'
+        + '<div class="banner">'+(st.scorer!==null
+            ? esc(st.players[st.scorer].name)+' acertou e levou +'+st.points+' pts!'
+            : 'Ninguém acertou.')+'</div>' + arcNextBtn(st);
+    } else {
+      var secs = MUSICA_SEGUNDOS[st.hintsShown];
+      html += '<div class="emoji-scene">🎧</div>'
+        + '<p class="hint">Gênero: '+esc(st.secret.genre||"—")+' · trecho de '+secs+'s · valendo '+musicaPontos(st.hintsShown)+' pts</p>'
+        + '<div class="row center"><button class="btn big" style="max-width:300px" data-act="arcPlayMusica">▶ Tocar '+secs+'s</button></div>';
+      var wrongM = Object.keys(st.guesses).map(function(k){ return esc(st.players[k].name)+': “'+esc(st.guesses[k])+'”'; });
+      if(wrongM.length) html += '<p class="hint">Chutes errados: '+wrongM.join(" · ")+'</p>';
+      html += arcGuesserPickerHTML(st, st.guesses)
+        + arcGuessFormHTML(st, "arcGuessMusica", "Nome da música…", "musicaList")
+        + '<datalist id="musicaList">'+MUSICA_DB.map(function(m){ return '<option value="'+esc(m[0])+'">'; }).join("")+'</datalist>';
+      if(App.mode!=="guest") html += '<div class="row center" style="margin-top:14px"><button class="btn ghost" data-act="arcMusicaHint">Ouvir mais segundos (vale menos)</button></div>';
+      html += skipBtnsHTML(st, st.guesses);
+    }
+  }
+  else if(st.game==="desenho"){
+    var iAmDrawer = App.mode==="local" ? true : me===st.drawer;
+    html += '<p class="turn">'+avatarHTML(st.players[st.drawer].name,st.drawer,true)
+      + esc(st.players[st.drawer].name)+' está desenhando</p>' + arcTimerHTML(st);
+    if(st.phase==="play" && iAmDrawer && (App.mode==="local" || me===st.drawer)){
+      html += '<div class="banner">Sua palavra: <strong>'+esc(st.word||"")+'</strong></div>';
+    }
+    html += '<div class="draw-wrap"><canvas id="drawCanvas" width="800" height="600"></canvas></div>';
+    if(st.phase==="play" && (App.mode==="local" || me===st.drawer)){
+      var colors = ["#1d1d1f","#d70015","#0071e3","#248a3d","#f5a623","#7d3ff2","#ffffff"];
+      html += '<div class="draw-tools">'
+        + colors.map(function(c){
+            return '<button class="swatch'+((App.ui.drawColor||"#1d1d1f")===c?" on":"")+'" data-act="arcColor" data-val="'+c+'" style="background:'+c+';border-color:'+(c==="#ffffff"?"#ccc":"transparent")+'" aria-label="Cor '+c+'"></button>';
+          }).join("")
+        + '<button class="btn ghost small" data-act="arcClearDraw">Limpar</button></div>';
+    }
+    if(st.log.length){
+      html += '<div class="guess-log">'+st.log.slice(-12).map(function(l){
+        return '<div class="'+(l.ok?"ok":"")+'"><strong>'+esc(l.name)+':</strong> '+esc(l.text)+(l.ok?" ✓":"")+'</div>';
+      }).join("")+'</div>';
+    }
+    if(st.phase==="reveal"){
+      html += '<div class="banner">A palavra era <strong>'+esc(st.word)+'</strong>.</div>' + arcNextBtn(st);
+    } else if(App.mode==="local"){
+      html += arcGuesserPickerHTML(st, st.guessed) + arcGuessFormHTML(st, "arcGuessDesenho", "O que é o desenho?");
+      html += skipBtnsHTML(st, st.guessed);
+    } else if(me>=0 && me!==st.drawer && !st.guessed[me]){
+      html += '<div class="custom-bid"><input type="text" id="arcGuess" maxlength="60" autocomplete="off" autocapitalize="off" placeholder="O que é o desenho?" value="'+esc(App.ui.arcGuessText||"")+'">'
+        + '<button class="btn" data-act="arcGuessDesenho">Chutar</button></div>';
+    } else if(me===st.drawer){
+      html += '<p class="hint">Desenha aí! Os chutes aparecem aqui.</p>';
+    } else {
+      html += '<p class="hint">Você já acertou ✓ Esperando os outros…</p>';
+    }
+  }
+  else if(st.game==="quiz"){
+    html += arcTimerHTML(st)
+      + '<div class="secret pop" style="background:var(--card);color:var(--ink);border:1px solid var(--line)">'
+      + '<div class="word" style="font-size:clamp(21px,5vw,30px)">'+esc(st.question.q)+'</div></div>';
+    var myAns = App.mode==="local" ? (App.ui.guesser!=null ? st.answers[App.ui.guesser] : undefined) : st.answers[me];
+    if(App.mode==="local" && st.phase==="play") html += arcGuesserPickerHTML(st, st.answers);
+    html += '<div class="quiz-opts">' + st.question.opts.map(function(o,i){
+      var cls = "quiz-opt";
+      if(st.phase==="reveal" && i===st.question.correct) cls += " right";
+      else if(st.phase==="reveal" && myAns && myAns.opt===i) cls += " wrong";
+      if(myAns && myAns.opt===i) cls += " mine";
+      var dis = st.phase!=="play" || myAns!==undefined || (App.mode!=="local" && me<0);
+      return '<button class="'+cls+'" data-act="arcAnswerQuiz" data-val="'+i+'" '+(dis?"disabled":"")+'>'
+        + "ABCD"[i]+". "+esc(o)+'</button>';
+    }).join("") + '</div>';
+    if(st.phase==="reveal"){
+      html += '<div class="banner">'+esc(st.question.explain||"")+'</div>'
+        + '<p class="hint">'+st.players.map(function(p,i){
+            return esc(p.name)+' +'+((st.lastResult.gains||{})[i]||0);
+          }).join(" · ")+'</p>' + arcNextBtn(st);
+    } else {
+      html += '<p class="hint">'+st.players.map(function(p,i){
+        return esc(p.name)+(st.answers[i]!==undefined?" ✓":" ⏳");
+      }).join(" · ")+'</p>' + skipBtnsHTML(st, st.answers);
+    }
+  }
+  else if(st.game==="termo"){
+    var viewIdx = App.mode==="local" ? Math.min(App.ui.guesser||0, st.players.length-1) : Math.max(0,me);
+    if(App.mode==="local") html += '<p class="hint">Tabuleiro de quem?</p><div class="row center">'
+      + st.players.map(function(p,i){
+          var b = st.termoBoards[i];
+          return '<button class="btn '+(viewIdx===i?"":"ghost")+' small" data-act="setGuesser" data-player="'+i+'">'
+            + avatarHTML(p.name,i,true)+esc(p.name)+(b.done?(b.solved?" ✓":" ✕"):"")+'</button>';
+        }).join("")+'</div>';
+    var board = st.termoBoards[viewIdx] || {guesses:[]};
+    var rows = "";
+    for(var r=0;r<6;r++){
+      var g = board.guesses[r]||"";
+      var colors = g ? termoColors(g, st.termoWord||"?????") : null;
+      rows += '<div class="termo-row">';
+      for(var c=0;c<5;c++){
+        var ch = g[c] || (r===board.guesses.length && !board.done ? (App.ui.termoDraft||"")[c]||"" : "");
+        rows += '<div class="termo-cell'+(colors?" "+colors[c]:"")+'">'+esc(ch)+'</div>';
+      }
+      rows += '</div>';
+    }
+    html += '<div class="termo-grid">'+rows+'</div>';
+    var keyState = {};
+    board.guesses.forEach(function(gg){
+      var cols = termoColors(gg, st.termoWord||"?????");
+      for(var i=0;i<5;i++){
+        var cur = keyState[gg[i]];
+        if(cols[i]==="g" || (cols[i]==="y" && cur!=="g") || !cur) keyState[gg[i]] = cols[i];
+      }
+    });
+    var canType = st.phase==="play" && !board.done && (App.mode==="local" || me===viewIdx);
+    html += '<div class="termo-keys">' + ["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"].map(function(row,ri){
+      return '<div class="termo-krow">'
+        + (ri===2 ? '<button class="termo-key wide" data-act="arcTermoKey" data-val="ENTER" '+(canType?"":"disabled")+'>Enter</button>' : '')
+        + row.split("").map(function(k){
+            return '<button class="termo-key '+(keyState[k]||"")+'" data-act="arcTermoKey" data-val="'+k+'" '+(canType?"":"disabled")+'>'+k+'</button>';
+          }).join("")
+        + (ri===2 ? '<button class="termo-key wide" data-act="arcTermoKey" data-val="DEL" '+(canType?"":"disabled")+'>⌫</button>' : '')
+        + '</div>';
+    }).join("") + '</div>';
+    if(App.ui.guessError) html += '<p class="bid-error">'+esc(App.ui.guessError)+'</p>';
+    if(st.phase==="reveal"){
+      html += '<div class="banner">A palavra era <strong>'+esc(st.termoWord)+'</strong>. '
+        + st.players.map(function(p,i){ return esc(p.name)+' +'+((st.lastResult.gains||{})[i]||0); }).join(" · ")
+        + '</div>' + arcNextBtn(st);
+    } else {
+      html += '<p class="hint">'+st.players.map(function(p,i){
+        var b = st.termoBoards[i];
+        return esc(p.name)+": "+b.guesses.length+"/6"+(b.done?(b.solved?" ✓":" ✕"):"");
+      }).join(" · ")+'</p>';
+    }
+  }
+  else if(st.game==="conexoes"){
+    html += '<p class="hint">Erros: '+"●".repeat(st.connMistakes)+"○".repeat(Math.max(0,4-st.connMistakes))+'</p>';
+    var groupColors = ["#f9df6d","#a0c35a","#b0c4ef","#ba81c5"];
+    (st.connGroups||[]).forEach(function(g,i){
+      if(st.connFound.indexOf(g.g)!==-1 || st.phase==="reveal"){
+        html += '<div class="conn-group" style="background:'+groupColors[i%4]+';color:#1d1d1f">'
+          + '<div class="gname">'+esc(g.g)+'</div>'+g.w.map(esc).join(" · ")+'</div>';
+      }
+    });
+    if(st.phase==="play"){
+      html += '<div class="conn-grid">' + st.connWords.map(function(w){
+        return '<button class="conn-word'+(st.connSelected.indexOf(w)!==-1?" sel":"")+'" data-act="arcConnToggle" data-val="'+esc(w)+'">'+esc(w)+'</button>';
+      }).join("") + '</div>'
+      + '<div class="row center"><button class="btn ghost" data-act="arcConnShuffle">Embaralhar</button>'
+      + '<button class="btn" data-act="arcConnSubmit" '+(st.connSelected.length===4?"":"disabled")+'>Enviar grupo ('+st.connSelected.length+'/4)</button></div>';
+    }
+    if(st.lastResult && st.lastResult.msg) html += '<div class="banner" style="margin-top:16px">'+esc(st.lastResult.msg)+'</div>';
+    if(st.phase==="reveal") html += arcNextBtn(st);
+  }
+  else if(st.game==="maior"){
+    html += '<p class="hint">Categoria: '+esc(st.maiorCat||"")+'</p>'
+      + '<div class="maior-cards">'
+      + '<div class="budget"><div class="muted small">Atual</div><div class="who">'+esc(st.maiorCur.n)+'</div>'
+      + '<div class="money">'+esc(fmtMaior(st.maiorCur))+'</div></div>'
+      + '<div class="budget active"><div class="muted small">Próximo</div><div class="who">'+esc(st.maiorNext.n)+'</div>'
+      + '<div class="money">'+(st.phase==="reveal" ? esc(fmtMaior(st.maiorNext)) : "?")+'</div></div>'
+      + '</div>';
+    if(st.phase==="reveal"){
+      html += '<div class="banner">'+esc(st.maiorNext.n)+': '+esc(fmtMaior(st.maiorNext))+' — era <strong>'
+        + (st.lastResult.correct==="igual" ? "igual" : st.lastResult.correct) + '</strong>.</div>'
+        + '<p class="hint">'+st.players.map(function(p,i){
+            return esc(p.name)+' +'+((st.lastResult.gains||{})[i]||0)+(st.streaks[i]>=2?" 🔥"+st.streaks[i]:"");
+          }).join(" · ")+'</p>' + arcNextBtn(st);
+    } else if(App.mode==="local"){
+      html += st.players.map(function(p,i){
+        if(st.bets[i]!==undefined) return '<p class="hint">'+avatarHTML(p.name,i,true)+esc(p.name)+' já apostou ✓</p>';
+        return '<div class="row center" style="margin:8px 0"><span style="font-weight:700;min-width:110px;text-align:right">'
+          + avatarHTML(p.name,i,true)+esc(p.name)+'</span>'
+          + '<button class="btn" data-act="arcBetMaior" data-player="'+i+'" data-val="maior">⬆ Maior</button>'
+          + '<button class="btn ghost" data-act="arcBetMaior" data-player="'+i+'" data-val="menor">⬇ Menor</button></div>';
+      }).join("");
+    } else if(me>=0 && st.bets[me]===undefined){
+      html += '<div class="row center"><button class="btn big" style="max-width:200px" data-act="arcBetMaior" data-val="maior">⬆ Maior</button>'
+        + '<button class="btn ghost big" style="max-width:200px" data-act="arcBetMaior" data-val="menor">⬇ Menor</button></div>';
+    } else {
+      html += '<p class="hint">Aposta registrada. Esperando os outros…</p>';
+    }
+    if(st.phase==="play") html += skipBtnsHTML(st, st.bets);
+  }
+  else if(st.game==="stop"){
+    html += '<div class="stop-letter">'+esc(st.stopLetter||"")+'</div>' + arcTimerHTML(st);
+    if(st.phase==="play"){
+      var fillIdx = App.mode==="local" ? Math.min(App.ui.guesser||0, st.players.length-1) : me;
+      if(App.mode==="local") html += '<p class="hint">Quem está preenchendo?</p><div class="row center">'
+        + st.players.map(function(p,i){
+            return '<button class="btn '+(fillIdx===i?"":"ghost")+' small" data-act="setGuesser" data-player="'+i+'" '+(st.stopDone[i]?"disabled":"")+'>'
+              + avatarHTML(p.name,i,true)+esc(p.name)+(st.stopDone[i]?" ✓":"")+'</button>';
+          }).join("")+'</div>';
+      if(fillIdx>=0 && !st.stopDone[fillIdx]){
+        var draft = (App.ui.stopDraft && App.ui.stopDraft[fillIdx]) || {};
+        html += '<div class="stop-grid">' + st.stopCats.map(function(c){
+          return '<div><label>'+esc(c)+'</label><input type="text" class="stop-input" data-cat="'+esc(c)+'" maxlength="40" autocomplete="off" autocapitalize="off" placeholder="'+esc(st.stopLetter)+'…" value="'+esc(draft[c]||"")+'"></div>';
+        }).join("") + '</div>'
+        + '<div class="row center"><button class="btn big" style="max-width:300px" data-act="arcStopSubmit">✋ STOP!</button></div>'
+        + '<p class="hint">STOP envia suas respostas e encerra a rodada para todo mundo.</p>';
+      } else {
+        html += '<p class="hint">Respostas enviadas. Esperando os outros… '
+          + st.players.map(function(p,i){ return esc(p.name)+(st.stopDone[i]?" ✓":" ⏳"); }).join(" · ")+'</p>';
+      }
+      html += skipBtnsHTML(st, st.stopDone);
+    } else if(st.phase==="review" || st.phase==="reveal"){
+      if(st.lastResult && st.lastResult.stoppedBy)
+        html += '<p class="hint">'+esc(st.lastResult.stoppedBy)+' gritou STOP!</p>';
+      html += '<div class="card" style="overflow-x:auto"><table class="review-table"><tr><th>Categoria</th>'
+        + st.players.map(function(p){ return '<th>'+esc(p.name)+'</th>'; }).join("") + '</tr>'
+        + st.stopCats.map(function(c){
+            return '<tr><td><strong>'+esc(c)+'</strong></td>' + st.players.map(function(p,i){
+              var a = (st.stopAnswers[i]||{})[c]||"";
+              var valid = stopAnswerValid(st,i,c);
+              var cell = a ? esc(a) : "—";
+              if(st.phase==="review" && App.mode!=="guest" && a){
+                cell += ' <button class="btn ghost small" style="padding:2px 10px" data-act="arcStopToggle" data-player="'+i+'" data-val="'+esc(c)+'">'
+                  + (valid?"✕":"↩")+'</button>';
+              }
+              return '<td class="'+(valid?"":"inv")+'">'+cell+'</td>';
+            }).join("") + '</tr>';
+          }).join("")
+        + '</table></div>';
+      if(st.phase==="review"){
+        html += '<p class="hint">Resposta repetida vale 5, única vale 10. '+(App.mode==="guest"?"Esperando o host conferir…":"Toque no ✕ para invalidar uma resposta.")+'</p>';
+        if(App.mode!=="guest") html += '<div class="row center"><button class="btn big" style="max-width:320px" data-act="arcStopScore">Contar pontos</button></div>';
+      } else {
+        html += '<p class="hint">'+st.players.map(function(p,i){
+          return esc(p.name)+' +'+((st.lastResult.gains||{})[i]||0);
+        }).join(" · ")+'</p>' + arcNextBtn(st);
+      }
+    }
+  }
+  html += presenceHTML(st.players) + emoteBarHTML();
+  html += '<div class="row center" style="margin-top:26px"><button class="btn ghost small" data-act="leave">Sair da partida</button></div>';
+  return html;
+}
+function fmtMaior(it){
+  var v = it.v;
+  var s = v>=1000 ? v.toLocaleString("pt-BR") : String(v).replace(".",",");
+  return s+" "+it.u;
+}
+/* desenho: canvas + traços */
+function arcInitCanvas(){
+  var cv = document.getElementById("drawCanvas");
+  if(!cv || !App.G || App.G.game!=="desenho") return;
+  var st = App.G;
+  var ctx = cv.getContext("2d");
+  function drawStroke(s){
+    if(!s.pts.length) return;
+    ctx.strokeStyle = s.c; ctx.lineWidth = s.w*(cv.width/800);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(s.pts[0][0]*cv.width, s.pts[0][1]*cv.height);
+    for(var i=1;i<s.pts.length;i++) ctx.lineTo(s.pts[i][0]*cv.width, s.pts[i][1]*cv.height);
+    if(s.pts.length===1) ctx.lineTo(s.pts[0][0]*cv.width+0.1, s.pts[0][1]*cv.height+0.1);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+  (st.strokes||[]).forEach(drawStroke);
+  var canDraw = st.phase==="play" && (App.mode==="local" || myIndex()===st.drawer);
+  if(!canDraw) return;
+  var drawing = false, cur = null, lastSend = 0;
+  function pos(e){
+    var r = cv.getBoundingClientRect();
+    return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),
+            Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))];
+  }
+  function send(final){
+    if(!cur || cur.pts.length<1) return;
+    var now = Date.now();
+    if(!final && now-lastSend<90) return;
+    lastSend = now;
+    var seg = {c:cur.c, w:cur.w, pts:cur.pts.slice()};
+    cur.pts = [cur.pts[cur.pts.length-1]];
+    if(App.mode==="guest"){
+      if(App.hostConn && App.hostConn.open)
+        App.hostConn.send({t:"action", action:{type:"arcStroke", by:App.myId, stroke:seg}});
+    } else {
+      arcStroke(App.G, App.G.drawer, seg);
+      broadcast();
+    }
+  }
+  cv.onpointerdown = function(e){
+    e.preventDefault();
+    try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    drawing = true;
+    cur = {c:App.ui.drawColor||"#1d1d1f", w:5, pts:[pos(e)]};
+    drawStroke(cur);
+  };
+  cv.onpointermove = function(e){
+    if(!drawing || !cur) return;
+    var p = pos(e);
+    var prev = cur.pts[cur.pts.length-1];
+    cur.pts.push(p);
+    drawStroke({c:cur.c, w:cur.w, pts:[prev,p]});
+    if(cur.pts.length>=24) send(false);
+    else send(false);
+  };
+  function endDraw(){
+    if(!drawing) return;
+    drawing = false;
+    send(true);
+    cur = null;
+  }
+  cv.onpointerup = endDraw;
+  cv.onpointercancel = endDraw;
+}
+/* música: carregar prévia (host/local) e tocar trecho */
+function arcMusicaLoad(){
+  var st = App.G;
+  if(!st || st.game!=="musica" || st.phase!=="loading" || App.mode==="guest") return;
+  if(App.ui._musicaLoading===st.round+"|"+(st.secret&&st.secret.title)) return;
+  App.ui._musicaLoading = st.round+"|"+(st.secret&&st.secret.title);
+  var want = [st.secret.title, st.secret.artist];
+  musicaBuscar(want).then(function(found){
+    App.ui._musicaLoading = null;
+    if(!App.G || App.G.game!=="musica" || App.G.phase!=="loading") return;
+    if(found) dispatch({type:"arcMusicaLoaded", data:found});
+    else dispatch({type:"arcMusicaFailed"});
+  }).catch(function(){
+    App.ui._musicaLoading = null;
+    if(App.G && App.G.game==="musica" && App.G.phase==="loading")
+      dispatch({type:"arcMusicaFailed"});
+  });
+}
+var _arcAudio = null, _arcAudioTimer = null;
+function arcPlayMusica(){
+  var st = App.G;
+  if(!st || st.game!=="musica" || !st.secret || !st.secret.previewUrl) return;
+  try{
+    if(_arcAudio){ _arcAudio.pause(); }
+    if(_arcAudioTimer) clearTimeout(_arcAudioTimer);
+    _arcAudio = new Audio(st.secret.previewUrl);
+    var vol = (typeof QOL!=="undefined" && typeof QOL.volume==="number") ? QOL.volume/100 : 1;
+    _arcAudio.volume = soundMuted() ? 0 : Math.max(0,Math.min(1,vol));
+    var secs = st.phase==="reveal" ? 30 : MUSICA_SEGUNDOS[st.hintsShown];
+    _arcAudio.play();
+    _arcAudioTimer = setTimeout(function(){ if(_arcAudio) _arcAudio.pause(); }, secs*1000);
+  }catch(e){}
+}
+
+function arcMusicaPick(st){
+  var pool = MUSICA_DB.filter(function(m){
+    return !st.musicaFilter || st.musicaFilter==="todos" || m[2]===st.musicaFilter;
+  });
+  if(!pool.length) pool = MUSICA_DB;
+  var m = arcDraw(st, pool, function(x){ return x[0]+"|"+x[1]; });
+  st.secret = {title:m[0], artist:m[1], genre:m[2], previewUrl:null, artwork:"", trackUrl:""};
+  st.phase = "loading";
+}
+function arcMusicaLoaded(st, data){
+  if(st.game!=="musica" || st.phase!=="loading" || !data || !data.previewUrl) return false;
+  st.secret.previewUrl = data.previewUrl;
+  st.secret.artwork = data.artwork||"";
+  st.secret.trackUrl = data.trackUrl||"";
+  st.phase = "play";
+  return true;
+}
+function arcMusicaFailed(st){
+  if(st.game!=="musica" || st.phase!=="loading") return false;
+  st.musicaTries = (st.musicaTries||0)+1;
+  if(st.musicaTries>=5){ st.phase = "error"; return true; }
+  arcMusicaPick(st);
+  return true;
+}
+function arcMusicaRetry(st){
+  if(st.game!=="musica" || st.phase!=="error") return false;
+  st.musicaTries = 0;
+  arcMusicaPick(st);
+  return true;
+}
+if(typeof document!=="undefined"){
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if(!t || !t.id) return;
+    if(t.id==="homeSearch"){
+      App.ui.homeSearch = t.value;
+      var box = document.getElementById("homeGrid");
+      if(box) box.innerHTML = homeGridHTML();
+    }
+    if(t.id==="arcGuess") App.ui.arcGuessText = t.value;
+    if(t.classList && t.classList.contains("stop-input")){
+      var st = App.G;
+      if(!st) return;
+      var idx = App.mode==="local" ? Math.min(App.ui.guesser||0, st.players.length-1) : myIndex();
+      App.ui.stopDraft = App.ui.stopDraft||{};
+      App.ui.stopDraft[idx] = App.ui.stopDraft[idx]||{};
+      App.ui.stopDraft[idx][t.getAttribute("data-cat")] = t.value;
+    }
+  });
+  document.addEventListener("toggle", function(e){
+    var d = e.target;
+    if(d && d.classList && d.classList.contains("home-group") && d.open)
+      App.ui.openGroup = d.getAttribute("data-group");
+  }, true);
+}
 
 function init(){
   App.myId = myPlayerId();
