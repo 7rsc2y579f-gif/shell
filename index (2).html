@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resenha — Maleta · Leilão · Impostor</title>
+<meta name="description" content="Três jogos de resenha de futebol para jogar com amigos: Jogo da Maleta, Jogo do Leilão e Jogo do Impostor. Local ou online, sem conta.">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#fff; --ink:#1d1d1f; --muted:#6e6e73;
+    --blue:#0071e3; --blue-dark:#0060c9; --green:#248a3d; --red:#d70015;
+    --line:#e8e8ed; --radius:24px;
+    --shadow:0 4px 24px rgba(0,0,0,.06);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.45;
+    min-height:100dvh;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .logo{font-weight:700;font-size:20px;letter-spacing:-.02em;cursor:pointer;background:none;border:0;color:var(--ink);padding:6px 0}
+  .logo span{color:var(--blue)}
+  h1{font-size:clamp(38px,7vw,56px);line-height:1.05;letter-spacing:-.03em;margin:28px 0 10px;font-weight:700}
+  h2{font-size:clamp(26px,5vw,34px);letter-spacing:-.02em;margin:18px 0 8px;font-weight:700}
+  .sub{color:var(--muted);font-size:18px;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:24px 0}
+  .card{background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  button.game{text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%;transition:transform .15s ease, box-shadow .15s ease}
+  button.game:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,0,0,.09)}
+  .game .emoji{font-size:40px;display:block;margin-bottom:14px}
+  .game h3{margin:0 0 6px;font-size:23px;letter-spacing:-.02em}
+  .game p{margin:0;color:var(--muted);font-size:15px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--blue);color:#fff;border:0;border-radius:999px;
+    padding:13px 26px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;
+    transition:background .15s ease, transform .1s ease; text-decoration:none;
+  }
+  .btn:hover{background:var(--blue-dark)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{background:#c7c7cc;cursor:not-allowed}
+  .btn.ghost{background:#e8e8ed;color:var(--ink)}
+  .btn.ghost:hover{background:#dcdce2}
+  .btn.big{padding:16px 34px;font-size:18px;width:100%}
+  .btn.small{padding:9px 18px;font-size:14px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .row.center{justify-content:center}
+  .stack{display:flex;flex-direction:column;gap:14px}
+  label{font-size:14px;font-weight:600;color:var(--muted);display:block;margin:0 0 6px}
+  input[type=text],textarea,select{
+    width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;
+    border:1px solid var(--line);background:#fff;color:var(--ink);outline:none;
+  }
+  input[type=text]:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+  textarea{min-height:120px;resize:vertical}
+  .seg{display:flex;background:#e8e8ed;border-radius:999px;padding:4px;gap:4px}
+  .seg button{
+    flex:1;border:0;background:transparent;border-radius:999px;padding:10px 8px;
+    font:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;
+  }
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 6px rgba(0,0,0,.12)}
+  .muted{color:var(--muted)} .small{font-size:14px} .center{text-align:center}
+  .code{
+    font-size:clamp(34px,8vw,48px);font-weight:800;letter-spacing:.18em;text-align:center;
+    background:#fff;border:1px dashed #c7c7cc;border-radius:18px;padding:18px 10px;margin:16px 0;
+  }
+  .players{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .players li{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;
+    display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:17px;
+  }
+  .tag{font-size:12px;font-weight:700;color:var(--blue);background:rgba(0,113,227,.1);padding:4px 10px;border-radius:999px}
+  .tag.gray{color:var(--muted);background:#f0f0f3}
+  .turn{
+    text-align:center;font-size:clamp(20px,4.5vw,26px);font-weight:700;letter-spacing:-.02em;margin:22px 0 6px;
+  }
+  .turn .who{color:var(--blue)}
+  .hint{text-align:center;color:var(--muted);margin:0 0 20px}
+  .maletas{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0}
+  @media(max-width:560px){.maletas{grid-template-columns:repeat(3,1fr)} .maletas .maleta:nth-child(4){grid-column:1/2;margin-left:55%} }
+  .maleta{
+    aspect-ratio:4/3.4;border:0;border-radius:18px;cursor:pointer;position:relative;
+    background:linear-gradient(160deg,#fdfdfe 0%,#d9d9de 45%,#b9b9c2 100%);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.9), inset 0 -14px 24px rgba(0,0,0,.12), 0 8px 20px rgba(0,0,0,.10);
+    font:inherit;transition:transform .15s ease;
+  }
+  .maleta:hover:not(:disabled){transform:translateY(-4px)}
+  .maleta:disabled{cursor:default;opacity:.85}
+  .maleta::before{content:"";position:absolute;left:12%;right:12%;top:16%;height:10px;border-radius:6px;background:rgba(0,0,0,.14)}
+  .maleta::after{content:"";position:absolute;left:0;right:0;top:44%;height:2px;background:rgba(0,0,0,.12)}
+  .maleta .num{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:clamp(30px,7vw,44px);font-weight:800;color:#3a3a3c;padding-top:16%;
+  }
+  .maleta.opened{background:linear-gradient(160deg,#fff7e0,#ffe9a8);box-shadow:0 8px 24px rgba(255,190,0,.35)}
+  .reveal{text-align:center;padding:10px 0 4px}
+  .reveal .name{font-size:clamp(32px,7vw,46px);font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+  .reveal .ovr{font-size:20px;color:var(--muted);font-weight:600}
+  .ovr b{color:var(--ink)}
+  .pitches{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+  @media(max-width:640px){.pitches{grid-template-columns:1fr}}
+  .pitch{
+    background:linear-gradient(180deg,#2e9e4f,#248a3d);border-radius:var(--radius);
+    padding:18px 14px;color:#fff;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .pitch::before{content:"";position:absolute;left:50%;top:50%;width:130px;height:130px;border:2px solid rgba(255,255,255,.35);border-radius:50%;transform:translate(-50%,-50%)}
+  .pitch::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,.35)}
+  .pitch h4{margin:0 0 4px;text-align:center;font-size:18px;position:relative;z-index:1}
+  .pitch .avg{text-align:center;font-size:14px;opacity:.9;margin-bottom:12px;position:relative;z-index:1}
+  .prow{display:flex;justify-content:center;gap:10px;margin:10px 0;position:relative;z-index:1}
+  .slot{
+    background:rgba(255,255,255,.94);color:var(--ink);border-radius:14px;padding:8px 10px;
+    min-width:104px;max-width:46%;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.15);
+  }
+  .slot.empty{background:rgba(255,255,255,.22);color:#fff;box-shadow:none;border:1.5px dashed rgba(255,255,255,.6)}
+  .slot .pos{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+  .slot.empty .pos{color:rgba(255,255,255,.9)}
+  .slot .nm{font-weight:700;font-size:14px;line-height:1.2}
+  .slot .ov{font-size:13px;color:var(--blue);font-weight:800}
+  .lot{text-align:center;padding:8px 0}
+  .lot .name{font-size:clamp(34px,7vw,50px);font-weight:800;letter-spacing:-.02em;margin:4px 0}
+  .bid{font-size:clamp(44px,10vw,64px);font-weight:800;letter-spacing:-.03em;text-align:center;margin:8px 0 0}
+  .budgets{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+  .budget{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+  .budget .who{font-weight:700;font-size:17px}
+  .budget .money{font-size:28px;font-weight:800;color:var(--green)}
+  .budget.active{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+  .secret{
+    text-align:center;background:#1d1d1f;color:#fff;border-radius:var(--radius);
+    padding:44px 24px;margin:22px 0;box-shadow:var(--shadow);
+  }
+  .secret .word{font-size:clamp(34px,8vw,52px);font-weight:800;letter-spacing:-.02em;margin:8px 0}
+  .secret .lbl{color:#a1a1a6;font-weight:600;font-size:15px}
+  .vote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+  .vote-grid button{
+    font:inherit;font-size:17px;font-weight:700;padding:18px 12px;border-radius:18px;cursor:pointer;
+    background:#fff;border:1px solid var(--line);color:var(--ink);transition:all .15s ease;
+  }
+  .vote-grid button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+  .vote-grid button:disabled{opacity:.5;cursor:default}
+  .banner{
+    border-radius:18px;padding:16px 20px;text-align:center;font-weight:700;font-size:17px;margin:18px 0;
+    background:#eaf6ec;color:var(--green);border:1px solid #bfe6c8;
+  }
+  .banner.warn{background:#fff4e5;color:#9a5b00;border-color:#f3d9ae}
+  .banner.bad{background:#fdecec;color:var(--red);border-color:#f5c2c2}
+  .winner{text-align:center;margin:26px 0 6px}
+  .winner .trophy{font-size:56px}
+  .winner h2{margin:6px 0}
+  .score{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .score td,.score th{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:16px}
+  .score tr:last-child td{border-bottom:0}
+  .score td:last-child,.score th:last-child{text-align:right;font-weight:800}
+  .steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:16px}
+  .steps code{background:#f0f0f3;padding:2px 8px;border-radius:8px;font-size:14px}
+  .footer{margin-top:44px;text-align:center;color:var(--muted);font-size:14px}
+  .hidden{display:none!important}
+  .spin{display:inline-block;width:18px;height:18px;border:3px solid #d6e9fb;border-top-color:var(--blue);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-3px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+  .pop{animation:pop .35s ease}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="logo" data-act="home">Resenha<span>.</span></button>
+    <button class="btn ghost small" data-act="howto">Como jogar online</button>
+  </header>
+  <main id="app"></main>
+  <p class="footer">Maleta · Leilão · Impostor — feito para jogar com amigos.</p>
+</div>
+
+<script>
+"use strict";
+/* ================= DATABASE (240 jogadores) =================
+   Formato compacto: "Nome|Overall" por posição.
+   Lendas: 120 (24 GOL, 32 DEF, 32 MEI, 32 ATA)
+   Atuais: 120 (24 GOL, 32 DEF, 32 MEI, 32 ATA) */
+var RAW = {
+lendas: {
+GOL:["Lev Yashin|94","Gordon Banks|92","Dino Zoff|92","Sepp Maier|91","Peter Schmeichel|92","Oliver Kahn|93","Gianluigi Buffon|94","Iker Casillas|92","Petr Cech|91","Edwin van der Sar|90","Dida|89","Rogério Ceni|89","Cláudio Taffarel|88","José Luis Chilavert|88","René Higuita|87","Ubaldo Fillol|90","Jean-Marie Pfaff|89","Peter Shilton|90","Ray Clemence|89","Rinat Dasayev|89","Michel Preud'homme|90","Andoni Zubizarreta|88","Fabien Barthez|88","Jens Lehmann|88"],
+DEF:["Paolo Maldini|96","Franco Baresi|95","Franz Beckenbauer|97","Carlos Alberto Torres|93","Cafu|93","Roberto Carlos|92","Javier Zanetti|91","Lilian Thuram|91","Fabio Cannavaro|93","Alessandro Nesta|93","Carles Puyol|92","Sergio Ramos|92","John Terry|90","Rio Ferdinand|91","Nemanja Vidic|90","Jaap Stam|90","Ronald Koeman|91","Fernando Hierro|90","Daniel Passarella|92","Elías Figueroa|91","Djalma Santos|92","Nilton Santos|92","Júnior|89","Leandro|89","Aldair|89","Lúcio|89","Juan|88","Philipp Lahm|92","Daniel Alves|92","Marcelo|90","Ashley Cole|90","Marcel Desailly|91"],
+MEI:["Zinedine Zidane|96","Johan Cruyff|96","Michel Platini|95","Zico|95","Sócrates|92","Paulo Roberto Falcão|92","Rivelino|93","Gérson|92","Didi|93","Xavi Hernández|94","Andrés Iniesta|94","Andrea Pirlo|93","Luka Modric|93","Toni Kroos|92","Sergio Busquets|91","Claude Makélélé|90","Patrick Vieira|91","Roy Keane|90","Paul Scholes|92","Steven Gerrard|92","Frank Lampard|91","David Beckham|91","Rivaldo|93","Ronaldinho Gaúcho|95","Kaká|93","Juan Román Riquelme|92","Carlos Valderrama|90","Lothar Matthäus|94","Frank Rijkaard|92","Fernando Redondo|91","Michael Laudrup|93","Gheorghe Hagi|91"],
+ATA:["Pelé|99","Diego Maradona|98","Ronaldo Fenômeno|97","Romário|95","Garrincha|95","Eusébio|95","Marco van Basten|95","Gerd Müller|94","Ferenc Puskás|95","Alfredo Di Stéfano|96","George Best|94","Jairzinho|93","Tostão|92","Careca|91","Bebeto|90","Edmundo|90","Adriano Imperador|91","Thierry Henry|94","Alan Shearer|92","Gabriel Batistuta|92","George Weah|91","Hristo Stoichkov|92","Roberto Baggio|93","Francesco Totti|92","Alessandro Del Piero|92","Raúl González|91","Michael Owen|90","Jürgen Klinsmann|91","Rudi Völler|90","Davor Suker|90","Eric Cantona|92","Dennis Bergkamp|93"]
+},
+atuais: {
+GOL:["Alisson Becker|91","Ederson|90","Thibaut Courtois|91","Jan Oblak|90","Marc-André ter Stegen|90","Gianluigi Donnarumma|90","Mike Maignan|89","Emiliano Martínez|89","Manuel Neuer|89","Yassine Bounou|88","Yann Sommer|88","Jordan Pickford|87","David Raya|88","Guglielmo Vicario|86","André Onana|85","Nick Pope|86","Gregor Kobel|87","Diogo Costa|87","Giorgi Mamardashvili|86","Andriy Lunin|85","Alex Meret|86","Ivan Provedel|85","Lucas Chevalier|86","Brice Samba|85"],
+DEF:["Virgil van Dijk|91","William Saliba|89","Gabriel Magalhães|88","Marquinhos|88","Éder Militão|87","Bremer|87","Rúben Dias|89","John Stones|87","Josko Gvardiol|88","Alessandro Bastoni|88","Milan Skriniar|86","Jules Koundé|87","Ronald Araújo|87","Cristian Romero|87","Lisandro Martínez|86","Ibrahima Konaté|87","Achraf Hakimi|90","Trent Alexander-Arnold|88","Reece James|86","Joshua Kimmich|89","Alphonso Davies|86","Theo Hernández|88","Andrew Robertson|86","Nuno Mendes|88","Denzel Dumfries|86","Jeremie Frimpong|86","Álex Grimaldo|86","Federico Dimarco|86","Pau Cubarsí|85","Dean Huijsen|85","Jonathan Tah|87","Antonio Rüdiger|87"],
+MEI:["Kevin De Bruyne|91","Jude Bellingham|91","Rodri|91","Federico Valverde|89","Pedri|89","Vitinha|89","Florian Wirtz|90","Jamal Musiala|90","Martin Odegaard|89","Bruno Fernandes|88","Bernardo Silva|88","Ilkay Gündogan|87","Nicolò Barella|88","Hakan Calhanoglu|87","Alexis Mac Allister|88","Enzo Fernández|87","Moisés Caicedo|87","Declan Rice|88","Eduardo Camavinga|86","Aurélien Tchouaméni|86","Martín Zubimendi|86","João Neves|87","Giorgian de Arrascaeta|87","Gerson|85","Lucas Paquetá|85","Bruno Guimarães|86","Sandro Tonali|86","Dominik Szoboszlai|86","Cole Palmer|89","Phil Foden|88","Michael Olise|88","Bukayo Saka|89"],
+ATA:["Lionel Messi|94","Cristiano Ronaldo|93","Kylian Mbappé|94","Erling Haaland|94","Vinícius Júnior|92","Lamine Yamal|92","Mohamed Salah|92","Harry Kane|92","Robert Lewandowski|90","Neymar|89","Rodrygo|88","Raphinha|89","Lautaro Martínez|90","Julián Álvarez|89","Alexander Isak|89","Victor Osimhen|89","Son Heung-min|88","Ollie Watkins|86","Viktor Gyökeres|88","Benjamin Sesko|85","Endrick|82","Estêvão|84","Luis Díaz|88","Khvicha Kvaratskhelia|89","Ousmane Dembélé|90","Antoine Griezmann|88","Álvaro Morata|84","Dusan Vlahovic|85","Jonathan David|85","Ademola Lookman|86","Pedro|85","Gabigol|84"]
+}
+};
+var DB = {};
+Object.keys(RAW).forEach(function(theme){
+  DB[theme] = {};
+  Object.keys(RAW[theme]).forEach(function(pos){
+    DB[theme][pos] = RAW[theme][pos].map(function(s){
+      var p = s.split("|");
+      return { name:p[0], ovr:parseInt(p[1],10), pos:pos };
+    });
+  });
+});
+var WORDS = {
+jogadores:["Neymar","Messi","Cristiano Ronaldo","Pelé","Ronaldo Fenômeno","Ronaldinho Gaúcho","Mbappé","Haaland","Vinícius Júnior","Alisson","Casemiro","Kaká","Romário","Zico","Garrincha","Maradona","Zidane","Ibrahimovic","Salah","De Bruyne","Bellingham","Lamine Yamal","Endrick","Estêvão","Arrascaeta","Gabigol","Pedro","Hulk","Richarlison","Antony","Raphinha","Rodrygo"],
+times:["Flamengo","Corinthians","Palmeiras","São Paulo","Santos","Grêmio","Internacional","Atlético Mineiro","Botafogo","Fluminense","Vasco","Bahia","Fortaleza","Cruzeiro","Athletico Paranaense","Real Madrid","Barcelona","Manchester City","Liverpool","Arsenal","Chelsea","Bayern de Munique","PSG","Inter de Milão","Milan","Juventus","Borussia Dortmund","Atlético de Madrid","Porto","Benfica","Boca Juniors","River Plate"],
+termos:["impedimento","pênalti","escanteio","tiro de meta","falta","cartão amarelo","cartão vermelho","VAR","acréscimos","prorrogação","disputa de pênaltis","hat-trick","golaço","frango","caneta","chapéu","bicicleta","carrinho","cabeceio","cruzamento","contra-ataque","marcação","posse de bola","tabelinha","drible","chute de fora da área","defesaça","trave","lateral","tiro livre","cera","gol contra"]
+};
+var POS_SEQ = ["GOL","DEF","DEF","MEI","MEI","ATA","ATA"];
+var POS_LABEL = {GOL:"Goleiro", DEF:"Defensor", MEI:"Meia", ATA:"Atacante"};
+var THEME_LABEL = {lendas:"Lendas", atuais:"Craques atuais", custom:"Minha categoria"};
+var WORD_THEME_LABEL = {jogadores:"Jogadores", times:"Times", termos:"Termos do futebol", custom:"Minha categoria"};
+var GAME_LABEL = {maleta:"Jogo da Maleta", leilao:"Jogo do Leilão", impostor:"Jogo do Impostor"};
+
+/* ================= UTILIDADES ================= */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function pickRandom(a){ return a[Math.floor(Math.random()*a.length)]; }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function normalizeWord(s){
+  return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+}
+function emptyTeam(){ return POS_SEQ.map(function(pos){ return {pos:pos, name:null, ovr:null}; }); }
+function teamAvg(team){
+  var filled = team.filter(function(s){ return s.name; });
+  if(!filled.length) return 0;
+  return filled.reduce(function(a,s){ return a+s.ovr; },0)/filled.length;
+}
+function teamCount(team){ return team.filter(function(s){ return s.name; }).length; }
+function freeSlot(team,pos){
+  for(var i=0;i<team.length;i++){ if(team[i].pos===pos && !team[i].name) return i; }
+  return -1;
+}
+function poolFor(theme,pos,used){
+  return DB[theme][pos].filter(function(p){ return used.indexOf(p.name)===-1; });
+}
+function poolForState(st,pos,used){
+  var src = st.custom ? st.custom[pos] : DB[st.theme][pos];
+  return src.filter(function(p){ return used.indexOf(p.name)===-1; });
+}
+
+/* ================= LÓGICA: MALETA ================= */
+function newMaleta(theme, players, customPool){
+  var st = {
+    game:"maleta", theme:theme, custom:customPool||null,
+    players:players.map(function(p){ return {id:p.id, name:p.name}; }),
+    teams:[emptyTeam(), emptyTeam()],
+    used:[], posIndex:0, picksInPos:0,
+    phase:"pick", options:[], lastReveal:null, winner:null
+  };
+  maletaGenOptions(st);
+  return st;
+}
+function maletaPicker(st){ return (st.posIndex + st.picksInPos) % 2; }
+function maletaGenOptions(st){
+  var pos = POS_SEQ[st.posIndex];
+  st.options = shuffle(poolForState(st,pos,st.used)).slice(0,5)
+    .map(function(p){ return {name:p.name, ovr:p.ovr, pos:pos}; });
+}
+function maletaPick(st, playerIdx, optIdx){
+  if(st.phase!=="pick") return false;
+  if(playerIdx!==maletaPicker(st)) return false;
+  var opt = st.options[optIdx];
+  if(!opt) return false;
+  var slot = freeSlot(st.teams[playerIdx], opt.pos);
+  if(slot===-1) return false;
+  st.teams[playerIdx][slot] = {pos:opt.pos, name:opt.name, ovr:opt.ovr};
+  st.used.push(opt.name);
+  st.lastReveal = {player:playerIdx, optIndex:optIdx, name:opt.name, ovr:opt.ovr, pos:opt.pos};
+  st.phase = "reveal";
+  return true;
+}
+function maletaContinue(st){
+  if(st.phase!=="reveal") return false;
+  st.picksInPos++;
+  if(st.picksInPos>=2){ st.picksInPos=0; st.posIndex++; }
+  if(st.posIndex>=POS_SEQ.length){
+    st.phase="done";
+    var a=teamAvg(st.teams[0]), b=teamAvg(st.teams[1]);
+    st.winner = a===b ? -1 : (a>b?0:1);
+    return true;
+  }
+  st.phase="pick";
+  st.lastReveal=null;
+  maletaGenOptions(st);
+  return true;
+}
+
+/* ================= LÓGICA: LEILÃO ================= */
+function newLeilao(theme, players, customPool){
+  var st = {
+    game:"leilao", theme:theme, custom:customPool||null,
+    players:players.map(function(p){ return {id:p.id, name:p.name}; }),
+    teams:[emptyTeam(), emptyTeam()],
+    budgets:[50,50], used:[], lotCount:0,
+    lot:null, bid:0, high:null, turn:0, passes:0,
+    phase:"bid", lastSale:null, winner:null
+  };
+  leilaoNextLot(st);
+  return st;
+}
+function leilaoNeeds(st, idx, pos){ return freeSlot(st.teams[idx],pos)!==-1; }
+function leilaoNextLot(st){
+  if(teamCount(st.teams[0])>=7 && teamCount(st.teams[1])>=7){
+    st.phase="done"; st.lot=null;
+    var a=teamAvg(st.teams[0]), b=teamAvg(st.teams[1]);
+    st.winner = a===b ? -1 : (a>b?0:1);
+    return;
+  }
+  var positions = ["GOL","DEF","MEI","ATA"];
+  var both = positions.filter(function(pos){ return leilaoNeeds(st,0,pos) && leilaoNeeds(st,1,pos); });
+  var either = positions.filter(function(pos){ return leilaoNeeds(st,0,pos) || leilaoNeeds(st,1,pos); });
+  var pos = pickRandom(both.length?both:either);
+  var pool = poolForState(st,pos,st.used);
+  var p = pickRandom(pool);
+  st.lot = {name:p.name, ovr:p.ovr, pos:pos};
+  st.bid = 0; st.high = null; st.passes = 0;
+  st.turn = st.lotCount % 2;
+  if(!leilaoNeeds(st,st.turn,pos)) st.turn = 1-st.turn;
+  st.phase = "bid";
+}
+function leilaoAssign(st, idx, price){
+  var slot = freeSlot(st.teams[idx], st.lot.pos);
+  st.teams[idx][slot] = {pos:st.lot.pos, name:st.lot.name, ovr:st.lot.ovr};
+  st.budgets[idx] -= price;
+  st.used.push(st.lot.name);
+  st.lastSale = {player:idx, name:st.lot.name, ovr:st.lot.ovr, pos:st.lot.pos, price:price};
+  st.lotCount++;
+  leilaoNextLot(st);
+}
+function leilaoAction(st, playerIdx, kind, amount){
+  if(st.phase!=="bid" || !st.lot) return false;
+  if(playerIdx!==st.turn) return false;
+  var pos = st.lot.pos;
+  var other = 1-playerIdx;
+  if(kind==="bid"){
+    if(!leilaoNeeds(st,playerIdx,pos)) return false;
+    var next = st.bid + amount;
+    if(next>st.budgets[playerIdx]) return false;
+    st.bid = next; st.high = playerIdx; st.passes = 0;
+    if(!leilaoNeeds(st,other,pos)){
+      leilaoAssign(st, playerIdx, st.bid);
+    } else {
+      st.turn = other;
+    }
+    return true;
+  }
+  if(kind==="pass"){
+    if(st.high!==null && st.high!==playerIdx){
+      leilaoAssign(st, st.high, st.bid);
+      return true;
+    }
+    st.passes++;
+    if(!leilaoNeeds(st,other,pos) || st.passes>=2){
+      // ninguém deu lance: vai de graça para quem precisa e tem menos jogadores
+      var needy = [0,1].filter(function(i){ return leilaoNeeds(st,i,pos); });
+      needy.sort(function(x,y){ return teamCount(st.teams[x])-teamCount(st.teams[y]); });
+      leilaoAssign(st, needy[0], 0);
+      return true;
+    }
+    st.turn = other;
+    return true;
+  }
+  return false;
+}
+
+/* ================= LÓGICA: IMPOSTOR ================= */
+function newImpostor(theme, players, customWords){
+  var st = {
+    game:"impostor", theme:theme, customWords:customWords||null,
+    players:players.map(function(p){ return {id:p.id, name:p.name, score:0}; }),
+    round:0, phase:"secret", word:null, impostorIdx:null,
+    seen:[], votes:{}, result:null, guess:null
+  };
+  impostorNewRound(st);
+  return st;
+}
+function impostorNewRound(st){
+  st.round++;
+  st.word = pickRandom(st.customWords && st.customWords.length ? st.customWords : WORDS[st.theme]);
+  st.impostorIdx = Math.floor(Math.random()*st.players.length);
+  st.seen = st.players.map(function(){ return false; });
+  st.votes = {};
+  st.result = null;
+  st.guess = null;
+  st.phase = "secret";
+}
+function impostorSeen(st, idx){
+  if(st.phase!=="secret") return false;
+  st.seen[idx] = true;
+  if(st.seen.every(Boolean)) st.phase = "dicas";
+  return true;
+}
+function impostorToVote(st){
+  if(st.phase!=="dicas") return false;
+  st.phase = "votacao";
+  return true;
+}
+function impostorVote(st, voterIdx, targetIdx){
+  if(st.phase!=="votacao") return false;
+  if(voterIdx===targetIdx) return false;
+  if(st.votes[voterIdx]!=null) return false;
+  st.votes[voterIdx] = targetIdx;
+  if(Object.keys(st.votes).length>=st.players.length){
+    var counts = st.players.map(function(){ return 0; });
+    Object.keys(st.votes).forEach(function(v){ counts[st.votes[v]]++; });
+    var max = Math.max.apply(null,counts);
+    var top = counts.map(function(c,i){ return c===max?i:-1; }).filter(function(i){ return i>=0; });
+    var caught = top.length===1 && top[0]===st.impostorIdx;
+    st.result = {counts:counts, caught:caught};
+    if(caught){
+      st.phase = "chute";
+    } else {
+      st.players[st.impostorIdx].score += 2;
+      st.phase = "fim";
+    }
+  }
+  return true;
+}
+function impostorGuess(st, text){
+  if(st.phase!=="chute") return false;
+  var ok = normalizeWord(text)===normalizeWord(st.word);
+  st.guess = {text:text, ok:ok};
+  if(ok){
+    st.players[st.impostorIdx].score += 1;
+  } else {
+    st.players.forEach(function(p,i){ if(i!==st.impostorIdx) p.score += 1; });
+  }
+  st.phase = "fim";
+  return true;
+}
+function impostorNext(st){
+  if(st.phase!=="fim") return false;
+  impostorNewRound(st);
+  return true;
+}
+
+/* ================= APP / ONLINE (PeerJS) ================= */
+var PEER_PREFIX = "resenha-jogo-";
+var App = {
+  screen:"home",          // home | setup | online | lobby | game | howto | error
+  game:null,              // maleta | leilao | impostor
+  mode:"local",           // local | host | guest
+  theme:"lendas",
+  wordTheme:"jogadores",
+  myId:null, myName:"",
+  peer:null, conns:{}, hostConn:null,
+  roomCode:null, lobby:[], lobbyGame:null, lobbyTheme:null,
+  G:null,                 // estado do jogo
+  errorMsg:"",
+  connecting:false,
+  // estado só de interface (não sincroniza)
+  ui:{ segTheme:"lendas", segWordTheme:"jogadores", localViewer:0, localRevealed:false, localVoter:0, onlineRevealed:false, copied:false, customGame:"maleta", customError:"", customOk:"" },
+  customPool:null, customWords:null
+};
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+/* ================= MINHA CATEGORIA =================
+   Uma categoria personalizada reutilizável: o usuário cola os nomes
+   (um por linha ou separados por vírgula) e usa em qualquer jogo.
+   Maleta/Leilão: aceita "Nome", "Nome ATA 91" ou "Nome, ATA, 91".
+   Sem posição, distribui equilibrado; sem overall, sorteia 80-95.
+   Impostor: os nomes viram as palavras secretas. */
+var POS_ALIASES = {
+  "GOL":"GOL","GOLEIRO":"GOL","GK":"GOL",
+  "DEF":"DEF","DEFENSOR":"DEF","ZAGUEIRO":"DEF","LATERAL":"DEF","ZAGA":"DEF",
+  "MEI":"MEI","MEIA":"MEI","MEIO":"MEI","VOLANTE":"MEI","MEIO-CAMPO":"MEI",
+  "ATA":"ATA","ATACANTE":"ATA","PONTA":"ATA","CENTROAVANTE":"ATA","AVANTE":"ATA"
+};
+function parseCustomEntry(raw){
+  var tokens = String(raw).replace(/[,;]/g," ").split(/\s+/).filter(Boolean);
+  var pos = null, ovr = null, nameParts = [];
+  tokens.forEach(function(t){
+    var up = t.toUpperCase();
+    if(!pos && POS_ALIASES[up]){ pos = POS_ALIASES[up]; return; }
+    if(ovr===null && /^\d{2}$/.test(t)){
+      var n = parseInt(t,10);
+      if(n>=40 && n<=99){ ovr = n; return; }
+    }
+    nameParts.push(t);
+  });
+  var name = nameParts.join(" ").trim();
+  if(!name) return null;
+  return {name:name.slice(0,40), pos:pos, ovr:ovr};
+}
+function parseCustomNames(text){
+  var entries = [], seen = {};
+  String(text||"").split(/\n/).forEach(function(line){
+    line = line.trim();
+    if(!line) return;
+    var parts = line.split(/[,;]/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var isSingle = parts.length<2 || parts.some(function(part){
+      var up = part.toUpperCase();
+      return POS_ALIASES[up] || /^\d{2}$/.test(part);
+    });
+    var raws = isSingle ? [line] : parts;
+    raws.forEach(function(raw){
+      var e = parseCustomEntry(raw);
+      if(!e) return;
+      var key = normalizeWord(e.name);
+      if(seen[key]) return;
+      seen[key] = true;
+      entries.push(e);
+    });
+  });
+  return entries;
+}
+function buildCustomPool(entries){
+  var pool = {GOL:[],DEF:[],MEI:[],ATA:[]};
+  var weights = {GOL:1,DEF:2,MEI:2,ATA:2};
+  var unassigned = [];
+  entries.forEach(function(e){
+    var item = {name:e.name, ovr:e.ovr||(80+Math.floor(Math.random()*16)), pos:e.pos};
+    if(e.pos) pool[e.pos].push(item); else unassigned.push(item);
+  });
+  unassigned.forEach(function(item){
+    var best = "GOL", bestRatio = Infinity;
+    ["GOL","DEF","MEI","ATA"].forEach(function(pos){
+      var ratio = pool[pos].length/weights[pos];
+      if(ratio<bestRatio){ bestRatio=ratio; best=pos; }
+    });
+    item.pos = best;
+    pool[best].push(item);
+  });
+  return pool;
+}
+function validateCustom(game, entries){
+  if(game==="impostor"){
+    if(entries.length<3) return "Coloque pelo menos 3 nomes para o Impostor (você colocou "+entries.length+").";
+    return null;
+  }
+  if(entries.length<14){
+    return "Para Maleta/Leilão precisa de pelo menos 14 nomes (2 times de 7 sem repetir). Você colocou "+entries.length+". Com 30+ as maletas ficam bem mais variadas.";
+  }
+  var pool = buildCustomPool(entries);
+  var need = {GOL:2,DEF:4,MEI:4,ATA:4};
+  var missing = [];
+  ["GOL","DEF","MEI","ATA"].forEach(function(pos){
+    if(pool[pos].length<need[pos]) missing.push(POS_LABEL[pos].toLowerCase()+"s: "+pool[pos].length+" de "+need[pos]);
+  });
+  if(missing.length){
+    return "Faltam nomes em algumas posições ("+missing.join(" · ")+"). Adicione nomes sem posição que eu distribuo, ou marque a posição, ex.: \"Fulano GOL 88\".";
+  }
+  return null;
+}
+function loadCustom(){
+  try{
+    var raw = lsGet("resenha-custom");
+    if(!raw) return null;
+    var data = JSON.parse(raw);
+    if(data && typeof data.text==="string" && data.text.trim()) return data;
+  }catch(e){}
+  return null;
+}
+function saveCustom(game, text){
+  var entries = parseCustomNames(text);
+  var data = {game:game, text:text, count:entries.length};
+  lsSet("resenha-custom", JSON.stringify(data));
+  return data;
+}
+function deleteCustom(){
+  try{ localStorage.removeItem("resenha-custom"); }catch(e){}
+}
+/* Resolve a categoria salva para o jogo pedido.
+   Retorna {pool} (maleta/leilão), {words} (impostor) ou {error}. */
+function customForGame(game){
+  var data = loadCustom();
+  if(!data) return {error:"Você ainda não criou sua categoria. Toque em \"Minha categoria\" na tela inicial e cole os nomes."};
+  var entries = parseCustomNames(data.text);
+  var err = validateCustom(game, entries);
+  if(err) return {error:err};
+  if(game==="impostor") return {words:entries.map(function(e){ return e.name; })};
+  return {pool:buildCustomPool(entries)};
+}
+
+function myPlayerId(){
+  var id = lsGet("resenha-id");
+  if(!id){ id = "p"+Math.random().toString(36).slice(2,10); lsSet("resenha-id",id); }
+  return id;
+}
+function genCode(){
+  var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", s="";
+  for(var i=0;i<6;i++) s += chars[Math.floor(Math.random()*chars.length)];
+  return s;
+}
+function playerIndexById(st,id){
+  for(var i=0;i<st.players.length;i++) if(st.players[i].id===id) return i;
+  return -1;
+}
+function myIndex(){
+  if(!App.G) return -1;
+  if(App.mode==="local") return -1;
+  return playerIndexById(App.G, App.myId);
+}
+/* Aplica uma ação no estado (host ou local). action.by = id de quem agiu. */
+function applyAction(st, action){
+  if(!st || !action) return false;
+  var idx = App.mode==="local" ? action.player : playerIndexById(st, action.by);
+  if(st.game==="maleta"){
+    if(action.type==="pick") return maletaPick(st, App.mode==="local"?action.player:idx, action.opt);
+    if(action.type==="continue"){
+      if(App.mode!=="local" && st.lastReveal && idx!==st.lastReveal.player) return false;
+      return maletaContinue(st);
+    }
+  }
+  if(st.game==="leilao"){
+    if(action.type==="bid") return leilaoAction(st, App.mode==="local"?action.player:idx, "bid", action.amount);
+    if(action.type==="pass") return leilaoAction(st, App.mode==="local"?action.player:idx, "pass", 0);
+  }
+  if(st.game==="impostor"){
+    if(action.type==="seen") return impostorSeen(st, App.mode==="local"?action.player:idx);
+    if(action.type==="toVote"){
+      if(App.mode==="guest") return false;
+      return impostorToVote(st);
+    }
+    if(action.type==="vote") return impostorVote(st, App.mode==="local"?action.player:idx, action.target);
+    if(action.type==="guess"){
+      if(App.mode!=="local" && idx!==st.impostorIdx) return false;
+      return impostorGuess(st, action.text);
+    }
+    if(action.type==="next"){
+      if(App.mode==="guest") return false;
+      return impostorNext(st);
+    }
+    if(action.type==="restart"){
+      if(App.mode==="guest") return false;
+      st.players.forEach(function(p){ p.score=0; });
+      st.round=0;
+      impostorNewRound(st);
+      return true;
+    }
+  }
+  if(action.type==="rematch"){
+    if(App.mode==="guest") return false;
+    var players = st.players.map(function(p){ return {id:p.id,name:p.name}; });
+    var fresh = st.game==="maleta" ? newMaleta(st.theme,players,st.custom)
+              : st.game==="leilao" ? newLeilao(st.theme,players,st.custom)
+              : newImpostor(st.theme,players,st.customWords);
+    Object.keys(st).forEach(function(k){ delete st[k]; });
+    Object.assign(st, fresh);
+    return true;
+  }
+  return false;
+}
+/* Cópia do estado para um convidado, sem vazar segredos do impostor. */
+function sanitizeFor(st, recipientId){
+  var copy = clone(st);
+  if(copy.game==="impostor" && copy.phase!=="fim"){
+    var rIdx = playerIndexById(copy, recipientId);
+    if(rIdx===copy.impostorIdx) copy.word = null;
+    copy.impostorIdx = null;
+  }
+  return copy;
+}
+function broadcast(){
+  if(App.mode!=="host" || !App.G) return;
+  Object.keys(App.conns).forEach(function(pid){
+    var c = App.conns[pid];
+    if(c && c.open) c.send({t:"state", G:sanitizeFor(App.G, pid)});
+  });
+}
+function broadcastLobby(){
+  if(App.mode!=="host") return;
+  var msg = {t:"lobby", players:App.lobby, game:App.game, theme:App.game==="impostor"?App.wordTheme:App.theme, code:App.roomCode};
+  Object.keys(App.conns).forEach(function(pid){
+    var c = App.conns[pid];
+    if(c && c.open) c.send(msg);
+  });
+}
+function dispatch(action){
+  if(App.mode==="guest"){
+    action.by = App.myId;
+    if(App.hostConn && App.hostConn.open) App.hostConn.send({t:"action", action:action});
+    return;
+  }
+  action.by = App.myId;
+  if(applyAction(App.G, action)){
+    broadcast();
+    render();
+  }
+}
+function peerAvailable(){ return typeof Peer!=="undefined"; }
+function destroyPeer(){
+  try{ if(App.peer) App.peer.destroy(); }catch(e){}
+  App.peer=null; App.conns={}; App.hostConn=null; App.connecting=false;
+}
+function createRoom(name){
+  if(!peerAvailable()){ showError("Não consegui carregar o PeerJS (sem internet?). O modo local continua funcionando."); return; }
+  destroyPeer();
+  App.mode="host"; App.myName=name; lsSet("resenha-name",name);
+  App.roomCode = genCode();
+  App.lobby = [{id:App.myId, name:name, host:true}];
+  App.G = null;
+  App.screen="lobby"; App.connecting=true; render();
+  var peer = new Peer(PEER_PREFIX+App.roomCode);
+  App.peer = peer;
+  peer.on("open", function(){ App.connecting=false; render(); });
+  peer.on("connection", function(conn){
+    conn.on("data", function(msg){ hostOnData(conn,msg); });
+    conn.on("close", function(){
+      var pid = conn._playerId;
+      if(pid && App.conns[pid]===conn) delete App.conns[pid];
+      if(!App.G){
+        App.lobby = App.lobby.filter(function(p){ return p.id!==pid; });
+        broadcastLobby(); render();
+      }
+    });
+  });
+  peer.on("error", function(err){
+    if(err && err.type==="unavailable-id"){
+      // código colidiu: tenta outro
+      App.roomCode = genCode();
+      try{ peer.destroy(); }catch(e){}
+      createRoomRetry(name);
+      return;
+    }
+    showError("Erro de conexão ("+(err&&err.type?err.type:"desconhecido")+"). Verifique sua internet e tente de novo. O modo local continua funcionando.");
+  });
+}
+function createRoomRetry(name){
+  App.connecting=true; render();
+  var peer = new Peer(PEER_PREFIX+App.roomCode);
+  App.peer = peer;
+  peer.on("open", function(){ App.connecting=false; render(); });
+  peer.on("connection", function(conn){
+    conn.on("data", function(msg){ hostOnData(conn,msg); });
+    conn.on("close", function(){
+      var pid = conn._playerId;
+      if(pid && App.conns[pid]===conn) delete App.conns[pid];
+      if(!App.G){
+        App.lobby = App.lobby.filter(function(p){ return p.id!==pid; });
+        broadcastLobby(); render();
+      }
+    });
+  });
+  peer.on("error", function(err){
+    showError("Erro de conexão ("+(err&&err.type?err.type:"desconhecido")+"). Tente de novo. O modo local continua funcionando.");
+  });
+}
+function hostOnData(conn, msg){
+  if(!msg) return;
+  if(msg.t==="join"){
+    var pid = msg.id, name = String(msg.name||"Jogador").slice(0,24);
+    conn._playerId = pid;
+    var maxPlayers = App.game==="impostor" ? 8 : 2;
+    var existing = App.lobby.some(function(p){ return p.id===pid; });
+    if(App.G){
+      // reconexão de quem já estava no jogo
+      if(playerIndexById(App.G,pid)===-1){
+        conn.send({t:"error", msg:"A partida já começou nessa sala."});
+        return;
+      }
+      App.conns[pid]=conn;
+      conn.send({t:"state", G:sanitizeFor(App.G,pid)});
+      return;
+    }
+    if(!existing && App.lobby.length>=maxPlayers){
+      conn.send({t:"error", msg:"Sala cheia para esse jogo."});
+      return;
+    }
+    App.conns[pid]=conn;
+    if(existing){
+      App.lobby = App.lobby.map(function(p){ return p.id===pid?{id:pid,name:name,host:!!p.host}:p; });
+    } else {
+      App.lobby.push({id:pid, name:name, host:false});
+    }
+    broadcastLobby();
+    render();
+    return;
+  }
+  if(msg.t==="action"){
+    var action = msg.action||{};
+    if(action.by!==conn._playerId) return; // só age por si mesmo
+    if(applyAction(App.G, action)){
+      broadcast();
+      render();
+    }
+  }
+}
+function joinRoom(name, code){
+  if(!peerAvailable()){ showError("Não consegui carregar o PeerJS (sem internet?). O modo local continua funcionando."); return; }
+  destroyPeer();
+  App.mode="guest"; App.myName=name; lsSet("resenha-name",name);
+  App.roomCode = code.toUpperCase().trim();
+  App.G=null; App.lobby=[]; App.lobbyGame=null;
+  App.screen="lobby"; App.connecting=true; render();
+  var peer = new Peer();
+  App.peer = peer;
+  var timeout = setTimeout(function(){
+    if(App.connecting){
+      showError("Não achei essa sala. Confira o código e se o host está com a aba aberta.");
+    }
+  }, 15000);
+  peer.on("open", function(){
+    var conn = peer.connect(PEER_PREFIX+App.roomCode, {reliable:true});
+    App.hostConn = conn;
+    conn.on("open", function(){
+      clearTimeout(timeout);
+      App.connecting=false;
+      conn.send({t:"join", id:App.myId, name:name});
+      render();
+    });
+    conn.on("data", function(msg){
+      if(msg.t==="lobby"){
+        App.lobby=msg.players; App.lobbyGame=msg.game; App.lobbyTheme=msg.theme;
+        if(!App.G){ App.screen="lobby"; }
+        render();
+      } else if(msg.t==="state"){
+        App.G=msg.G; App.game=msg.G.game; App.screen="game";
+        render();
+      } else if(msg.t==="error"){
+        showError(msg.msg||"Não deu para entrar na sala.");
+      }
+    });
+    conn.on("close", function(){
+      if(App.screen==="game" || App.screen==="lobby"){
+        showError("O host fechou a aba ou a conexão caiu. Peça um novo código para jogar de novo.");
+      }
+    });
+    conn.on("error", function(){
+      clearTimeout(timeout);
+      showError("Erro ao conectar na sala. Confira o código e tente de novo.");
+    });
+  });
+  peer.on("error", function(err){
+    clearTimeout(timeout);
+    if(err && err.type==="peer-unavailable"){
+      showError("Não achei essa sala. Confira o código e se o host está com a aba aberta.");
+    } else {
+      showError("Erro de conexão ("+(err&&err.type?err.type:"desconhecido")+"). Verifique sua internet e tente de novo.");
+    }
+  });
+}
+function hostStart(){
+  var need = App.game==="impostor" ? 3 : 2;
+  var max = App.game==="impostor" ? 8 : 2;
+  if(App.lobby.length<need || App.lobby.length>max) return;
+  var players = App.lobby.map(function(p){ return {id:p.id,name:p.name}; });
+  if(App.game==="maleta") App.G = newMaleta(App.theme, players, App.customPool);
+  else if(App.game==="leilao") App.G = newLeilao(App.theme, players, App.customPool);
+  else App.G = newImpostor(App.wordTheme, players, App.customWords);
+  App.screen="game";
+  broadcast();
+  render();
+}
+function showError(msg){
+  App.errorMsg = msg;
+  App.screen = "error";
+  App.connecting = false;
+  render();
+}
+function inviteLink(){
+  return location.origin + location.pathname + "#sala=" + App.roomCode;
+}
+
+/* ================= RENDER ================= */
+function segHTML(kind, options, current){
+  return '<div class="seg" role="tablist">' + options.map(function(o){
+    return '<button data-act="seg" data-kind="'+kind+'" data-val="'+o[0]+'" class="'+(current===o[0]?"on":"")+'">'+o[1]+'</button>';
+  }).join("") + '</div>';
+}
+function pitchHTML(team, title){
+  var rows = [["ATA","ATA"],["MEI","MEI"],["DEF","DEF"],["GOL"]];
+  var usedIdx = {};
+  function slotFor(pos){
+    for(var i=0;i<team.length;i++){
+      if(team[i].pos===pos && !usedIdx[i]){ usedIdx[i]=true; return team[i]; }
+    }
+    return {pos:pos,name:null,ovr:null};
+  }
+  var html = '<div class="pitch"><h4>'+esc(title)+'</h4><div class="avg">Média '+(teamCount(team)?teamAvg(team).toFixed(1):"—")+'</div>';
+  rows.forEach(function(row){
+    html += '<div class="prow">';
+    row.forEach(function(pos){
+      var s = slotFor(pos);
+      if(s.name){
+        html += '<div class="slot"><div class="pos">'+pos+'</div><div class="nm">'+esc(s.name)+'</div><div class="ov">'+s.ovr+'</div></div>';
+      } else {
+        html += '<div class="slot empty"><div class="pos">'+pos+'</div><div class="nm">'+POS_LABEL[pos]+'</div></div>';
+      }
+    });
+    html += '</div>';
+  });
+  return html + '</div>';
+}
+function pitchesHTML(st){
+  return '<div class="pitches">'
+    + pitchHTML(st.teams[0], st.players[0].name)
+    + pitchHTML(st.teams[1], st.players[1].name)
+    + '</div>';
+}
+function customHomeHint(){
+  var data = loadCustom();
+  if(!data) return "Seus nomes, em qualquer jogo.";
+  return data.count+" nomes salvos · "+GAME_LABEL[data.game];
+}
+function viewHome(){
+  return '<h1>Resenha<br>de futebol.</h1>'
+    + '<p class="sub">Três jogos para jogar com amigos, aqui ou online.</p>'
+    + '<div class="grid">'
+    +   '<button class="card game" data-act="choose" data-game="maleta"><span class="emoji">💼</span><h3>Jogo da Maleta</h3><p>Escolha a maleta, monte seu time.</p></button>'
+    +   '<button class="card game" data-act="choose" data-game="leilao"><span class="emoji">🔨</span><h3>Jogo do Leilão</h3><p>R$ 50 para montar o melhor time.</p></button>'
+    +   '<button class="card game" data-act="choose" data-game="impostor"><span class="emoji">🕵️</span><h3>Jogo do Impostor</h3><p>Quem não sabe a palavra?</p></button>'
+    + '</div>'
+    + '<div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between">'
+    +   '<div><strong style="font-size:18px">✏️ Minha categoria</strong><div class="muted small">'+customHomeHint()+'</div></div>'
+    +   '<button class="btn ghost" data-act="customScreen">'+(loadCustom()?"Editar":"Criar")+'</button>'
+    + '</div></div>'
+    + '<div class="card"><div class="row" style="justify-content:space-between">'
+    +   '<div><strong style="font-size:18px">Já tem um código?</strong><div class="muted small">Entre na sala do seu amigo.</div></div>'
+    +   '<button class="btn" data-act="joinScreen">Entrar numa sala</button>'
+    + '</div></div>';
+}
+function themeSegHTML(){
+  var warn = "";
+  var selected = App.game==="impostor" ? App.ui.segWordTheme : App.ui.segTheme;
+  if(selected==="custom"){
+    var res = customForGame(App.game);
+    warn = res.error
+      ? '<p class="small" style="color:var(--red);margin:8px 0 0">'+esc(res.error)+' <button class="btn ghost small" data-act="customScreen" style="padding:4px 12px">Editar</button></p>'
+      : '<p class="muted small" style="margin:8px 0 0">'+loadCustom().count+' nomes seus. <button class="btn ghost small" data-act="customScreen" style="padding:4px 12px">Editar</button></p>';
+  }
+  if(App.game==="impostor"){
+    return '<div><label>Tema da palavra</label>'
+      + segHTML("wordTheme",[["jogadores","Jogadores"],["times","Times"],["termos","Termos"],["custom","Minha categoria"]],App.ui.segWordTheme)
+      + warn + '</div>';
+  }
+  return '<div><label>Tema</label>'
+    + segHTML("theme",[["lendas","Lendas"],["atuais","Craques atuais"],["custom","Minha categoria"]],App.ui.segTheme)
+    + warn + '</div>';
+}
+function viewSetup(){
+  var localFields = "";
+  if(App.game==="impostor"){
+    localFields = '<div><label>Jogadores (um nome por linha, 3 a 8)</label>'
+      + '<textarea id="localNames" placeholder="Ana&#10;Beto&#10;Caio&#10;Duda">'+esc((App.ui.saved&&App.ui.saved.localNames)||"")+'</textarea></div>';
+  } else {
+    localFields = '<div class="grid" style="margin:0">'
+      + '<div><label>Jogador 1</label><input type="text" id="name1" maxlength="24" placeholder="Nome" value="'+esc((App.ui.saved&&App.ui.saved.name1)||"")+'"></div>'
+      + '<div><label>Jogador 2</label><input type="text" id="name2" maxlength="24" placeholder="Nome" value="'+esc((App.ui.saved&&App.ui.saved.name2)||"")+'"></div>'
+      + '</div>';
+  }
+  return '<h2>'+GAME_LABEL[App.game]+'</h2>'
+    + '<p class="sub">Como vocês vão jogar?</p>'
+    + '<div class="stack">'
+    +   '<div class="card stack"><strong style="font-size:19px">Online, cada um no seu celular</strong>'
+    +     '<div><label>Seu nome</label><input type="text" id="myName" maxlength="24" value="'+esc(lsGet("resenha-name")||"")+'" placeholder="Seu nome"></div>'
+    +     themeSegHTML()
+    +     '<button class="btn big" data-act="createRoom">Criar sala e convidar</button>'
+    +     '<p class="muted small center" style="margin:0">Sem conta, sem configurar nada. Você recebe um código para mandar aos amigos.</p>'
+    +   '</div>'
+    +   '<div class="card stack"><strong style="font-size:19px">Local, uma tela só</strong>'
+    +     localFields
+    +     themeSegHTML()
+    +     '<button class="btn ghost big" data-act="startLocal">Jogar aqui</button>'
+    +   '</div>'
+    +   '<div class="row center"><button class="btn ghost small" data-act="home">Voltar</button></div>'
+    + '</div>';
+}
+function viewCustom(){
+  var data = loadCustom();
+  var text = App.ui.customText!=null ? App.ui.customText : (data?data.text:"");
+  var count = parseCustomNames(text).length;
+  return '<h2>Minha categoria</h2>'
+    + '<p class="sub">Cole os nomes que você quiser. Vale para qualquer jogo.</p>'
+    + '<div class="card stack">'
+    +   '<div><label>Usar em qual jogo?</label>'
+    +     segHTML("customGame",[["maleta","Maleta"],["leilao","Leilão"],["impostor","Impostor"]],App.ui.customGame)
+    +   '</div>'
+    +   '<div><label>Nomes (um por linha ou separados por vírgula)</label>'
+    +     '<textarea id="customText" style="min-height:200px" placeholder="Neymar&#10;Meu primo ATA 91&#10;Fulano, GOL, 88&#10;...">'+esc(text)+'</textarea>'
+    +     '<p class="muted small" style="margin:8px 0 0">Posição e overall são opcionais. Sem posição eu distribuo; sem overall, sorteio de 80 a 95. '
+    +     (App.ui.customGame==="impostor" ? 'No Impostor, mínimo 3 nomes.' : 'Maleta/Leilão: mínimo 14 nomes, 30+ fica melhor.')
+    +     ' <strong>'+count+' nome'+(count===1?"":"s")+'</strong> agora.</p>'
+    +   '</div>'
+    +   (App.ui.customError ? '<div class="banner bad" style="margin:0">'+esc(App.ui.customError)+'</div>' : '')
+    +   (App.ui.customOk ? '<div class="banner" style="margin:0">'+esc(App.ui.customOk)+'</div>' : '')
+    +   '<button class="btn big" data-act="customSavePlay">Salvar e jogar</button>'
+    +   '<div class="row center">'
+    +     '<button class="btn ghost small" data-act="customSave">Só salvar</button>'
+    +     (data ? '<button class="btn ghost small" data-act="customDelete">Apagar categoria</button>' : '')
+    +     '<button class="btn ghost small" data-act="home">Voltar</button>'
+    +   '</div>'
+    +   '<p class="muted small center" style="margin:0">Fica salvo neste aparelho. No online, o host manda a categoria dele para todo mundo.</p>'
+    + '</div>';
+}
+function viewJoin(prefillCode){
+  return '<h2>Entrar numa sala</h2>'
+    + '<p class="sub">Digite o código que o host te mandou.</p>'
+    + '<div class="card stack">'
+    +   '<div><label>Seu nome</label><input type="text" id="myName" maxlength="24" value="'+esc(lsGet("resenha-name")||"")+'" placeholder="Seu nome"></div>'
+    +   '<div><label>Código da sala</label><input type="text" id="roomCode" maxlength="6" style="text-transform:uppercase;letter-spacing:.2em;font-weight:700" value="'+esc(prefillCode||"")+'" placeholder="ABC123"></div>'
+    +   '<button class="btn big" data-act="joinRoom">Entrar</button>'
+    + '</div>'
+    + '<div class="row center" style="margin-top:16px"><button class="btn ghost small" data-act="home">Voltar</button></div>';
+}
+function viewLobby(){
+  var game = App.mode==="host" ? App.game : App.lobbyGame;
+  var need = game==="impostor" ? 3 : 2;
+  var max = game==="impostor" ? 8 : 2;
+  var count = App.lobby.length;
+  var canStart = App.mode==="host" && !App.connecting && count>=need && count<=max;
+  var themeLabel = "";
+  var lt = App.mode==="host" ? (game==="impostor"?App.wordTheme:App.theme) : App.lobbyTheme;
+  if(game && lt) themeLabel = game==="impostor" ? (WORD_THEME_LABEL[lt]||lt) : (THEME_LABEL[lt]||lt);
+  var html = '<h2>'+(game?GAME_LABEL[game]:"Sala")+'</h2>'
+    + (themeLabel ? '<p class="muted" style="margin:-6px 0 14px">Tema: '+esc(themeLabel)+(lt==="custom"&&App.mode!=="host"?" (do host)":"")+'</p>' : '');
+  if(App.connecting){
+    html += '<p class="sub"><span class="spin"></span> Conectando…</p>';
+  } else if(App.mode==="host"){
+    html += '<p class="sub">Mande o código ou o link para os amigos entrarem.</p>'
+      + '<div class="code">'+esc(App.roomCode||"")+'</div>'
+      + '<div class="row center" style="margin-bottom:22px">'
+      +   '<button class="btn" data-act="copyLink">'+(App.ui.copied?"Link copiado ✓":"Copiar link de convite")+'</button>'
+      + '</div>';
+  } else {
+    html += '<p class="sub">Você está na sala <strong>'+esc(App.roomCode||"")+'</strong>. Esperando o host começar…</p>';
+  }
+  html += '<ul class="players">' + App.lobby.map(function(p){
+    return '<li><span>'+esc(p.name)+(p.id===App.myId?' <span class="muted small">(você)</span>':'')+'</span>'
+      + (p.host?'<span class="tag">HOST</span>':'<span class="tag gray">na sala</span>') + '</li>';
+  }).join("") + '</ul>';
+  html += '<p class="muted center" style="margin:18px 0">'+count+' de '+max+' jogadores'
+    + (count<need ? ' — precisa de pelo menos '+need : '') + '</p>';
+  if(App.mode==="host"){
+    html += '<button class="btn big" data-act="hostStart" '+(canStart?"":"disabled")+'>Começar o jogo</button>'
+      + '<p class="muted small center">Mantenha esta aba aberta durante a partida — seu navegador é o servidor da sala.</p>';
+  }
+  html += '<div class="row center" style="margin-top:14px"><button class="btn ghost small" data-act="leave">Sair</button></div>';
+  return html;
+}
+function viewHowto(){
+  return '<h2>Como jogar online</h2>'
+    + '<p class="sub">Sem conta e sem configurar servidor.</p>'
+    + '<div class="card"><ol class="steps">'
+    +   '<li>O <strong>host</strong> escolhe um jogo, coloca o nome e toca em <strong>Criar sala</strong>.</li>'
+    +   '<li>Ele manda o <strong>código</strong> ou o <strong>link de convite</strong> para os amigos.</li>'
+    +   '<li>Cada amigo abre o link (ou digita o código), coloca o nome e entra na sala.</li>'
+    +   '<li>Quando todo mundo estiver na sala, o host toca em <strong>Começar o jogo</strong>. Cada um joga do próprio celular.</li>'
+    + '</ol></div>'
+    + '<div class="banner warn">O host precisa manter a aba aberta durante a partida — é o navegador dele que comanda o jogo.</div>'
+    + '<p class="muted">A conexão é direta entre os navegadores (PeerJS). Em redes muito restritas, como Wi-Fi de escola ou empresa, a conexão pode ser bloqueada; nesse caso, tentem pelo 4G ou joguem no modo local, numa tela só.</p>'
+    + '<div class="row center" style="margin-top:18px"><button class="btn ghost small" data-act="home">Voltar</button></div>';
+}
+function viewError(){
+  return '<h2>Ops.</h2>'
+    + '<div class="banner bad">'+esc(App.errorMsg)+'</div>'
+    + '<div class="row center"><button class="btn" data-act="home">Voltar ao início</button></div>';
+}
+
+function endButtons(){
+  var canRematch = App.mode!=="guest";
+  return '<div class="row center" style="margin-top:22px">'
+    + (canRematch ? '<button class="btn" data-act="rematch">Jogar de novo</button>' : '<span class="muted">Esperando o host decidir a revanche…</span>')
+    + '<button class="btn ghost" data-act="leave">Sair</button>'
+    + '</div>';
+}
+function winnerHTML(st){
+  if(st.winner===-1){
+    return '<div class="winner"><div class="trophy">🤝</div><h2>Empate!</h2>'
+      + '<p class="muted">Médias iguais: '+teamAvg(st.teams[0]).toFixed(1)+' x '+teamAvg(st.teams[1]).toFixed(1)+'</p></div>';
+  }
+  return '<div class="winner"><div class="trophy">🏆</div><h2>'+esc(st.players[st.winner].name)+' venceu!</h2>'
+    + '<p class="muted">Média '+teamAvg(st.teams[st.winner]).toFixed(1)+' x '+teamAvg(st.teams[1-st.winner]).toFixed(1)+'</p></div>';
+}
+function viewMaleta(st){
+  var html = "";
+  if(st.phase==="done"){
+    html += winnerHTML(st) + pitchesHTML(st) + endButtons();
+    return html;
+  }
+  var picker = maletaPicker(st);
+  var pos = POS_SEQ[st.posIndex];
+  var mine = App.mode==="local" || myIndex()===picker;
+  if(st.phase==="pick"){
+    html += '<p class="turn">Vez de <span class="who">'+esc(st.players[picker].name)+'</span></p>'
+      + '<p class="hint">'+POS_LABEL[pos]+' · rodada '+(st.posIndex+1)+' de 7'
+      + (App.mode!=="local" && !mine ? ' — esperando a escolha…' : ' — escolha uma maleta') + '</p>'
+      + '<div class="maletas">' + st.options.map(function(o,i){
+          return '<button class="maleta" data-act="pick" data-opt="'+i+'" '+(mine?"":"disabled")+' aria-label="Maleta '+(i+1)+'"><span class="num">'+(i+1)+'</span></button>';
+        }).join("") + '</div>';
+  } else if(st.phase==="reveal"){
+    var r = st.lastReveal;
+    var canContinue = App.mode==="local" || myIndex()===r.player;
+    html += '<div class="reveal pop"><p class="muted" style="margin:0">'+esc(st.players[r.player].name)+' abriu a maleta '+(r.optIndex+1)+' e tirou</p>'
+      + '<div class="name">'+esc(r.name)+'</div>'
+      + '<div class="ovr">'+POS_LABEL[r.pos]+' · Overall <b>'+r.ovr+'</b></div></div>'
+      + '<div class="maletas">' + st.options.map(function(o,i){
+          var opened = i===r.optIndex;
+          return '<button class="maleta'+(opened?" opened":"")+'" disabled><span class="num" style="font-size:'+(opened?"15px":"")+'">'+(opened?esc(o.name.split(" ").slice(-1)[0])+" "+o.ovr:(i+1))+'</span></button>';
+        }).join("") + '</div>'
+      + (canContinue
+          ? '<div class="row center"><button class="btn" data-act="continue">Continuar</button></div>'
+          : '<p class="hint">Esperando '+esc(st.players[r.player].name)+' continuar…</p>');
+  }
+  html += pitchesHTML(st);
+  html += '<div class="row center"><button class="btn ghost small" data-act="leave">Sair da partida</button></div>';
+  return html;
+}
+function viewLeilao(st){
+  var html = "";
+  if(st.phase==="done"){
+    html += winnerHTML(st)
+      + '<p class="center muted">Sobrou: '+esc(st.players[0].name)+' R$ '+st.budgets[0]+' · '+esc(st.players[1].name)+' R$ '+st.budgets[1]+'</p>'
+      + pitchesHTML(st) + endButtons();
+    return html;
+  }
+  var lot = st.lot;
+  var mine = App.mode==="local" || myIndex()===st.turn;
+  var turnPlayer = st.players[st.turn];
+  var needs = leilaoNeeds(st, st.turn, lot.pos);
+  var canBid1 = mine && needs && st.bid+1<=st.budgets[st.turn];
+  var canBid5 = mine && needs && st.bid+5<=st.budgets[st.turn];
+  if(st.lastSale){
+    var s = st.lastSale;
+    html += '<div class="banner">'+esc(s.name)+' ('+s.ovr+') foi para '+esc(st.players[s.player].name)
+      + (s.price>0 ? ' por R$ '+s.price : ' de graça') + '</div>';
+  }
+  html += '<div class="lot"><p class="muted" style="margin:0">No leilão agora · '+POS_LABEL[lot.pos]+'</p>'
+    + '<div class="name">'+esc(lot.name)+'</div>'
+    + '<div class="ovr muted">Overall <b style="color:var(--ink)">'+lot.ovr+'</b></div></div>'
+    + '<div class="bid">R$ '+st.bid+'</div>'
+    + '<p class="hint">'+(st.high===null ? 'Nenhum lance ainda' : 'Maior lance de '+esc(st.players[st.high].name))+'</p>'
+    + '<p class="turn">Vez de <span class="who">'+esc(turnPlayer.name)+'</span></p>'
+    + '<div class="budgets">'
+    +   [0,1].map(function(i){
+          return '<div class="budget'+(st.turn===i?" active":"")+'"><div class="who">'+esc(st.players[i].name)+'</div>'
+            + '<div class="money">R$ '+st.budgets[i]+'</div>'
+            + '<div class="muted small">'+teamCount(st.teams[i])+' de 7 jogadores</div></div>';
+        }).join("")
+    + '</div>';
+  if(mine){
+    html += '<div class="row center">'
+      + '<button class="btn" data-act="bid" data-amount="1" '+(canBid1?"":"disabled")+'>Lance +R$ 1</button>'
+      + '<button class="btn" data-act="bid" data-amount="5" '+(canBid5?"":"disabled")+'>Lance +R$ 5</button>'
+      + '<button class="btn ghost" data-act="pass">Passar</button>'
+      + '</div>'
+      + (!needs ? '<p class="hint">Você já fechou essa posição — é só passar.</p>' : '');
+  } else {
+    html += '<p class="hint">Esperando o lance de '+esc(turnPlayer.name)+'…</p>';
+  }
+  html += pitchesHTML(st);
+  html += '<div class="row center"><button class="btn ghost small" data-act="leave">Sair da partida</button></div>';
+  return html;
+}
+function impostorScoreHTML(st){
+  var sorted = st.players.map(function(p,i){ return {name:p.name,score:p.score,idx:i}; })
+    .sort(function(a,b){ return b.score-a.score; });
+  return '<h2 style="text-align:center">Placar</h2><table class="score">'
+    + sorted.map(function(p){ return '<tr><td>'+esc(p.name)+'</td><td>'+p.score+' pts</td></tr>'; }).join("")
+    + '</table>';
+}
+function viewImpostor(st){
+  var html = '<p class="hint" style="margin-top:18px">Rodada '+st.round+' · '+WORD_THEME_LABEL[st.theme]+'</p>';
+  var me = myIndex();
+  if(st.phase==="secret"){
+    if(App.mode==="local"){
+      var viewer = App.ui.localViewer;
+      if(viewer>=st.players.length){
+        html += '<p class="turn">Todo mundo já viu.</p>';
+      } else if(!App.ui.localRevealed){
+        html += '<p class="turn">Passe o aparelho para <span class="who">'+esc(st.players[viewer].name)+'</span></p>'
+          + '<p class="hint">Só essa pessoa pode olhar a próxima tela.</p>'
+          + '<div class="row center"><button class="btn big" style="max-width:340px" data-act="localReveal">Sou '+esc(st.players[viewer].name)+', mostrar</button></div>';
+      } else {
+        var isImp = viewer===st.impostorIdx;
+        html += '<div class="secret pop"><div class="lbl">'+esc(st.players[viewer].name)+'</div>'
+          + (isImp
+              ? '<div class="word">Você é o impostor 🕵️</div><div class="lbl">Finja que sabe a palavra.</div>'
+              : '<div class="lbl">A palavra secreta é</div><div class="word">'+esc(st.word)+'</div>')
+          + '</div>'
+          + '<div class="row center"><button class="btn" data-act="localSeen">Entendi, esconder</button></div>';
+      }
+    } else {
+      var iAmImpostor = st.word===null && me>=0 && !st.seen[me] ? null : null;
+      // No online, o host sabe quem é; convidado recebe word=null se for impostor.
+      var myWord = App.mode==="host" ? (me===st.impostorIdx?null:st.word) : st.word;
+      if(st.seen[me]){
+        var waiting = st.players.filter(function(p,i){ return !st.seen[i]; }).map(function(p){ return p.name; });
+        html += '<p class="turn">Esperando todo mundo ver…</p>'
+          + '<p class="hint">Falta: '+esc(waiting.join(", "))+'</p>';
+      } else if(!App.ui.onlineRevealed){
+        html += '<p class="turn">Sua vez de ver em segredo</p>'
+          + '<p class="hint">Garanta que ninguém está olhando sua tela.</p>'
+          + '<div class="row center"><button class="btn big" style="max-width:340px" data-act="onlineReveal">Mostrar minha palavra</button></div>';
+      } else {
+        html += '<div class="secret pop"><div class="lbl">'+esc(st.players[me].name)+'</div>'
+          + (myWord===null
+              ? '<div class="word">Você é o impostor 🕵️</div><div class="lbl">Finja que sabe a palavra.</div>'
+              : '<div class="lbl">A palavra secreta é</div><div class="word">'+esc(myWord)+'</div>')
+          + '</div>'
+          + '<div class="row center"><button class="btn" data-act="onlineSeen">Entendi</button></div>';
+      }
+    }
+  }
+  else if(st.phase==="dicas"){
+    html += '<p class="turn">Rodada de dicas</p>'
+      + '<p class="hint">Cada um fala <strong>uma palavra</strong> de dica, nessa ordem. O impostor tenta disfarçar.</p>'
+      + '<ul class="players">' + st.players.map(function(p,i){
+          return '<li><span>'+(i+1)+'. '+esc(p.name)+'</span></li>';
+        }).join("") + '</ul>';
+    if(App.mode!=="guest"){
+      html += '<div class="row center" style="margin-top:20px"><button class="btn" data-act="toVote">Ir para a votação</button></div>';
+    } else {
+      html += '<p class="hint" style="margin-top:16px">O host avança quando as dicas acabarem.</p>';
+    }
+  }
+  else if(st.phase==="votacao"){
+    html += '<p class="turn">Quem é o impostor?</p>';
+    if(App.mode==="local"){
+      var voter = App.ui.localVoter;
+      if(voter<st.players.length){
+        html += '<p class="hint">Voto de <strong>'+esc(st.players[voter].name)+'</strong> — passe o aparelho.</p>'
+          + '<div class="vote-grid">' + st.players.map(function(p,i){
+              return '<button data-act="localVote" data-target="'+i+'" '+(i===voter?"disabled":"")+'>'+esc(p.name)+'</button>';
+            }).join("") + '</div>';
+      }
+    } else {
+      var voted = st.votes[me]!=null;
+      var voteCount = Object.keys(st.votes).length;
+      html += '<p class="hint">'+voteCount+' de '+st.players.length+' votos'+(voted?" — voto registrado ✓":"")+'</p>'
+        + '<div class="vote-grid">' + st.players.map(function(p,i){
+            return '<button data-act="onlineVote" data-target="'+i+'" '+((voted||i===me)?"disabled":"")+'>'+esc(p.name)+'</button>';
+          }).join("") + '</div>';
+    }
+  }
+  else if(st.phase==="chute"){
+    var impName = st.players[st.impostorIdx] ? st.players[st.impostorIdx].name : "O impostor";
+    html += '<div class="banner warn">Vocês pegaram o impostor: <strong>'+esc(impName)+'</strong>!</div>'
+      + '<p class="turn">Última chance do impostor</p>'
+      + '<p class="hint">Se acertar a palavra secreta, rouba a vitória.</p>';
+    var canGuess = App.mode==="local" || me===st.impostorIdx;
+    if(canGuess){
+      html += '<div class="card stack" style="max-width:460px;margin:0 auto">'
+        + '<div><label>Qual era a palavra?</label><input type="text" id="guessText" maxlength="60" placeholder="Digite seu chute"></div>'
+        + '<button class="btn big" data-act="guess">Chutar</button></div>';
+    } else {
+      html += '<p class="hint">Esperando o chute de '+esc(impName)+'…</p>';
+    }
+  }
+  else if(st.phase==="fim"){
+    var imp = st.players[st.impostorIdx];
+    if(st.result && !st.result.caught){
+      html += '<div class="winner"><div class="trophy">🕵️</div><h2>O impostor escapou!</h2>'
+        + '<p class="muted">Era <strong>'+esc(imp.name)+'</strong> · a palavra era <strong>'+esc(st.word)+'</strong> · +2 pts</p></div>';
+    } else if(st.guess && st.guess.ok){
+      html += '<div class="winner"><div class="trophy">😱</div><h2>Roubou a vitória!</h2>'
+        + '<p class="muted">'+esc(imp.name)+' era o impostor e acertou a palavra <strong>'+esc(st.word)+'</strong> · +1 pt</p></div>';
+    } else {
+      html += '<div class="winner"><div class="trophy">🎉</div><h2>Impostor descoberto!</h2>'
+        + '<p class="muted">Era <strong>'+esc(imp.name)+'</strong> · a palavra era <strong>'+esc(st.word)+'</strong>'
+        + (st.guess?' · chute: "'+esc(st.guess.text)+'"':"")+' · +1 pt para o resto</p></div>';
+    }
+    html += impostorScoreHTML(st);
+    html += '<div class="row center" style="margin-top:22px">'
+      + (App.mode!=="guest"
+          ? '<button class="btn" data-act="nextRound">Próxima rodada</button><button class="btn ghost" data-act="rematch">Zerar placar</button>'
+          : '<span class="muted">Esperando o host iniciar a próxima rodada…</span>')
+      + '<button class="btn ghost" data-act="leave">Sair</button></div>';
+    return html;
+  }
+  html += '<div class="row center" style="margin-top:26px"><button class="btn ghost small" data-act="leave">Sair da partida</button></div>';
+  return html;
+}
+function viewGame(){
+  var st = App.G;
+  if(!st) return '<p class="sub"><span class="spin"></span> Carregando…</p>';
+  if(st.game==="maleta") return viewMaleta(st);
+  if(st.game==="leilao") return viewLeilao(st);
+  return viewImpostor(st);
+}
+function render(){
+  if(typeof document==="undefined") return;
+  var el = document.getElementById("app");
+  var html = "";
+  if(App.screen==="home") html = viewHome();
+  else if(App.screen==="setup") html = viewSetup();
+  else if(App.screen==="join") html = viewJoin(App.ui.joinCode||"");
+  else if(App.screen==="custom") html = viewCustom();
+  else if(App.screen==="lobby") html = viewLobby();
+  else if(App.screen==="howto") html = viewHowto();
+  else if(App.screen==="error") html = viewError();
+  else if(App.screen==="game") html = viewGame();
+  el.innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+/* ================= AÇÕES DE INTERFACE ================= */
+function inputVal(id){
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : "";
+}
+function resolveCustomOrAlert(game){
+  var theme = game==="impostor" ? App.ui.segWordTheme : App.ui.segTheme;
+  App.customPool = null; App.customWords = null;
+  if(theme!=="custom") return true;
+  var res = customForGame(game);
+  if(res.error){
+    App.ui.customGame = game;
+    App.ui.customError = res.error;
+    App.ui.customOk = "";
+    App.screen = "custom";
+    render();
+    return false;
+  }
+  App.customPool = res.pool||null;
+  App.customWords = res.words||null;
+  return true;
+}
+function startLocal(){
+  App.mode = "local";
+  App.theme = App.ui.segTheme;
+  App.wordTheme = App.ui.segWordTheme;
+  if(!resolveCustomOrAlert(App.game)) return;
+  App.ui.localViewer = 0; App.ui.localRevealed = false; App.ui.localVoter = 0;
+  if(App.game==="impostor"){
+    var names = inputVal("localNames").split("\n").map(function(s){ return s.trim(); }).filter(Boolean).slice(0,8);
+    if(names.length<3){ alert("Coloque pelo menos 3 jogadores, um nome por linha."); return; }
+    var players = names.map(function(n,i){ return {id:"local"+i, name:n.slice(0,24)}; });
+    App.G = newImpostor(App.wordTheme, players, App.customWords);
+  } else {
+    var n1 = inputVal("name1")||"Jogador 1";
+    var n2 = inputVal("name2")||"Jogador 2";
+    var ps = [{id:"local0",name:n1.slice(0,24)},{id:"local1",name:n2.slice(0,24)}];
+    App.G = App.game==="maleta" ? newMaleta(App.theme,ps,App.customPool) : newLeilao(App.theme,ps,App.customPool);
+  }
+  App.screen = "game";
+  render();
+}
+function leaveAll(){
+  destroyPeer();
+  App.G = null; App.lobby = []; App.roomCode = null; App.mode = "local";
+  App.ui.onlineRevealed = false; App.ui.copied = false;
+  if(location.hash) history.replaceState(null,"",location.pathname);
+  App.screen = "home";
+  render();
+}
+function onClick(e){
+  var btn = e.target.closest("[data-act]");
+  if(!btn || btn.disabled) return;
+  var act = btn.getAttribute("data-act");
+  var st = App.G;
+  if(act==="home"){ leaveAll(); }
+  else if(act==="howto"){ App.screen="howto"; render(); }
+  else if(act==="choose"){
+    App.game = btn.getAttribute("data-game");
+    App.screen = "setup"; render();
+  }
+  else if(act==="seg"){
+    var kind = btn.getAttribute("data-kind"), val = btn.getAttribute("data-val");
+    App.ui.saved = {myName:inputVal("myName"), name1:inputVal("name1"), name2:inputVal("name2"), localNames:(document.getElementById("localNames")||{}).value||""};
+    if(kind==="theme") App.ui.segTheme = val;
+    if(kind==="wordTheme") App.ui.segWordTheme = val;
+    if(kind==="customGame"){
+      App.ui.customGame = val;
+      App.ui.customText = (document.getElementById("customText")||{}).value;
+      App.ui.customError = ""; App.ui.customOk = "";
+    }
+    render();
+  }
+  else if(act==="customScreen"){
+    var saved = loadCustom();
+    App.ui.customGame = App.game || (saved?saved.game:"maleta");
+    App.ui.customText = null;
+    App.ui.customError = ""; App.ui.customOk = "";
+    App.screen = "custom"; render();
+  }
+  else if(act==="customSave" || act==="customSavePlay"){
+    var ctext = (document.getElementById("customText")||{}).value||"";
+    App.ui.customText = ctext;
+    var centries = parseCustomNames(ctext);
+    var cerr = validateCustom(App.ui.customGame, centries);
+    if(cerr){
+      App.ui.customError = cerr; App.ui.customOk = "";
+      render();
+      return;
+    }
+    saveCustom(App.ui.customGame, ctext);
+    App.ui.customError = "";
+    if(act==="customSave"){
+      App.ui.customOk = "Categoria salva com "+centries.length+" nomes ✓";
+      render();
+    } else {
+      App.game = App.ui.customGame;
+      if(App.game==="impostor") App.ui.segWordTheme = "custom";
+      else App.ui.segTheme = "custom";
+      App.ui.customOk = "";
+      App.screen = "setup";
+      render();
+    }
+  }
+  else if(act==="customDelete"){
+    deleteCustom();
+    App.ui.customText = "";
+    App.ui.customError = "";
+    App.ui.customOk = "Categoria apagada.";
+    if(App.ui.segTheme==="custom") App.ui.segTheme = "lendas";
+    if(App.ui.segWordTheme==="custom") App.ui.segWordTheme = "jogadores";
+    render();
+  }
+  else if(act==="startLocal"){ startLocal(); }
+  else if(act==="createRoom"){
+    var name = inputVal("myName")||"Host";
+    App.theme = App.ui.segTheme;
+    App.wordTheme = App.ui.segWordTheme;
+    if(!resolveCustomOrAlert(App.game)) return;
+    createRoom(name.slice(0,24));
+  }
+  else if(act==="joinScreen"){ App.ui.joinCode=""; App.screen="join"; render(); }
+  else if(act==="joinRoom"){
+    var jname = inputVal("myName")||"Jogador";
+    var code = inputVal("roomCode").toUpperCase();
+    if(code.length<4){ alert("Digite o código da sala."); return; }
+    joinRoom(jname.slice(0,24), code);
+  }
+  else if(act==="copyLink"){
+    var link = inviteLink();
+    function done(){ App.ui.copied=true; render(); setTimeout(function(){ App.ui.copied=false; if(App.screen==="lobby") render(); },2500); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(done).catch(function(){ prompt("Copie o link de convite:", link); });
+    } else {
+      prompt("Copie o link de convite:", link);
+    }
+  }
+  else if(act==="hostStart"){ hostStart(); }
+  else if(act==="leave"){ leaveAll(); }
+  else if(act==="rematch"){
+    App.ui.localViewer=0; App.ui.localRevealed=false; App.ui.localVoter=0; App.ui.onlineRevealed=false;
+    dispatch({type:"rematch"});
+    if(App.mode==="local") render();
+  }
+  /* maleta */
+  else if(act==="pick"){
+    var picker = maletaPicker(st);
+    dispatch({type:"pick", player:picker, opt:parseInt(btn.getAttribute("data-opt"),10)});
+  }
+  else if(act==="continue"){ dispatch({type:"continue"}); }
+  /* leilão */
+  else if(act==="bid"){
+    dispatch({type:"bid", player:st.turn, amount:parseInt(btn.getAttribute("data-amount"),10)});
+  }
+  else if(act==="pass"){ dispatch({type:"pass", player:st.turn}); }
+  /* impostor local */
+  else if(act==="localReveal"){ App.ui.localRevealed=true; render(); }
+  else if(act==="localSeen"){
+    dispatch({type:"seen", player:App.ui.localViewer});
+    App.ui.localViewer++; App.ui.localRevealed=false;
+    render();
+  }
+  else if(act==="localVote"){
+    dispatch({type:"vote", player:App.ui.localVoter, target:parseInt(btn.getAttribute("data-target"),10)});
+    App.ui.localVoter++;
+    render();
+  }
+  /* impostor online */
+  else if(act==="onlineReveal"){ App.ui.onlineRevealed=true; render(); }
+  else if(act==="onlineSeen"){
+    App.ui.onlineRevealed=false;
+    dispatch({type:"seen"});
+    if(App.mode==="host") render();
+  }
+  else if(act==="toVote"){ dispatch({type:"toVote"}); }
+  else if(act==="onlineVote"){
+    dispatch({type:"vote", target:parseInt(btn.getAttribute("data-target"),10)});
+  }
+  else if(act==="guess"){
+    var text = inputVal("guessText");
+    if(!text){ alert("Digite seu chute."); return; }
+    dispatch({type:"guess", text:text});
+  }
+  else if(act==="nextRound"){
+    App.ui.localViewer=0; App.ui.localRevealed=false; App.ui.localVoter=0; App.ui.onlineRevealed=false;
+    dispatch({type:"next"});
+    if(App.mode==="local") render();
+  }
+}
+function init(){
+  App.myId = myPlayerId();
+  document.addEventListener("click", onClick);
+  var m = location.hash.match(/sala=([A-Za-z0-9]+)/);
+  if(m){
+    App.ui.joinCode = m[1].toUpperCase();
+    App.screen = "join";
+  }
+  render();
+}
+if(typeof document!=="undefined"){
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+}
+</script>
+</body>
+</html>
